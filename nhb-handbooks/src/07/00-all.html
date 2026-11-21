@@ -1,0 +1,318 @@
+<section class="page bare grid-paper cover" data-chapter="Cover">
+  <style>
+    .cover .top { position: absolute; top: 16mm; left: 20mm; right: 20mm; display: flex; justify-content: space-between; align-items: center; }
+    .cover .top img { height: 9mm; }
+    .cover .mod { position: absolute; top: 58mm; left: 20mm; right: 20mm; }
+    .cover h1 { font-family: var(--pixel-font); font-weight: 700; font-size: 42pt; line-height: 1.12; letter-spacing: -.015em; margin-top: 10mm; }
+    .cover .sub { font-size: 16pt; line-height: 1.45; color: var(--ink-3); margin-top: 8mm; max-width: 140mm; }
+    .cover .scene { position: absolute; left: 0; right: 0; bottom: 34mm; height: 70mm; }
+    .cover .meta { position: absolute; left: 20mm; right: 20mm; bottom: 12mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; border-top: 1.5px solid var(--ink); padding-top: 3.5mm; }
+    .cover .meta div { font-size: 10.5pt; line-height: 1.4; }
+    .cover .meta .eyebrow { margin-bottom: 1mm; }
+  </style>
+  <div class="top"><img src="logo-ink.png" alt="NeedHelpBuilding"><span class="eyebrow" style="color:var(--ink)">Digital Awareness Handbook Series</span></div>
+  <div class="mod">
+    <div class="eyebrow" style="color:var(--ink); display:flex; gap:3mm; align-items:center;"><span class="num-chip">Module 07 / 10</span> <span>Infrastructure</span></div>
+    <h1>Understanding Website<br><span class="pixel-mark">Infrastructure</span></h1>
+    <p class="sub">Servers, cloud, security, backups and maintenance — what keeps a website running, explained without code.</p>
+  </div>
+  <div class="scene">
+    <span data-sprite="sun" data-scale="2.6" style="position:absolute; right:26mm; top:-6mm;"></span>
+    <span data-sprite="cloud" data-scale="1.6" style="position:absolute; right:58mm; top:18mm;"></span>
+    <span data-sprite="cloudSmall" data-scale="1.5" style="position:absolute; left:92mm; top:4mm;"></span>
+    <span data-sprite="ptero" data-scale="1.1" style="position:absolute; left:70mm; top:26mm;"></span>
+    <span data-sprite="dino" data-scale="1.6" style="position:absolute; left:26mm; bottom:.5mm;"></span>
+    <span data-sprite="saguaro" data-scale="1.6" style="position:absolute; left:120mm; bottom:.5mm;"></span>
+    <span data-sprite="cactus" data-scale="1.4" style="position:absolute; left:134mm; bottom:.5mm;"></span>
+    <div style="position:absolute; left:0; right:0; bottom:0; height:.6mm; background:var(--ink);"></div>
+  </div>
+  <div class="meta">
+    <div><div class="eyebrow">Written for</div>NHB Management Interns</div>
+    <div><div class="eyebrow">Level</div>Beginner — no technical knowledge needed</div>
+    <div><div class="eyebrow">Edition</div>1.0 · 2026 · Internal training</div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Welcome">
+  <div class="page-inner">
+    <div class="eyebrow">Module introduction</div>
+    <h1 class="h-chapter mt-3">What keeps a website <span class="pixel-mark">running</span>.</h1>
+    <p class="lede mt-5">Behind every website is infrastructure: the computers, connections and care that keep it fast, safe and online.</p>
+    <div class="row mt-6">
+      <div class="stack"><p>You will learn what servers, the cloud, databases, backups, security and APIs are — and why they matter to a business.</p><p>Everything is explained as ideas. There is no programming in this module.</p></div>
+      <div class="aside">
+        <div class="note"><span class="k">Who this is for</span>NHB Management Interns.</div>
+        <div class="note tip"><span class="k">Time to read</span>About 40 minutes.</div>
+      </div>
+    </div>
+    <div class="rule mt-8"></div>
+    <h2 class="h-sub mt-6">How each topic is explained</h2>
+    <p class="small muted mt-2">Every topic answers the same six questions, in the same order.</p>
+    <div class="cols-3 mt-4" style="gap:4mm 5mm;"><div class="q" style="margin-top:0"><div class="qn">01</div><div><div class="ql" style="margin-top:2mm">What is it?</div></div></div><div class="q" style="margin-top:0"><div class="qn">02</div><div><div class="ql" style="margin-top:2mm">Why does it exist?</div></div></div><div class="q" style="margin-top:0"><div class="qn">03</div><div><div class="ql" style="margin-top:2mm">How does it work?</div></div></div><div class="q" style="margin-top:0"><div class="qn">04</div><div><div class="ql">How does it help a business?</div></div></div><div class="q" style="margin-top:0"><div class="qn">05</div><div><div class="ql" style="margin-top:2mm">Real-world example</div></div></div><div class="q" style="margin-top:0"><div class="qn">06</div><div><div class="ql" style="margin-top:2mm">What does NHB offer?</div></div></div></div>
+    <div class="spacer"></div>
+    <div class="cols-3 mt-6" style="align-items:stretch;">
+      <div class="note"><span class="k">New word</span>New words are explained in the margin, next to the text.</div>
+      <div class="card example" style="padding:4mm"><span class="card-label">Example</span><p class="small">Shows the idea in a real business.</p></div>
+      <div class="nhb-card" style="padding:4mm"><div class="head"><span class="t">What NHB offers</span></div><p class="small">How NHB can help. Final work depends on each project.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Objectives and contents">
+  <div class="page-inner">
+    <div class="eyebrow">Learning objectives</div>
+    <h1 class="h-section mt-2">After this module, you can…</h1>
+    <ul class="list mt-4" style="display:grid; grid-template-columns:1fr 1fr; gap:2.4mm 8mm;"><li style="margin:0">Explain servers, cloud computing and databases</li><li style="margin:0">Describe how a website works end to end</li><li style="margin:0">Explain website security, SSL and HTTPS</li><li style="margin:0">Explain backups and why they matter</li><li style="margin:0">Explain deployment and APIs</li><li style="margin:0">Explain maintenance and reliable infrastructure</li></ul>
+    <div class="rule mt-8"></div>
+    <div class="eyebrow mt-6">Table of contents</div>
+    <h1 class="h-section mt-2">Contents</h1>
+    <div class="toc2 mt-2"><ul class="toc"><li class="ch"><span class="no">01</span><span class="t">Where sites live</span><span class="pg" data-ref="c1-1"></span></li><li class="sub"><span class="no">1.1</span><span class="t">Server</span><span class="pg" data-ref="c1-1"></span></li><li class="sub"><span class="no">1.2</span><span class="t">Cloud computing</span><span class="pg" data-ref="c1-2"></span></li><li class="sub"><span class="no">1.3</span><span class="t">Database</span><span class="pg" data-ref="c1-3"></span></li><li class="sub"><span class="no">1.4</span><span class="t">How a website works</span><span class="pg" data-ref="c1-4"></span></li><li class="ch"><span class="no">02</span><span class="t">Security</span><span class="pg" data-ref="c2-1"></span></li><li class="sub"><span class="no">2.1</span><span class="t">Website security</span><span class="pg" data-ref="c2-1"></span></li><li class="sub"><span class="no">2.2</span><span class="t">SSL</span><span class="pg" data-ref="c2-2"></span></li><li class="sub"><span class="no">2.3</span><span class="t">HTTPS</span><span class="pg" data-ref="c2-3"></span></li><li class="sub"><span class="no">2.4</span><span class="t">Backup</span><span class="pg" data-ref="c2-4"></span></li><li class="ch"><span class="no">03</span><span class="t">Going live</span><span class="pg" data-ref="c3-1"></span></li></ul><ul class="toc"><li class="sub"><span class="no">3.1</span><span class="t">Deployment</span><span class="pg" data-ref="c3-1"></span></li><li class="sub"><span class="no">3.2</span><span class="t">API</span><span class="pg" data-ref="c3-2"></span></li><li class="ch"><span class="no">04</span><span class="t">Running</span><span class="pg" data-ref="c4-1"></span></li><li class="sub"><span class="no">4.1</span><span class="t">Website maintenance</span><span class="pg" data-ref="c4-1"></span></li><li class="sub"><span class="no">4.2</span><span class="t">Reliable infrastructure</span><span class="pg" data-ref="c4-2"></span></li><li class="ch"><span class="no">R</span><span class="t">Review</span><span class="pg" data-ref="terms"></span></li><li class="sub"><span class="no">R1</span><span class="t">Key words</span><span class="pg" data-ref="terms"></span></li><li class="sub"><span class="no">R2</span><span class="t">Quick revision and FAQs</span><span class="pg" data-ref="revision"></span></li><li class="sub"><span class="no">R3</span><span class="t">Quiz and answers</span><span class="pg" data-ref="quiz"></span></li><li class="sub"><span class="no">R4</span><span class="t">Summary</span><span class="pg" data-ref="summary"></span></li></ul></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 1 · Where sites live">
+  <div class="page-inner">
+<div class="ch-band"><div><div class="k">Chapter 01</div><div class="t">Where websites live</div></div><span data-sprite="dino" data-scale=".8" data-colors='{"#":"#f5f3ed","w":"#171717"}'></span></div><div class="concept-head" id="c1-1"><div class="tag"><span class="num-chip">1.1</span><span class="eyebrow">Where sites live</span></div><h2>What is a server?</h2><p class="def">A server is a powerful computer that is always on and connected, so it can send websites and apps to people.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>It "serves" information. When you open a website, a server somewhere sends it to you.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Websites must be available all day, every day. Normal computers switch off; servers don't.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>Servers sit in data centres with backup power and fast internet. They answer thousands of requests:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Request</b>A message asking a server for something, like a page.</div></div></div>
+    <div class="figure mt-4"><div class="fig-body" style="padding:4mm"><svg viewBox="0 0 680 94"><defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#171717"/></marker></defs><rect x="1" y="2" width="202" height="90" fill="#fbfaf6" stroke="#171717" stroke-width="1.5"/><text x="13" y="26" class="arc" style="fill:#171717">Ask</text><text x="13" y="52" class="lbl">Many visitors</text><text x="13" y="78" class="sub" style="fill:#2c2b29">send requests</text><line x1="207" y1="47" x2="233" y2="47" stroke="#171717" stroke-width="1.6" marker-end="url(#a1)"/><rect x="239" y="2" width="202" height="90" fill="#fff3b8" stroke="#171717" stroke-width="1.5"/><text x="251" y="26" class="arc" style="fill:#171717">Serve</text><text x="251" y="52" class="lbl">Server</text><text x="251" y="78" class="sub" style="fill:#2c2b29">sends pages back</text><line x1="445" y1="47" x2="471" y2="47" stroke="#171717" stroke-width="1.6" marker-end="url(#a1)"/><rect x="477" y="2" width="202" height="90" fill="#dce8f2" stroke="#171717" stroke-width="1.5"/><text x="489" y="26" class="arc" style="fill:#171717">Store</text><text x="489" y="52" class="lbl">Data centre</text><text x="489" y="78" class="sub" style="fill:#2c2b29">power, cooling, internet</text></svg></div><div class="fig-cap"><span class="n">Fig 1.1</span>A server answering many visitors at once.</div></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>A good server keeps the website fast and online, even when many people visit.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Online store</span><p class="small">During a sale, the server handles thousands of shoppers at once.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Setting up and managing servers as part of cloud infrastructure work.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 1 · Where sites live">
+  <div class="page-inner">
+<div class="concept-head" id="c1-2"><div class="tag"><span class="num-chip">1.2</span><span class="eyebrow">Where sites live</span></div><h2>What is cloud computing?</h2><p class="def">Cloud computing means renting computing power and storage over the internet, instead of owning servers.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>Companies like Amazon (AWS), Google and Microsoft own huge data centres and rent them out.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Buying and looking after your own servers is costly. The cloud lets you pay for what you use.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>The business rents space and power. It can add more when busy and use less when quiet:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Scaling</b>Adding or removing computing power as needed.</div></div></div>
+    <div class="mt-4"><table class="tbl mt-3"><tr><th style="width:22%"></th><th style="width:38%">Own servers</th><th>Cloud</th></tr><tr><td>Upfront cost</td><td>High — buy machines</td><td>Low — rent as needed</td></tr><tr><td>Busy days</td><td>May slow down</td><td>Can add power quickly</td></tr><tr><td>Upkeep</td><td>Your own team</td><td>Provider handles hardware</td></tr></table></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Lower cost, easy growth and strong reliability.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Startup</span><p class="small">A new app starts small on the cloud and grows as users join.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Cloud infrastructure: setting up, moving to the cloud (migration) and scaling.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 1 · Where sites live">
+  <div class="page-inner">
+<div class="concept-head" id="c1-3"><div class="tag"><span class="num-chip">1.3</span><span class="eyebrow">Where sites live</span></div><h2>What is a database?</h2><p class="def">A database is where a website or app stores its information in an organised way.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>Customer details, orders, products, appointments and passwords (stored safely) live here.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Websites and apps must remember things — and find them quickly.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>Information is kept in tables. The server's code saves and reads it when needed:</p></div></div></div><div class="aside"><div class="note remember"><span class="k">Remember</span><b>Precious</b>The database is often the most valuable part. Protect it and back it up.</div></div></div>
+    <div class="mt-4"><table class="tbl mt-3"><tr><th>Order no.</th><th>Customer</th><th>Item</th><th>Status</th></tr><tr><td>1041</td><td>Priya</td><td>Blue kurta</td><td>Delivered</td></tr><tr><td>1042</td><td>Arjun</td><td>Sneakers</td><td>Packed</td></tr><tr><td>1043</td><td>Meena</td><td>Saree</td><td>Paid</td></tr></table></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Information is safe, organised and available in seconds.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Hospital</span><p class="small">A doctor sees a patient's full history in one search.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Database design and backend engineering.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 1 · Where sites live">
+  <div class="page-inner">
+<div class="concept-head" id="c1-4"><div class="tag"><span class="num-chip">1.4</span><span class="eyebrow">Big picture</span></div><h2>How a website works, end to end</h2><p class="def">Here is what happens in the second after a customer opens a website.</p></div>
+<div class="figure"><div class="fig-body" style="padding:4mm"><svg viewBox="0 0 680 360">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#171717"/></marker></defs>
+<!-- browser -->
+<rect x="4" y="40" width="130" height="150" fill="#fff3b8" stroke="#171717" stroke-width="1.6"/>
+<rect x="34" y="62" width="70" height="100" rx="8" fill="#fbfaf6" stroke="#171717" stroke-width="1.4"/><rect x="42" y="74" width="54" height="70" fill="#ffd000"/>
+<text x="69" y="214" text-anchor="middle" class="lbl">Browser</text><text x="69" y="232" text-anchor="middle" class="sub">customer's phone</text>
+<!-- internet -->
+<rect x="190" y="70" width="110" height="90" fill="#fbfaf6" stroke="#171717" stroke-width="1.6"/>
+<text x="245" y="108" text-anchor="middle" class="lbl">Internet</text><text x="245" y="128" text-anchor="middle" class="sub">+ DNS finds</text><text x="245" y="144" text-anchor="middle" class="sub">the server</text>
+<!-- server -->
+<rect x="356" y="40" width="140" height="150" fill="#171717"/>
+<g fill="#ffd000"><rect x="372" y="60" width="10" height="10"/><rect x="372" y="96" width="10" height="10"/><rect x="372" y="132" width="10" height="10"/></g>
+<g stroke="#3a3936"><line x1="356" y1="86" x2="496" y2="86"/><line x1="356" y1="122" x2="496" y2="122"/></g>
+<text x="426" y="214" text-anchor="middle" class="lbl">Server</text><text x="426" y="232" text-anchor="middle" class="sub">runs the website's code</text>
+<!-- database -->
+<ellipse cx="610" cy="56" rx="56" ry="14" fill="#dce8f2" stroke="#171717" stroke-width="1.6"/>
+<path d="M554 56 V160 A56 14 0 0 0 666 160 V56" fill="#dce8f2" stroke="#171717" stroke-width="1.6"/>
+<path d="M554 92 A56 14 0 0 0 666 92 M554 126 A56 14 0 0 0 666 126" fill="none" stroke="#171717" stroke-width="1.2"/>
+<text x="610" y="198" text-anchor="middle" class="lbl">Database</text><text x="610" y="216" text-anchor="middle" class="sub">stores the information</text>
+<!-- arrows top (request) -->
+<g stroke="#171717" stroke-width="1.6" marker-end="url(#ah)">
+<line x1="138" y1="90" x2="184" y2="90"/><line x1="304" y1="90" x2="350" y2="90"/><line x1="500" y1="80" x2="548" y2="80"/>
+<line x1="548" y1="140" x2="500" y2="140"/><line x1="350" y1="150" x2="304" y2="150"/><line x1="184" y1="150" x2="138" y2="150"/>
+</g>
+<g class="arc">
+<rect x="150" y="62" width="22" height="22" fill="#ffd000" stroke="#171717"/><text x="161" y="78" text-anchor="middle">1</text>
+<rect x="316" y="62" width="22" height="22" fill="#ffd000" stroke="#171717"/><text x="327" y="78" text-anchor="middle">2</text>
+<rect x="513" y="52" width="22" height="22" fill="#ffd000" stroke="#171717"/><text x="524" y="68" text-anchor="middle">3</text>
+<rect x="513" y="146" width="22" height="22" fill="#ffd000" stroke="#171717"/><text x="524" y="162" text-anchor="middle">4</text>
+<rect x="316" y="156" width="22" height="22" fill="#ffd000" stroke="#171717"/><text x="327" y="172" text-anchor="middle">5</text>
+<rect x="150" y="156" width="22" height="22" fill="#ffd000" stroke="#171717"/><text x="161" y="172" text-anchor="middle">6</text>
+</g>
+<!-- extras -->
+<g stroke="#171717" stroke-width="1.3" stroke-dasharray="5 4" fill="none"><line x1="426" y1="240" x2="426" y2="282"/><line x1="610" y1="222" x2="610" y2="282"/></g>
+<rect x="340" y="282" width="172" height="58" fill="#ead9e4" stroke="#171717" stroke-width="1.4"/><text x="426" y="306" text-anchor="middle" class="lbl">Other services</text><text x="426" y="326" text-anchor="middle" class="sub">payments, maps, SMS</text>
+<rect x="540" y="282" width="136" height="58" fill="#fbfaf6" stroke="#171717" stroke-width="1.4"/><text x="608" y="306" text-anchor="middle" class="lbl">Backup copy</text><text x="608" y="326" text-anchor="middle" class="sub">saved every day</text>
+<text x="436" y="266" class="mono" style="fill:#171717">via API</text>
+<rect x="4" y="282" width="296" height="58" fill="#fbfaf6" stroke="#171717" stroke-width="1.4"/>
+<g fill="#171717"><rect x="20" y="300" width="10" height="13"/></g><rect x="21" y="294" width="8" height="8" fill="none" stroke="#171717" stroke-width="1.6"/>
+<text x="42" y="306" class="lbl">HTTPS protects every step</text><text x="42" y="326" class="sub">the padlock: SSL encryption</text>
+</svg></div><div class="fig-cap"><span class="n">Fig 1.2</span>From the browser to the server and database — and back.</div></div>
+<table class="tbl mt-5"><tr><th style="width:12%">Step</th><th>What happens</th></tr><tr><td>1</td><td>The customer opens the website. The browser sends a request.</td></tr><tr><td>2</td><td>DNS finds the right server, and the request reaches it.</td></tr><tr><td>3</td><td>The server's code asks the database for information — say, today's menu.</td></tr><tr><td>4</td><td>The database sends the information back.</td></tr><tr><td>5</td><td>The server builds the page and sends it back over the internet.</td></tr><tr><td>6</td><td>The browser shows the page. All of this takes about a second.</td></tr></table>
+<div class="spacer"></div>
+<div class="nhb-card mt-5"><div class="head"><span class="t">Where NHB fits</span><img src="logo-light.png" alt="NHB"></div><p class="small">NHB can design and build each part of this picture: the website code on the server, the database, the cloud setup, APIs, HTTPS and backups.</p></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 2 · Security">
+  <div class="page-inner">
+<div class="ch-band"><div><div class="k">Chapter 02</div><div class="t">Keeping it safe</div></div><span data-sprite="saguaro" data-scale=".8" data-colors='{"#":"#f5f3ed","w":"#171717"}'></span></div><div class="concept-head" id="c2-1"><div class="tag"><span class="num-chip">2.1</span><span class="eyebrow">Security</span></div><h2>What is website security?</h2><p class="def">Website security means protecting a website and its data from hackers, viruses and misuse.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>It includes strong passwords, updates, safe code, firewalls and backups.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Hackers attack websites of every size to steal data, show spam or demand money.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>Security works in layers — if one fails, others still protect the site:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Hacker</b>Someone who breaks into systems without permission.</div><div class="note"><span class="k">New word</span><b>Firewall</b>A filter that blocks harmful traffic.</div></div></div>
+    <div class="figure mt-4"><div class="fig-body" style="padding:4mm"><svg viewBox="0 0 680 94"><rect x="1" y="2" width="156" height="90" fill="#fff3b8" stroke="#171717" stroke-width="1.5"/><text x="13" y="26" class="mono" style="fill:#171717">Lock</text><text x="13" y="52" class="lbl">HTTPS</text><text x="13" y="78" class="sub" style="fill:#2c2b29">encrypts data</text><rect x="175" y="2" width="156" height="90" fill="#fbfaf6" stroke="#171717" stroke-width="1.5"/><text x="187" y="26" class="mono" style="fill:#171717">Guard</text><text x="187" y="52" class="lbl">Firewall</text><text x="187" y="78" class="sub" style="fill:#2c2b29">blocks attacks</text><rect x="349" y="2" width="156" height="90" fill="#dce8f2" stroke="#171717" stroke-width="1.5"/><text x="361" y="26" class="mono" style="fill:#171717">Update</text><text x="361" y="52" class="lbl">Updates</text><text x="361" y="78" class="sub" style="fill:#2c2b29">fix weak spots</text><rect x="523" y="2" width="156" height="90" fill="#ead9e4" stroke="#171717" stroke-width="1.5"/><text x="535" y="26" class="mono" style="fill:#171717">Save</text><text x="535" y="52" class="lbl">Backups</text><text x="535" y="78" class="sub" style="fill:#2c2b29">restore if hit</text></svg></div><div class="fig-cap"><span class="n">Fig 2.1</span>Layers of website security.</div></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Protects customer data, the business's reputation and its income.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Clinic</span><p class="small">A clinic keeps software updated and uses strong passwords, so patient data stays private.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Security built into projects, plus security testing and penetration testing.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 2 · Security">
+  <div class="page-inner">
+<div class="concept-head" id="c2-2"><div class="tag"><span class="num-chip">2.2</span><span class="eyebrow">Security</span></div><h2>What is SSL?</h2><p class="def">SSL is a security certificate that encrypts information travelling between a browser and a website.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>It is like a sealed envelope for data. Today's version is called TLS, but most people still say SSL.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Without it, passwords and card numbers could be read by others on the network.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>The website gets a certificate. The browser checks it, then both use a secret code to scramble data:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Encrypt</b>Scramble data so only the right receiver can read it.</div></div></div>
+    <div class="figure mt-4"><div class="fig-body" style="padding:4mm"><svg viewBox="0 0 680 94"><defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#171717"/></marker></defs><rect x="1" y="2" width="202" height="90" fill="#fbfaf6" stroke="#171717" stroke-width="1.5"/><text x="13" y="26" class="arc" style="fill:#171717">1</text><text x="13" y="52" class="lbl">Browser</text><text x="13" y="78" class="sub" style="fill:#2c2b29">"Are you real?"</text><line x1="207" y1="47" x2="233" y2="47" stroke="#171717" stroke-width="1.6" marker-end="url(#a3)"/><rect x="239" y="2" width="202" height="90" fill="#dce8f2" stroke="#171717" stroke-width="1.5"/><text x="251" y="26" class="arc" style="fill:#171717">2</text><text x="251" y="52" class="lbl">Website</text><text x="251" y="78" class="sub" style="fill:#2c2b29">shows its certificate</text><line x1="445" y1="47" x2="471" y2="47" stroke="#171717" stroke-width="1.6" marker-end="url(#a3)"/><rect x="477" y="2" width="202" height="90" fill="#ffd000" stroke="#171717" stroke-width="1.5"/><text x="489" y="26" class="arc" style="fill:#171717">3</text><text x="489" y="52" class="lbl">Locked</text><text x="489" y="78" class="sub" style="fill:#2c2b29">data is scrambled</text></svg></div><div class="fig-cap"><span class="n">Fig 2.2</span>How SSL sets up a secure connection.</div></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Customers trust the site, and browsers don't show a "Not secure" warning.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Online store</span><p class="small">A shop adds SSL. The "Not secure" warning disappears and fewer people leave at checkout.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">SSL set up on websites NHB builds and deploys.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 2 · Security">
+  <div class="page-inner">
+<div class="concept-head" id="c2-3"><div class="tag"><span class="num-chip">2.3</span><span class="eyebrow">Security</span></div><h2>What is HTTPS?</h2><p class="def">HTTPS is the secure way a browser and website talk, using SSL. You see it as a padlock in the address bar.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>The "S" means secure. https://needhelpbuilding.com is secure; plain http:// is not.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>People enter private details online. HTTPS keeps them safe on the way.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>When SSL is set up, the website loads over HTTPS and the browser shows a padlock:</p></div></div></div><div class="aside"><div class="note tip"><span class="k">Tip</span><b>Quick check</b>Look for the padlock before entering any details.</div></div></div>
+    <div class="mt-4"><table class="tbl mt-3"><tr><th style="width:22%"></th><th style="width:38%">HTTP</th><th>HTTPS</th></tr><tr><td>Data</td><td>Sent as plain text</td><td>Encrypted</td></tr><tr><td>Browser shows</td><td>"Not secure"</td><td>A padlock</td></tr><tr><td>Google</td><td>Treated as less trustworthy</td><td>Preferred</td></tr></table></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Safer customers, more trust, and better standing with Google.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · School</span><p class="small">Parents pay fees online over HTTPS, so card details stay private.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">HTTPS on every website NHB deploys.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 2 · Security">
+  <div class="page-inner">
+<div class="concept-head" id="c2-4"><div class="tag"><span class="num-chip">2.4</span><span class="eyebrow">Security</span></div><h2>What is a backup?</h2><p class="def">A backup is a saved copy of a website and its data, kept somewhere safe.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>If something goes wrong, the website can be restored from the copy.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Mistakes, hacks and failures happen. Without a backup, data can be lost for good.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>Copies are made automatically — often daily — and stored in a different place:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Restore</b>Put a backup copy back to fix a problem.</div></div></div>
+    <div class="figure mt-4"><div class="fig-body" style="padding:4mm"><svg viewBox="0 0 680 94"><defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#171717"/></marker></defs><rect x="1" y="2" width="202" height="90" fill="#fbfaf6" stroke="#171717" stroke-width="1.5"/><text x="13" y="26" class="arc" style="fill:#171717">1</text><text x="13" y="52" class="lbl">Copy</text><text x="13" y="78" class="sub" style="fill:#2c2b29">made every day</text><line x1="207" y1="47" x2="233" y2="47" stroke="#171717" stroke-width="1.6" marker-end="url(#a4)"/><rect x="239" y="2" width="202" height="90" fill="#dce8f2" stroke="#171717" stroke-width="1.5"/><text x="251" y="26" class="arc" style="fill:#171717">2</text><text x="251" y="52" class="lbl">Store</text><text x="251" y="78" class="sub" style="fill:#2c2b29">in a separate place</text><line x1="445" y1="47" x2="471" y2="47" stroke="#171717" stroke-width="1.6" marker-end="url(#a4)"/><rect x="477" y="2" width="202" height="90" fill="#ffd000" stroke="#171717" stroke-width="1.5"/><text x="489" y="26" class="arc" style="fill:#171717">3</text><text x="489" y="52" class="lbl">Restore</text><text x="489" y="78" class="sub" style="fill:#2c2b29">if something breaks</text></svg></div><div class="fig-cap"><span class="n">Fig 2.3</span>How backups protect a business.</div></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>The business can recover quickly instead of losing orders, records or the whole website.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Hospital</span><p class="small">A server fails at night. The hospital system is restored from the morning's backup.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Backups set up as part of hosting and maintenance.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 3 · Going live">
+  <div class="page-inner">
+<div class="ch-band"><div><div class="k">Chapter 03</div><div class="t">Going live and connecting</div></div><span data-sprite="dinoRun" data-scale=".8" data-colors='{"#":"#f5f3ed","w":"#171717"}'></span></div><div class="concept-head" id="c3-1"><div class="tag"><span class="num-chip">3.1</span><span class="eyebrow">Going live</span></div><h2>What is deployment?</h2><p class="def">Deployment means putting a website or app live on a server, so people can use it.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>It moves the finished work from the developer's computer to the real server.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Work is built and tested privately first. Deployment makes it public.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>Changes are tested on a preview copy first, then pushed live — often automatically:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Preview / staging</b>A private copy of the website for testing.</div><div class="note"><span class="k">New word</span><b>CI/CD</b>Tools that test and deploy changes automatically.</div></div></div>
+    <div class="figure mt-4"><div class="fig-body" style="padding:4mm"><svg viewBox="0 0 680 94"><defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#171717"/></marker></defs><rect x="1" y="2" width="202" height="90" fill="#fbfaf6" stroke="#171717" stroke-width="1.5"/><text x="13" y="26" class="arc" style="fill:#171717">1</text><text x="13" y="52" class="lbl">Build</text><text x="13" y="78" class="sub" style="fill:#2c2b29">on a computer</text><line x1="207" y1="47" x2="233" y2="47" stroke="#171717" stroke-width="1.6" marker-end="url(#a5)"/><rect x="239" y="2" width="202" height="90" fill="#dce8f2" stroke="#171717" stroke-width="1.5"/><text x="251" y="26" class="arc" style="fill:#171717">2</text><text x="251" y="52" class="lbl">Test</text><text x="251" y="78" class="sub" style="fill:#2c2b29">on a preview copy</text><line x1="445" y1="47" x2="471" y2="47" stroke="#171717" stroke-width="1.6" marker-end="url(#a5)"/><rect x="477" y="2" width="202" height="90" fill="#ffd000" stroke="#171717" stroke-width="1.5"/><text x="489" y="26" class="arc" style="fill:#171717">3</text><text x="489" y="52" class="lbl">Deploy</text><text x="489" y="78" class="sub" style="fill:#2c2b29">to the live server</text></svg></div><div class="fig-cap"><span class="n">Fig 3.1</span>From building to going live.</div></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Updates go live safely and quickly, without breaking the website.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Restaurant</span><p class="small">A new menu page is checked on a preview link, then deployed in minutes.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Deployment, CI/CD with preview builds, and DevOps.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 3 · Going live">
+  <div class="page-inner">
+<div class="concept-head" id="c3-2"><div class="tag"><span class="num-chip">3.2</span><span class="eyebrow">Going live</span></div><h2>What is an API?</h2><p class="def">An API is a way for two pieces of software to talk and share information.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>Like a waiter: you order, the waiter tells the kitchen, and brings back your food.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Businesses use many services — payments, maps, SMS. APIs let them work together.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>One app sends a request to another app's API and gets an answer back:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Integration</b>Connecting software through APIs.</div></div></div>
+    <div class="figure mt-4"><div class="fig-body" style="padding:4mm"><svg viewBox="0 0 680 94"><defs><marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#171717"/></marker></defs><rect x="1" y="2" width="202" height="90" fill="#fbfaf6" stroke="#171717" stroke-width="1.5"/><text x="13" y="26" class="arc" style="fill:#171717">Ask</text><text x="13" y="52" class="lbl">Website</text><text x="13" y="78" class="sub" style="fill:#2c2b29">"Take ₹500 payment"</text><line x1="207" y1="47" x2="233" y2="47" stroke="#171717" stroke-width="1.6" marker-end="url(#a6)"/><rect x="239" y="2" width="202" height="90" fill="#dce8f2" stroke="#171717" stroke-width="1.5"/><text x="251" y="26" class="arc" style="fill:#171717">API</text><text x="251" y="52" class="lbl">Payment service</text><text x="251" y="78" class="sub" style="fill:#2c2b29">processes it</text><line x1="445" y1="47" x2="471" y2="47" stroke="#171717" stroke-width="1.6" marker-end="url(#a6)"/><rect x="477" y="2" width="202" height="90" fill="#ffd000" stroke="#171717" stroke-width="1.5"/><text x="489" y="26" class="arc" style="fill:#171717">Reply</text><text x="489" y="52" class="lbl">Answer</text><text x="489" y="78" class="sub" style="fill:#2c2b29">"Payment successful"</text></svg></div><div class="fig-cap"><span class="n">Fig 3.2</span>A website using a payment API.</div></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Businesses can add payments, maps, messages and more without building them from scratch.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Food delivery</span><p class="small">The app shows live rider location using a maps API.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">API development and integrations between systems.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 4 · Running">
+  <div class="page-inner">
+<div class="ch-band"><div><div class="k">Chapter 04</div><div class="t">Keeping it running</div></div><span data-sprite="sun" data-scale=".8"></span></div><div class="concept-head" id="c4-1"><div class="tag"><span class="num-chip">4.1</span><span class="eyebrow">Running</span></div><h2>What is website maintenance?</h2><p class="def">Website maintenance is the ongoing care that keeps a website updated, safe and working.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>Updating content, fixing bugs, installing security updates and checking backups.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Websites are not "done" at launch. Software ages, prices change and new threats appear.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>A team checks the website regularly and fixes problems before customers notice:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Bug</b>A mistake in software that makes it behave wrongly.</div></div></div>
+    <div class="mt-4"><div class="card soft"><div class="eyebrow mb-2">A typical maintenance checklist</div><ul class="list small" style="display:grid; grid-template-columns:repeat(2,1fr); gap:1.8mm 6mm;"><li style="margin:0">Install security updates</li><li style="margin:0">Check backups work</li><li style="margin:0">Fix broken links and bugs</li><li style="margin:0">Update prices and content</li><li style="margin:0">Check speed and uptime</li><li style="margin:0">Renew domain and SSL</li></ul></div></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Fewer breakdowns, better security, and a website that keeps helping the business.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Coaching institute</span><p class="small">Monthly checks catch an expired form link before admission season.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Maintenance and technical support for websites and apps NHB builds.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 4 · Running">
+  <div class="page-inner">
+<div class="concept-head" id="c4-2"><div class="tag"><span class="num-chip">4.2</span><span class="eyebrow">Running</span></div><h2>Why businesses need reliable infrastructure</h2><p class="def">Reliable infrastructure keeps a website fast, safe and online — every day.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>It is the combination of good hosting, security, backups, monitoring and maintenance.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Every minute a website is down or slow, customers leave and money is lost.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>Each part plays a role:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Uptime</b>The share of time a website is working.</div><div class="note"><span class="k">New word</span><b>Monitoring</b>Tools that alert the team if something breaks.</div></div></div>
+    <div class="mt-4"><table class="tbl mt-3"><tr><th style="width:32%">Part</th><th>Protects against</th></tr><tr><td>Good hosting / cloud</td><td>Slow pages and crashes</td></tr><tr><td>Security and HTTPS</td><td>Hackers and data theft</td></tr><tr><td>Backups</td><td>Losing data for good</td></tr><tr><td>Monitoring</td><td>Problems going unnoticed</td></tr><tr><td>Maintenance</td><td>Old software and bugs</td></tr></table></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Customers trust the business, sales continue, and problems are fixed fast.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Hospital</span><p class="small">A hospital's booking system stays online 24/7 because it is monitored and backed up.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Cloud infrastructure, deployment, security testing and ongoing support — together.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Review · Key words">
+  <div class="page-inner">
+<style>.gloss2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; } .gloss2 .gloss { grid-template-columns: 30mm 1fr; column-gap: 4mm; font-size: 10.5pt; padding: 2.2mm 0; }</style>
+    <div id="terms" class="eyebrow">Review · R1</div>
+    <h1 class="h-section mt-2">Key words</h1>
+    <p class="mt-2 muted">All the new words from this module, A to Z.</p>
+    <dl class="gloss2 mt-4"><div><div class="gloss"><dt>API</dt><dd>A way for software to talk.</dd></div><div class="gloss"><dt>Backup</dt><dd>A saved copy of data.</dd></div><div class="gloss"><dt>Bug</dt><dd>A mistake in software.</dd></div><div class="gloss"><dt>CI/CD</dt><dd>Automatic testing and deploying.</dd></div><div class="gloss"><dt>Cloud computing</dt><dd>Renting computing power online.</dd></div><div class="gloss"><dt>Data centre</dt><dd>A building full of servers.</dd></div><div class="gloss"><dt>Database</dt><dd>Organised stored information.</dd></div><div class="gloss"><dt>Deployment</dt><dd>Putting a website live.</dd></div><div class="gloss"><dt>Encrypt</dt><dd>Scramble data so only the receiver can read it.</dd></div><div class="gloss"><dt>Firewall</dt><dd>A filter that blocks attacks.</dd></div><div class="gloss"><dt>Hacker</dt><dd>Someone who breaks in without permission.</dd></div></div><div><div class="gloss"><dt>HTTPS</dt><dd>Secure website connection — the padlock.</dd></div><div class="gloss"><dt>Maintenance</dt><dd>Ongoing care of a website.</dd></div><div class="gloss"><dt>Monitoring</dt><dd>Alerts when something breaks.</dd></div><div class="gloss"><dt>Request</dt><dd>Asking a server for something.</dd></div><div class="gloss"><dt>Restore</dt><dd>Use a backup to fix a problem.</dd></div><div class="gloss"><dt>Scaling</dt><dd>Adding or removing power as needed.</dd></div><div class="gloss"><dt>Server</dt><dd>An always-on computer that serves websites.</dd></div><div class="gloss"><dt>SSL</dt><dd>Certificate that encrypts data.</dd></div><div class="gloss"><dt>Staging</dt><dd>A private copy for testing.</dd></div><div class="gloss"><dt>Uptime</dt><dd>Time a website is working.</dd></div></div></dl>
+  </div>
+</section>
+
+<section class="page" data-chapter="Review · Revision and FAQs">
+  <div class="page-inner">
+    <div id="revision" class="eyebrow">Review · R2</div>
+    <h1 class="h-section mt-2">Quick revision</h1>
+    <ul class="list mt-4"><li><strong>Server</strong> = always-on computer. <strong>Cloud</strong> = renting servers online.</li><li><strong>Database</strong> stores information. The server reads and writes it.</li><li>Browser → server → database → server → browser, in about a second.</li><li><strong>SSL</strong> encrypts data. <strong>HTTPS</strong> + padlock means the connection is secure.</li><li><strong>Backups</strong> let you restore. <strong>Deployment</strong> puts work live. <strong>APIs</strong> connect software.</li><li><strong>Maintenance</strong> and <strong>monitoring</strong> keep it all reliable.</li></ul>
+    <div class="rule mt-6"></div>
+    <h2 class="h-sub mt-5">Frequently asked questions</h2>
+    <div class="faq"><h3>Is the cloud safe?</h3><p>Big cloud providers are very secure, but the website itself must still be set up and maintained safely.</p></div><div class="faq"><h3>Does a small website need backups?</h3><p>Yes. Losing even a small website or its enquiries can hurt a business.</p></div><div class="faq"><h3>Is SSL expensive?</h3><p>Basic SSL certificates are often free or low-cost, and are standard today.</p></div><div class="faq"><h3>Why pay for maintenance after launch?</h3><p>Software needs updates and fixes. Maintenance prevents bigger, costlier problems later.</p></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Review · Quiz">
+  <div class="page-inner">
+    <div id="quiz" class="eyebrow">Review · R3</div>
+    <h1 class="h-section mt-2">Quiz</h1>
+    <p class="mt-1 muted">Choose the best answer, or write a short answer. Answers are on the next page.</p>
+    <div class="quiz-q"><div class="stem"><span class="n">01</span>An always-on computer that sends websites to people is a…</div><div class="opts" style="grid-template-columns:repeat(2,1fr)"><span data-k="A">Server</span><span data-k="B">Browser</span><span data-k="C">Logo</span><span data-k="D">Brochure</span></div></div><div class="quiz-q"><div class="stem"><span class="n">02</span>The padlock in the address bar means…</div><div class="opts" style="grid-template-columns:repeat(1,1fr)"><span data-k="A">The site is secure (HTTPS)</span><span data-k="B">The site is closed</span><span data-k="C">The site is free</span></div></div><div class="quiz-q"><div class="stem"><span class="n">03</span>A saved copy of a website's data is a…</div><div class="opts" style="grid-template-columns:repeat(3,1fr)"><span data-k="A">Backup</span><span data-k="B">Bug</span><span data-k="C">Domain</span></div></div><div class="quiz-q"><div class="stem"><span class="n">04</span>Putting a finished website live is called…</div><div class="opts" style="grid-template-columns:repeat(2,1fr)"><span data-k="A">Deployment</span><span data-k="B">Branding</span><span data-k="C">Ranking</span><span data-k="D">Printing</span></div></div><div class="quiz-q"><div class="stem"><span class="n">05</span>Software talking to other software uses an…</div><div class="opts" style="grid-template-columns:repeat(3,1fr)"><span data-k="A">API</span><span data-k="B">SSL</span><span data-k="C">SEO</span></div></div><div class="quiz-q"><div class="stem"><span class="n">06</span>True or false: a website is finished forever once it launches.</div><div class="opts" style="grid-template-columns:auto auto 1fr"><span data-k="T">True</span><span data-k="F">False</span></div></div><div class="quiz-q"><div class="stem"><span class="n">07</span>True or false: cloud computing lets a business add power when it gets busy.</div><div class="opts" style="grid-template-columns:auto auto 1fr"><span data-k="T">True</span><span data-k="F">False</span></div></div><div class="quiz-q"><div class="stem"><span class="n">08</span>A shop's website shows "Not secure". What is missing, and why does it matter?</div><div class="write-line"></div></div><div class="quiz-q"><div class="stem"><span class="n">09</span>A website was hacked and all data was lost. What should have been in place?</div><div class="write-line"></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Review · Answers">
+  <div class="page-inner">
+    <div class="eyebrow">Review · R3</div>
+    <h1 class="h-section mt-2 mb-4">Answers</h1>
+    <div class="answer"><span class="n">01</span><span class="a">A</span><span>Servers serve websites.</span></div><div class="answer"><span class="n">02</span><span class="a">A</span><span>It shows an encrypted HTTPS connection.</span></div><div class="answer"><span class="n">03</span><span class="a">A</span><span>Backups let you restore.</span></div><div class="answer"><span class="n">04</span><span class="a">A</span><span>Deployment makes it public.</span></div><div class="answer"><span class="n">05</span><span class="a">A</span><span>APIs let systems share information.</span></div><div class="answer"><span class="n">06</span><span class="a">F</span><span>It needs ongoing maintenance.</span></div><div class="answer"><span class="n">07</span><span class="a">T</span><span>That is called scaling.</span></div><div class="answer"><span class="n">08</span><span class="a">—</span><span>SSL/HTTPS. Without it, data isn't encrypted and customers may leave.</span></div><div class="answer"><span class="n">09</span><span class="a">—</span><span>Regular backups, security updates and monitoring.</span></div>
+    <div class="spacer"></div>
+    <div class="card soft mt-5" style="display:flex; gap:6mm; align-items:center;"><span data-sprite="dino" data-scale="1"></span>
+      <p class="small"><strong>How did you do?</strong> 7–9 right: you're ready for the next module. Fewer: read the Quick revision page and the key words again.</p></div>
+  </div>
+</section>
+
+<section class="page grid-paper" data-chapter="Review · Summary">
+  <div class="page-inner">
+    <div id="summary" class="eyebrow">Review · R4</div>
+    <h1 class="h-chapter mt-3">What you <span class="pixel-mark">learnt</span></h1>
+    <p class="lede mt-6">You can now explain what keeps a website running — and why reliable infrastructure protects a business.</p>
+    <div class="mt-8"><div class="obj"><span class="n">✓</span><p>Servers, cloud computing and databases</p></div><div class="obj"><span class="n">✓</span><p>How a website works end to end</p></div><div class="obj"><span class="n">✓</span><p>Website security, SSL, HTTPS and backups</p></div><div class="obj"><span class="n">✓</span><p>Deployment and APIs</p></div><div class="obj"><span class="n">✓</span><p>Maintenance and reliable infrastructure</p></div></div>
+    <div class="spacer"></div>
+    <div class="nhb-card mt-6" style="display:grid; grid-template-columns: 1fr auto; gap:6mm; align-items:center;">
+      <div><div class="eyebrow" style="color:var(--sun)">Up next</div><div class="h-sub mt-2" style="color:var(--ivory)">Testing and Quality Assurance</div><p class="small mt-2">Bugs, testing, QA and a practical checklist for checking a website before delivery.</p></div>
+      <span data-sprite="dinoRun" data-scale="1.1" data-colors='{"#":"#f5f3ed","w":"#171717"}'></span>
+    </div>
+  </div>
+</section>
+
+<section class="page bare dark grid-paper" data-chapter="Back cover">
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; padding:20mm;">
+    <img src="logo-light.png" alt="NeedHelpBuilding" style="height:12mm; width:auto; align-self:flex-start;">
+    <p class="mt-8" style="font-family:var(--pixel-font); font-weight:700; font-size:30pt; line-height:1.15; color:var(--ivory); max-width:150mm;">We don't just build technology. We help businesses make <span class="pixel-mark">better decisions</span>.</p>
+    <div class="spacer"></div>
+    <div style="position:relative; height:30mm;">
+      <span data-sprite="sun" data-scale="1.6" style="position:absolute; right:10mm; top:-4mm;"></span>
+      <span data-sprite="cloud" data-scale="1.1" style="position:absolute; left:50mm; top:0;"></span>
+      <span data-sprite="dino" data-scale="1.1" data-colors='{"#":"#f5f3ed","w":"#171717"}' style="position:absolute; left:4mm; bottom:.4mm;"></span>
+      <span data-sprite="cactus" data-scale="1.1" data-colors='{"#":"#f5f3ed"}' style="position:absolute; left:110mm; bottom:.4mm;"></span>
+      <div style="position:absolute; left:0; right:0; bottom:0; height:.5mm; background:var(--ivory);"></div>
+    </div>
+    <div class="cols-3 mt-6" style="color:#d9d6ce; font-size:10.5pt; line-height:1.5;">
+      <div><div class="eyebrow" style="color:var(--sun)">Website</div>needhelpbuilding.com</div>
+      <div><div class="eyebrow" style="color:var(--sun)">Email</div>hello@needhelpbuilding.com</div>
+      <div><div class="eyebrow" style="color:var(--sun)">Phone / WhatsApp</div>+91 92190 61093</div>
+    </div>
+    <p class="mt-6" style="font-family:var(--mono); font-size:8pt; letter-spacing:.08em; text-transform:uppercase; color:#8c887f;">Digital Awareness Handbook Series · Module 07 of 10 · Internal training for NHB Management Interns · Edition 1.0 · 2026</p>
+  </div>
+</section>

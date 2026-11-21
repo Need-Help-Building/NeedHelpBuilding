@@ -1,0 +1,272 @@
+<section class="page bare grid-paper cover" data-chapter="Cover">
+  <style>
+    .cover .top { position: absolute; top: 16mm; left: 20mm; right: 20mm; display: flex; justify-content: space-between; align-items: center; }
+    .cover .top img { height: 9mm; }
+    .cover .mod { position: absolute; top: 58mm; left: 20mm; right: 20mm; }
+    .cover h1 { font-family: var(--pixel-font); font-weight: 700; font-size: 48pt; line-height: 1.12; letter-spacing: -.015em; margin-top: 10mm; }
+    .cover .sub { font-size: 16pt; line-height: 1.45; color: var(--ink-3); margin-top: 8mm; max-width: 140mm; }
+    .cover .scene { position: absolute; left: 0; right: 0; bottom: 34mm; height: 70mm; }
+    .cover .meta { position: absolute; left: 20mm; right: 20mm; bottom: 12mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; border-top: 1.5px solid var(--ink); padding-top: 3.5mm; }
+    .cover .meta div { font-size: 10.5pt; line-height: 1.4; }
+    .cover .meta .eyebrow { margin-bottom: 1mm; }
+  </style>
+  <div class="top"><img src="logo-ink.png" alt="NeedHelpBuilding"><span class="eyebrow" style="color:var(--ink)">Digital Awareness Handbook Series</span></div>
+  <div class="mod">
+    <div class="eyebrow" style="color:var(--ink); display:flex; gap:3mm; align-items:center;"><span class="num-chip">Module 08 / 10</span> <span>Testing</span></div>
+    <h1>Testing and<br>Quality <span class="pixel-mark">Assurance</span></h1>
+    <p class="sub">Bugs, testing and quality checks — and a practical checklist to use before any website is delivered.</p>
+  </div>
+  <div class="scene">
+    <span data-sprite="sun" data-scale="2.6" style="position:absolute; right:26mm; top:-6mm;"></span>
+    <span data-sprite="cloud" data-scale="1.6" style="position:absolute; right:58mm; top:18mm;"></span>
+    <span data-sprite="cloudSmall" data-scale="1.5" style="position:absolute; left:92mm; top:4mm;"></span>
+    <span data-sprite="ptero" data-scale="1.1" style="position:absolute; left:70mm; top:26mm;"></span>
+    <span data-sprite="dino" data-scale="1.6" style="position:absolute; left:26mm; bottom:.5mm;"></span>
+    <span data-sprite="saguaro" data-scale="1.6" style="position:absolute; left:120mm; bottom:.5mm;"></span>
+    <span data-sprite="cactus" data-scale="1.4" style="position:absolute; left:134mm; bottom:.5mm;"></span>
+    <div style="position:absolute; left:0; right:0; bottom:0; height:.6mm; background:var(--ink);"></div>
+  </div>
+  <div class="meta">
+    <div><div class="eyebrow">Written for</div>NHB Management Interns</div>
+    <div><div class="eyebrow">Level</div>Beginner — no technical knowledge needed</div>
+    <div><div class="eyebrow">Edition</div>1.0 · 2026 · Internal training</div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Welcome">
+  <div class="page-inner">
+    <div class="eyebrow">Module introduction</div>
+    <h1 class="h-chapter mt-3">Check it <span class="pixel-mark">before</span> customers do.</h1>
+    <p class="lede mt-5">Every website and app has mistakes at first. Testing finds them before customers do.</p>
+    <div class="row mt-6">
+      <div class="stack"><p>You will learn what bugs are, what quality assurance means, and the main types of testing.</p><p>At the end is a practical, tick-box checklist for checking a website before it is delivered to a client.</p></div>
+      <div class="aside">
+        <div class="note"><span class="k">Who this is for</span>NHB Management Interns.</div>
+        <div class="note tip"><span class="k">Time to read</span>About 40 minutes.</div>
+      </div>
+    </div>
+    <div class="rule mt-8"></div>
+    <h2 class="h-sub mt-6">How each topic is explained</h2>
+    <p class="small muted mt-2">Every topic answers the same six questions, in the same order.</p>
+    <div class="cols-3 mt-4" style="gap:4mm 5mm;"><div class="q" style="margin-top:0"><div class="qn">01</div><div><div class="ql" style="margin-top:2mm">What is it?</div></div></div><div class="q" style="margin-top:0"><div class="qn">02</div><div><div class="ql" style="margin-top:2mm">Why does it exist?</div></div></div><div class="q" style="margin-top:0"><div class="qn">03</div><div><div class="ql" style="margin-top:2mm">How does it work?</div></div></div><div class="q" style="margin-top:0"><div class="qn">04</div><div><div class="ql">How does it help a business?</div></div></div><div class="q" style="margin-top:0"><div class="qn">05</div><div><div class="ql" style="margin-top:2mm">Real-world example</div></div></div><div class="q" style="margin-top:0"><div class="qn">06</div><div><div class="ql" style="margin-top:2mm">What does NHB offer?</div></div></div></div>
+    <div class="spacer"></div>
+    <div class="cols-3 mt-6" style="align-items:stretch;">
+      <div class="note"><span class="k">New word</span>New words are explained in the margin, next to the text.</div>
+      <div class="card example" style="padding:4mm"><span class="card-label">Example</span><p class="small">Shows the idea in a real business.</p></div>
+      <div class="nhb-card" style="padding:4mm"><div class="head"><span class="t">What NHB offers</span></div><p class="small">How NHB can help. Final work depends on each project.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Objectives and contents">
+  <div class="page-inner">
+    <div class="eyebrow">Learning objectives</div>
+    <h1 class="h-section mt-2">After this module, you can…</h1>
+    <ul class="list mt-4" style="display:grid; grid-template-columns:1fr 1fr; gap:2.4mm 8mm;"><li style="margin:0">Explain software testing and bugs</li><li style="margin:0">Explain quality assurance (QA)</li><li style="margin:0">Explain compatibility, performance and beta testing</li><li style="margin:0">Explain security and penetration testing</li><li style="margin:0">Explain why testing matters before delivery</li><li style="margin:0">Use a pre-delivery website checklist</li></ul>
+    <div class="rule mt-8"></div>
+    <div class="eyebrow mt-6">Table of contents</div>
+    <h1 class="h-section mt-2">Contents</h1>
+    <div class="toc2 mt-2"><ul class="toc"><li class="ch"><span class="no">01</span><span class="t">Basics</span><span class="pg" data-ref="c1-1"></span></li><li class="sub"><span class="no">1.1</span><span class="t">Software testing</span><span class="pg" data-ref="c1-1"></span></li><li class="sub"><span class="no">1.2</span><span class="t">Bug</span><span class="pg" data-ref="c1-2"></span></li><li class="sub"><span class="no">1.3</span><span class="t">Quality assurance</span><span class="pg" data-ref="c1-3"></span></li><li class="ch"><span class="no">02</span><span class="t">Types</span><span class="pg" data-ref="c2-1"></span></li><li class="sub"><span class="no">2.1</span><span class="t">Compatibility testing</span><span class="pg" data-ref="c2-1"></span></li><li class="sub"><span class="no">2.2</span><span class="t">Performance testing</span><span class="pg" data-ref="c2-2"></span></li><li class="sub"><span class="no">2.3</span><span class="t">Beta testing</span><span class="pg" data-ref="c2-3"></span></li><li class="ch"><span class="no">03</span><span class="t">Security</span><span class="pg" data-ref="c3-1"></span></li><li class="sub"><span class="no">3.1</span><span class="t">Security testing</span><span class="pg" data-ref="c3-1"></span></li></ul><ul class="toc"><li class="sub"><span class="no">3.2</span><span class="t">Penetration testing</span><span class="pg" data-ref="c3-2"></span></li><li class="ch"><span class="no">04</span><span class="t">Delivery</span><span class="pg" data-ref="c4-1"></span></li><li class="sub"><span class="no">4.1</span><span class="t">Why testing matters</span><span class="pg" data-ref="c4-1"></span></li><li class="sub"><span class="no">4.2</span><span class="t">Pre-delivery checklist</span><span class="pg" data-ref="c4-2"></span></li><li class="ch"><span class="no">R</span><span class="t">Review</span><span class="pg" data-ref="terms"></span></li><li class="sub"><span class="no">R1</span><span class="t">Key words</span><span class="pg" data-ref="terms"></span></li><li class="sub"><span class="no">R2</span><span class="t">Quick revision and FAQs</span><span class="pg" data-ref="revision"></span></li><li class="sub"><span class="no">R3</span><span class="t">Quiz and answers</span><span class="pg" data-ref="quiz"></span></li><li class="sub"><span class="no">R4</span><span class="t">Summary</span><span class="pg" data-ref="summary"></span></li></ul></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 1 · Basics">
+  <div class="page-inner">
+<div class="ch-band"><div><div class="k">Chapter 01</div><div class="t">Testing basics</div></div><span data-sprite="dino" data-scale=".8" data-colors='{"#":"#f5f3ed","w":"#171717"}'></span></div><div class="concept-head" id="c1-1"><div class="tag"><span class="num-chip">1.1</span><span class="eyebrow">Basics</span></div><h2>What is software testing?</h2><p class="def">Software testing means checking that a website or app works the way it should.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>Testers click, type, book and pay — like real customers — to see what breaks.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>People make mistakes when building software. Testing catches them early.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>Testers follow a list of checks, write down problems, and check again after fixes:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Tester</b>A person who checks software for problems.</div></div></div>
+    <div class="figure mt-4"><div class="fig-body" style="padding:4mm"><svg viewBox="0 0 680 112"><defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#171717"/></marker></defs><rect x="1" y="2" width="142" height="108" fill="#fbfaf6" stroke="#171717" stroke-width="1.5"/><text x="13" y="26" class="arc" style="fill:#171717">1</text><text x="13" y="52" class="lbl">Test</text><text x="13" y="78" class="sub" style="fill:#2c2b29">try every</text><text x="13" y="96" class="sub" style="fill:#2c2b29">feature</text><line x1="148" y1="56" x2="174" y2="56" stroke="#171717" stroke-width="1.6" marker-end="url(#a1)"/><rect x="180" y="2" width="142" height="108" fill="#dce8f2" stroke="#171717" stroke-width="1.5"/><text x="192" y="26" class="arc" style="fill:#171717">2</text><text x="192" y="52" class="lbl">Report</text><text x="192" y="78" class="sub" style="fill:#2c2b29">write down</text><text x="192" y="96" class="sub" style="fill:#2c2b29">problems</text><line x1="326" y1="56" x2="352" y2="56" stroke="#171717" stroke-width="1.6" marker-end="url(#a1)"/><rect x="358" y="2" width="142" height="108" fill="#fbfaf6" stroke="#171717" stroke-width="1.5"/><text x="370" y="26" class="arc" style="fill:#171717">3</text><text x="370" y="52" class="lbl">Fix</text><text x="370" y="78" class="sub" style="fill:#2c2b29">developers</text><text x="370" y="96" class="sub" style="fill:#2c2b29">repair</text><line x1="504" y1="56" x2="530" y2="56" stroke="#171717" stroke-width="1.6" marker-end="url(#a1)"/><rect x="536" y="2" width="142" height="108" fill="#ffd000" stroke="#171717" stroke-width="1.5"/><text x="548" y="26" class="arc" style="fill:#171717">4</text><text x="548" y="52" class="lbl">Re-test</text><text x="548" y="78" class="sub" style="fill:#2c2b29">check the fix</text><text x="548" y="96" class="sub" style="fill:#2c2b29">works</text></svg></div><div class="fig-cap"><span class="n">Fig 1.1</span>The testing loop.</div></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Customers get a smooth experience, and the business avoids embarrassing failures.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Online store</span><p class="small">Testing finds that the discount code adds money instead of taking it off.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">QA and testing as a standard part of every project.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 1 · Basics">
+  <div class="page-inner">
+<div class="concept-head" id="c1-2"><div class="tag"><span class="num-chip">1.2</span><span class="eyebrow">Basics</span></div><h2>What is a bug?</h2><p class="def">A bug is a mistake in software that makes it behave wrongly.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>A button that does nothing, a wrong total, a page that won't load — all bugs.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Software is complex. Small mistakes in code or design are normal and expected.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>Bugs are found, written down with clear steps, ranked by how serious they are, and fixed:</p></div></div></div><div class="aside"><div class="note tip"><span class="k">Tip</span><b>Good bug report</b>Say what you did, what happened, and what should have happened.</div></div></div>
+    <div class="mt-4"><table class="tbl mt-3"><tr><th style="width:26%">Seriousness</th><th>Example</th></tr><tr><td>Critical</td><td>Customers can't pay or book at all</td></tr><tr><td>High</td><td>A main page is broken on iPhones</td></tr><tr><td>Medium</td><td>A form shows the wrong error message</td></tr><tr><td>Low</td><td>A small spelling mistake</td></tr></table></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Fixing serious bugs first protects sales and the business's reputation.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Hospital</span><p class="small">A bug books two patients into the same slot. It is fixed before launch.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Bug fixing, code rescue and error fixing — including for software built by others.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 1 · Basics">
+  <div class="page-inner">
+<div class="concept-head" id="c1-3"><div class="tag"><span class="num-chip">1.3</span><span class="eyebrow">Basics</span></div><h2>What is quality assurance?</h2><p class="def">Quality assurance (QA) is the whole process of making sure software is good — not just testing at the end.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>Testing finds problems. QA also works to <strong>prevent</strong> them, with clear plans and checks at every stage.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>It is cheaper to prevent a problem than to fix it after launch.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>QA adds checks throughout the project, not just at the end:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Test automation</b>Software that runs tests automatically, again and again.</div></div></div>
+    <div class="figure mt-4"><div class="fig-body" style="padding:4mm"><svg viewBox="0 0 680 112"><rect x="1" y="2" width="156" height="108" fill="#fbfaf6" stroke="#171717" stroke-width="1.5"/><text x="13" y="26" class="mono" style="fill:#171717">Plan</text><text x="13" y="52" class="lbl">Clear goals</text><text x="13" y="78" class="sub" style="fill:#2c2b29">what "good" means</text><rect x="175" y="2" width="156" height="108" fill="#fbfaf6" stroke="#171717" stroke-width="1.5"/><text x="187" y="26" class="mono" style="fill:#171717">Build</text><text x="187" y="52" class="lbl">Reviews</text><text x="187" y="78" class="sub" style="fill:#2c2b29">code is checked</text><rect x="349" y="2" width="156" height="108" fill="#dce8f2" stroke="#171717" stroke-width="1.5"/><text x="361" y="26" class="mono" style="fill:#171717">Test</text><text x="361" y="52" class="lbl">Testing</text><text x="361" y="78" class="sub" style="fill:#2c2b29">manual and</text><text x="361" y="96" class="sub" style="fill:#2c2b29">automatic</text><rect x="523" y="2" width="156" height="108" fill="#ffd000" stroke="#171717" stroke-width="1.5"/><text x="535" y="26" class="mono" style="fill:#171717">Launch</text><text x="535" y="52" class="lbl">Final checks</text><text x="535" y="78" class="sub" style="fill:#2c2b29">before delivery</text></svg></div><div class="fig-cap"><span class="n">Fig 1.2</span>QA happens at every stage.</div></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Fewer problems, faster delivery, and higher customer trust.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Startup</span><p class="small">Automated tests run on every update, so old features don't break.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">QA and test automation, built into the way NHB works.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 2 · Types">
+  <div class="page-inner">
+<div class="ch-band"><div><div class="k">Chapter 02</div><div class="t">Types of testing</div></div><span data-sprite="saguaro" data-scale=".8" data-colors='{"#":"#f5f3ed","w":"#171717"}'></span></div><div class="concept-head" id="c2-1"><div class="tag"><span class="num-chip">2.1</span><span class="eyebrow">Types</span></div><h2>What is compatibility testing?</h2><p class="def">Compatibility testing checks that a website or app works on different devices, browsers and screen sizes.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>Testing on Android and iPhone, on Chrome, Safari, Edge and Firefox, on phones, tablets and laptops.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Customers use many devices. Something that works on one can break on another.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>Testers check the same features on a list of common devices and browsers:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Device</b>Any phone, tablet or computer.</div></div></div>
+    <div class="mt-4"><table class="tbl mt-3"><tr><th style="width:26%">Check on</th><th>Examples</th></tr><tr><td>Phones</td><td>Android, iPhone — small and large</td></tr><tr><td>Browsers</td><td>Chrome, Safari, Edge, Firefox</td></tr><tr><td>Screens</td><td>Phone, tablet, laptop, large monitor</td></tr></table></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Every customer gets a working experience, whatever device they use.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Clothing shop</span><p class="small">The size chart works on Android but is cut off on iPhones. It's fixed before launch.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Compatibility testing across browsers and devices.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 2 · Types">
+  <div class="page-inner">
+<div class="concept-head" id="c2-2"><div class="tag"><span class="num-chip">2.2</span><span class="eyebrow">Types</span></div><h2>What is performance testing?</h2><p class="def">Performance testing checks how fast a website is, and how it behaves when many people use it at once.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>It measures speed, and checks the site doesn't crash under heavy traffic.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Slow websites lose customers. Crashes during a sale lose money.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>Tools measure loading speed and simulate many visitors at once:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Load testing</b>Pretending thousands of people visit at once, to see what happens.</div></div></div>
+    <div class="figure mt-4"><div class="fig-body" style="padding:4mm"><svg viewBox="0 0 680 94"><rect x="1" y="2" width="214" height="90" fill="#fff3b8" stroke="#171717" stroke-width="1.5"/><text x="13" y="26" class="mono" style="fill:#171717">Speed</text><text x="13" y="52" class="lbl">How fast?</text><text x="13" y="78" class="sub" style="fill:#2c2b29">page load time</text><rect x="233" y="2" width="214" height="90" fill="#dce8f2" stroke="#171717" stroke-width="1.5"/><text x="245" y="26" class="mono" style="fill:#171717">Load</text><text x="245" y="52" class="lbl">How many?</text><text x="245" y="78" class="sub" style="fill:#2c2b29">visitors at once</text><rect x="465" y="2" width="214" height="90" fill="#ead9e4" stroke="#171717" stroke-width="1.5"/><text x="477" y="26" class="mono" style="fill:#171717">Limit</text><text x="477" y="52" class="lbl">When does it break?</text><text x="477" y="78" class="sub" style="fill:#2c2b29">and why</text></svg></div><div class="fig-cap"><span class="n">Fig 2.1</span>Three questions performance testing answers.</div></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Fast pages keep visitors, and the site survives busy days.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Online store</span><p class="small">Load testing before Diwali shows the checkout slows down. It's fixed in time.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Performance and load testing.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 2 · Types">
+  <div class="page-inner">
+<div class="concept-head" id="c2-3"><div class="tag"><span class="num-chip">2.3</span><span class="eyebrow">Types</span></div><h2>What is beta testing?</h2><p class="def">Beta testing means letting a small group of real users try the product before the full launch.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>A "beta" is an almost-finished version. Real users try it and share feedback.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>The team knows the product too well. Real users find problems the team missed.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>Invite a small group, let them use it normally, collect feedback, then fix and improve:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Feedback</b>Opinions and problems reported by users.</div></div></div>
+    <div class="figure mt-4"><div class="fig-body" style="padding:4mm"><svg viewBox="0 0 680 94"><defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#171717"/></marker></defs><rect x="1" y="2" width="142" height="90" fill="#fbfaf6" stroke="#171717" stroke-width="1.5"/><text x="13" y="26" class="arc" style="fill:#171717">1</text><text x="13" y="52" class="lbl">Invite</text><text x="13" y="78" class="sub" style="fill:#2c2b29">a small group</text><line x1="148" y1="47" x2="174" y2="47" stroke="#171717" stroke-width="1.6" marker-end="url(#a4)"/><rect x="180" y="2" width="142" height="90" fill="#dce8f2" stroke="#171717" stroke-width="1.5"/><text x="192" y="26" class="arc" style="fill:#171717">2</text><text x="192" y="52" class="lbl">Use</text><text x="192" y="78" class="sub" style="fill:#2c2b29">in real life</text><line x1="326" y1="47" x2="352" y2="47" stroke="#171717" stroke-width="1.6" marker-end="url(#a4)"/><rect x="358" y="2" width="142" height="90" fill="#fbfaf6" stroke="#171717" stroke-width="1.5"/><text x="370" y="26" class="arc" style="fill:#171717">3</text><text x="370" y="52" class="lbl">Feedback</text><text x="370" y="78" class="sub" style="fill:#2c2b29">what was hard?</text><line x1="504" y1="47" x2="530" y2="47" stroke="#171717" stroke-width="1.6" marker-end="url(#a4)"/><rect x="536" y="2" width="142" height="90" fill="#ffd000" stroke="#171717" stroke-width="1.5"/><text x="548" y="26" class="arc" style="fill:#171717">4</text><text x="548" y="52" class="lbl">Improve</text><text x="548" y="78" class="sub" style="fill:#2c2b29">then launch</text></svg></div><div class="fig-cap"><span class="n">Fig 2.2</span>How beta testing works.</div></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>A better product at launch, with fewer surprises.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Restaurant</span><p class="small">A café tests its new ordering app with 30 regular customers for two weeks.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Preview builds that clients and test users can try before launch.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 3 · Security">
+  <div class="page-inner">
+<div class="ch-band"><div><div class="k">Chapter 03</div><div class="t">Security testing</div></div><span data-sprite="dinoRun" data-scale=".8" data-colors='{"#":"#f5f3ed","w":"#171717"}'></span></div><div class="concept-head" id="c3-1"><div class="tag"><span class="num-chip">3.1</span><span class="eyebrow">Security</span></div><h2>What is security testing?</h2><p class="def">Security testing checks that a website or app protects its data and can't easily be misused.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>It looks for weak spots: weak passwords, unsafe forms, missing updates, exposed data.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Hackers look for these weak spots. It's better to find them first.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>Testers check settings, logins, forms and data handling against a list of common risks:</p></div></div></div><div class="aside"><div class="note"><span class="k">New word</span><b>Vulnerability</b>A weak spot an attacker could use.</div></div></div>
+    <div class="mt-4"><div class="card soft"><div class="eyebrow mb-2">Common things checked</div><ul class="list small" style="display:grid; grid-template-columns:repeat(2,1fr); gap:1.8mm 6mm;"><li style="margin:0">Strong logins and passwords</li><li style="margin:0">Safe forms</li><li style="margin:0">HTTPS everywhere</li><li style="margin:0">Software up to date</li><li style="margin:0">Private data hidden</li><li style="margin:0">Admin area protected</li></ul></div></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Protects customer data and the business's reputation.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Clinic</span><p class="small">Security testing finds that old patient files can be opened by anyone with the link. It's fixed.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Security reviews as part of every build.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 3 · Security">
+  <div class="page-inner">
+<div class="concept-head" id="c3-2"><div class="tag"><span class="num-chip">3.2</span><span class="eyebrow">Security</span></div><h2>What is penetration testing?</h2><p class="def">Penetration testing (pen testing) is a planned, permitted attempt to break into a system, to find weaknesses before real attackers do.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>Experts act like hackers — but with the owner's written permission.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>Some weaknesses only show up when someone really tries to break in.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>The scope is agreed, testers try to break in, then report what they found and how to fix it:</p></div></div></div><div class="aside"><div class="note remember"><span class="k">Remember</span><b>Permission first</b>Pen testing is only done with the owner's written permission.</div></div></div>
+    <div class="figure mt-4"><div class="fig-body" style="padding:4mm"><svg viewBox="0 0 680 112"><defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#171717"/></marker></defs><rect x="1" y="2" width="142" height="108" fill="#fbfaf6" stroke="#171717" stroke-width="1.5"/><text x="13" y="26" class="arc" style="fill:#171717">1</text><text x="13" y="52" class="lbl">Agree</text><text x="13" y="78" class="sub" style="fill:#2c2b29">what to test</text><line x1="148" y1="56" x2="174" y2="56" stroke="#171717" stroke-width="1.6" marker-end="url(#a5)"/><rect x="180" y="2" width="142" height="108" fill="#ead9e4" stroke="#171717" stroke-width="1.5"/><text x="192" y="26" class="arc" style="fill:#171717">2</text><text x="192" y="52" class="lbl">Attack</text><text x="192" y="78" class="sub" style="fill:#2c2b29">safely, as a</text><text x="192" y="96" class="sub" style="fill:#2c2b29">hacker would</text><line x1="326" y1="56" x2="352" y2="56" stroke="#171717" stroke-width="1.6" marker-end="url(#a5)"/><rect x="358" y="2" width="142" height="108" fill="#dce8f2" stroke="#171717" stroke-width="1.5"/><text x="370" y="26" class="arc" style="fill:#171717">3</text><text x="370" y="52" class="lbl">Report</text><text x="370" y="78" class="sub" style="fill:#2c2b29">weak spots found</text><line x1="504" y1="56" x2="530" y2="56" stroke="#171717" stroke-width="1.6" marker-end="url(#a5)"/><rect x="536" y="2" width="142" height="108" fill="#ffd000" stroke="#171717" stroke-width="1.5"/><text x="548" y="26" class="arc" style="fill:#171717">4</text><text x="548" y="52" class="lbl">Fix</text><text x="548" y="78" class="sub" style="fill:#2c2b29">and test again</text></svg></div><div class="fig-cap"><span class="n">Fig 3.1</span>The steps of a penetration test.</div></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Serious risks are found and fixed before they cost the business money or trust.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · Fintech startup</span><p class="small">Before launch, a payments app is pen tested to protect customer money.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Penetration testing and security assessment.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 4 · Delivery">
+  <div class="page-inner">
+<div class="ch-band"><div><div class="k">Chapter 04</div><div class="t">Before delivery</div></div><span data-sprite="sun" data-scale=".8"></span></div><div class="concept-head" id="c4-1"><div class="tag"><span class="num-chip">4.1</span><span class="eyebrow">Delivery</span></div><h2>Why testing matters before delivery</h2><p class="def">Testing before delivery protects the client, their customers, and NHB's reputation.</p></div>
+    <div class="row"><div><div class="q "><div class="qn">01</div><div><div class="ql">What is it?</div><p>Delivering untested work is like serving food without tasting it.</p></div></div><div class="q "><div class="qn">02</div><div><div class="ql">Why does it exist?</div><p>The first impression of a new website or app is hard to change.</p></div></div><div class="q "><div class="qn">03</div><div><div class="ql">How does it work?</div><p>Problems get more expensive to fix the later they are found:</p></div></div></div><div class="aside"><div class="note remember"><span class="k">Remember</span><b>Test early</b>The earlier a bug is found, the cheaper it is to fix.</div></div></div>
+    <div class="mt-4"><table class="tbl mt-3"><tr><th style="width:40%">When the bug is found</th><th>What it costs</th></tr><tr><td>During planning</td><td>A quick change to the plan</td></tr><tr><td>During building</td><td>Some time to fix</td></tr><tr><td>Just before launch</td><td>Delays and stress</td></tr><tr><td>After launch</td><td>Lost customers, money and trust</td></tr></table></div>
+    <div class="q mt-4"><div class="qn">04</div><div><div class="ql">How does it help a business?</div><p>Happy clients, smooth launches and fewer emergency fixes.</p></div></div>
+    <div class="spacer"></div>
+    <div class="cols-2 mt-4" style="align-items:stretch;"><div class="card example"><span class="card-label">05 · Example · School</span><p class="small">Admission forms are tested before results day, when thousands of parents visit.</p></div><div class="nhb-card"><div class="head"><span class="t">06 · What NHB offers</span><img src="logo-light.png" alt="NHB"></div><p class="small">Functional, security and load testing before launch — as part of NHB's process.</p></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 4 · Delivery">
+  <div class="page-inner">
+<div class="concept-head" id="c4-2"><div class="tag"><span class="num-chip">4.2</span><span class="eyebrow">Checklist</span></div><h2>Pre-delivery website checklist</h2><p class="def">Use this before a website is handed to a client. Tick each box. If any box can't be ticked, it isn't ready.</p></div>
+<div class="cols-2" style="gap:6mm 6mm; align-items:start;">
+<div class="chk-group"><h3>1 · Content</h3><ul class="chk"><li>No spelling or grammar mistakes</li><li>Business name, phone, email and address are correct</li><li>Prices, timings and menus are up to date</li><li>All images load and look sharp</li><li>No placeholder text (like "Lorem ipsum") left</li></ul></div>
+<div class="chk-group"><h3>2 · Links and menus</h3><ul class="chk"><li>Every menu link opens the right page</li><li>No broken links (pages that say "not found")</li><li>Logo goes back to the homepage</li><li>Phone numbers start a call on mobile</li><li>WhatsApp and social links open correctly</li></ul></div>
+<div class="chk-group"><h3>3 · Forms</h3><ul class="chk"><li>Every form can be sent</li><li>The business receives the message</li><li>Required boxes show a clear error if empty</li><li>A "thank you" message appears after sending</li><li>Spam protection is working</li></ul></div>
+<div class="chk-group"><h3>4 · Phones and browsers</h3><ul class="chk"><li>Looks right on Android and iPhone</li><li>Looks right on a tablet and a laptop</li><li>Works in Chrome, Safari, Edge and Firefox</li><li>Text is readable without zooming</li><li>Buttons are easy to tap</li></ul></div>
+</div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Ch 4 · Delivery">
+  <div class="page-inner">
+<div class="eyebrow" id="c4-3">Pre-delivery website checklist · continued</div>
+<div class="cols-2 mt-4" style="gap:6mm 6mm; align-items:start;">
+<div class="chk-group"><h3>5 · Speed</h3><ul class="chk"><li>Homepage loads quickly on mobile data</li><li>Images are compressed (not huge files)</li><li>No slow pages or long waits</li><li>Speed test score checked and recorded</li></ul></div>
+<div class="chk-group"><h3>6 · Security</h3><ul class="chk"><li>HTTPS padlock shows on every page</li><li>Admin passwords are strong and private</li><li>Software and plugins are up to date</li><li>Backups are set up and tested</li></ul></div>
+<div class="chk-group"><h3>7 · Search basics (SEO)</h3><ul class="chk"><li>Every page has a clear title</li><li>Every page has a short description</li><li>XML sitemap is created</li><li>Website is connected to Google tools</li><li>Google Business Profile links to the site</li></ul></div>
+<div class="chk-group"><h3>8 · Final checks</h3><ul class="chk"><li>Privacy policy page is live</li><li>Small site icon (favicon) shows in the tab</li><li>Analytics is tracking visits</li><li>Domain and SSL renewal dates are noted</li><li>Client has logins and a short handover guide</li></ul></div>
+</div>
+<div class="spacer"></div>
+<div class="card soft mt-5" style="display:flex; gap:6mm; align-items:center;"><span data-sprite="dino" data-scale="1"></span><p class="small"><strong>Tip:</strong> test like a customer, not like the person who built it. Ask someone new to try to book, buy or enquire — and watch where they get stuck.</p></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Review · Key words">
+  <div class="page-inner">
+<style>.gloss2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; } .gloss2 .gloss { grid-template-columns: 30mm 1fr; column-gap: 4mm; font-size: 10.5pt; padding: 2.2mm 0; }</style>
+    <div id="terms" class="eyebrow">Review · R1</div>
+    <h1 class="h-section mt-2">Key words</h1>
+    <p class="mt-2 muted">All the new words from this module, A to Z.</p>
+    <dl class="gloss2 mt-4"><div><div class="gloss"><dt>Beta testing</dt><dd>Real users try a product before launch.</dd></div><div class="gloss"><dt>Bug</dt><dd>A mistake that makes software behave wrongly.</dd></div><div class="gloss"><dt>Bug report</dt><dd>A clear note describing a bug.</dd></div><div class="gloss"><dt>Compatibility testing</dt><dd>Checking devices and browsers.</dd></div><div class="gloss"><dt>Device</dt><dd>A phone, tablet or computer.</dd></div><div class="gloss"><dt>Feedback</dt><dd>Opinions and problems from users.</dd></div><div class="gloss"><dt>Load testing</dt><dd>Testing with many users at once.</dd></div><div class="gloss"><dt>Penetration testing</dt><dd>Permitted attempt to break in.</dd></div></div><div><div class="gloss"><dt>Performance testing</dt><dd>Checking speed and heavy use.</dd></div><div class="gloss"><dt>QA</dt><dd>Quality assurance: making software good.</dd></div><div class="gloss"><dt>Re-test</dt><dd>Checking a fix works.</dd></div><div class="gloss"><dt>Security testing</dt><dd>Checking for weak spots.</dd></div><div class="gloss"><dt>Software testing</dt><dd>Checking software works properly.</dd></div><div class="gloss"><dt>Test automation</dt><dd>Software that runs tests by itself.</dd></div><div class="gloss"><dt>Tester</dt><dd>A person who checks software.</dd></div><div class="gloss"><dt>Vulnerability</dt><dd>A weak spot attackers could use.</dd></div></div></dl>
+  </div>
+</section>
+
+<section class="page" data-chapter="Review · Revision and FAQs">
+  <div class="page-inner">
+    <div id="revision" class="eyebrow">Review · R2</div>
+    <h1 class="h-section mt-2">Quick revision</h1>
+    <ul class="list mt-4"><li><strong>Testing</strong> finds problems. <strong>QA</strong> also prevents them.</li><li>A <strong>bug</strong> is a mistake. Fix serious bugs first.</li><li><strong>Compatibility</strong> = devices and browsers. <strong>Performance</strong> = speed and heavy use.</li><li><strong>Beta testing</strong> = real users try it first.</li><li><strong>Security testing</strong> finds weak spots. <strong>Pen testing</strong> tries to break in — with permission.</li><li>The earlier a bug is found, the cheaper it is. Use the checklist before every delivery.</li></ul>
+    <div class="rule mt-6"></div>
+    <h2 class="h-sub mt-5">Frequently asked questions</h2>
+    <div class="faq"><h3>Can testing find every bug?</h3><p>No, but good testing finds the important ones before customers do.</p></div><div class="faq"><h3>Who should test?</h3><p>Testers, developers and also real users — each finds different problems.</p></div><div class="faq"><h3>Is pen testing legal?</h3><p>Yes, when the owner gives written permission and the scope is agreed.</p></div><div class="faq"><h3>How long should testing take?</h3><p>It depends on the project. It should be planned in from the start, not squeezed in at the end.</p></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Review · Quiz">
+  <div class="page-inner">
+    <div id="quiz" class="eyebrow">Review · R3</div>
+    <h1 class="h-section mt-2">Quiz</h1>
+    <p class="mt-1 muted">Choose the best answer, or write a short answer. Answers are on the next page.</p>
+    <div class="quiz-q"><div class="stem"><span class="n">01</span>A mistake that makes software behave wrongly is a…</div><div class="opts" style="grid-template-columns:repeat(2,1fr)"><span data-k="A">Bug</span><span data-k="B">Logo</span><span data-k="C">Domain</span><span data-k="D">Lead</span></div></div><div class="quiz-q"><div class="stem"><span class="n">02</span>Checking a website on iPhone, Android and different browsers is…</div><div class="opts" style="grid-template-columns:repeat(1,1fr)"><span data-k="A">Compatibility testing</span><span data-k="B">Branding</span><span data-k="C">SEO</span></div></div><div class="quiz-q"><div class="stem"><span class="n">03</span>Pretending thousands of users visit at once is…</div><div class="opts" style="grid-template-columns:repeat(3,1fr)"><span data-k="A">Load testing</span><span data-k="B">Beta testing</span><span data-k="C">Pen testing</span></div></div><div class="quiz-q"><div class="stem"><span class="n">04</span>Letting a small group of real users try a product first is…</div><div class="opts" style="grid-template-columns:repeat(2,1fr)"><span data-k="A">Beta testing</span><span data-k="B">Hosting</span><span data-k="C">Deployment</span><span data-k="D">Analytics</span></div></div><div class="quiz-q"><div class="stem"><span class="n">05</span>Penetration testing must always have…</div><div class="opts" style="grid-template-columns:repeat(1,1fr)"><span data-k="A">The owner's permission</span><span data-k="B">A new logo</span><span data-k="C">A big budget</span></div></div><div class="quiz-q"><div class="stem"><span class="n">06</span>True or false: QA only happens after the software is finished.</div><div class="opts" style="grid-template-columns:auto auto 1fr"><span data-k="T">True</span><span data-k="F">False</span></div></div><div class="quiz-q"><div class="stem"><span class="n">07</span>True or false: bugs found later usually cost more to fix.</div><div class="opts" style="grid-template-columns:auto auto 1fr"><span data-k="T">True</span><span data-k="F">False</span></div></div><div class="quiz-q"><div class="stem"><span class="n">08</span>A client's contact form looks fine but they receive no messages. Which checklist section covers this?</div><div class="write-line"></div></div><div class="quiz-q"><div class="stem"><span class="n">09</span>An online store expects a huge sale next week. What testing would you suggest?</div><div class="write-line"></div></div>
+  </div>
+</section>
+
+<section class="page" data-chapter="Review · Answers">
+  <div class="page-inner">
+    <div class="eyebrow">Review · R3</div>
+    <h1 class="h-section mt-2 mb-4">Answers</h1>
+    <div class="answer"><span class="n">01</span><span class="a">A</span><span>That's the definition of a bug.</span></div><div class="answer"><span class="n">02</span><span class="a">A</span><span>It checks devices and browsers.</span></div><div class="answer"><span class="n">03</span><span class="a">A</span><span>Load testing is part of performance testing.</span></div><div class="answer"><span class="n">04</span><span class="a">A</span><span>Beta users give feedback before launch.</span></div><div class="answer"><span class="n">05</span><span class="a">A</span><span>Without permission, it is illegal hacking.</span></div><div class="answer"><span class="n">06</span><span class="a">F</span><span>QA happens at every stage.</span></div><div class="answer"><span class="n">07</span><span class="a">T</span><span>Late fixes cause delays and lost customers.</span></div><div class="answer"><span class="n">08</span><span class="a">—</span><span>Section 3, Forms: check the business actually receives the message.</span></div><div class="answer"><span class="n">09</span><span class="a">—</span><span>Performance and load testing of the checkout.</span></div>
+    <div class="spacer"></div>
+    <div class="card soft mt-5" style="display:flex; gap:6mm; align-items:center;"><span data-sprite="dino" data-scale="1"></span>
+      <p class="small"><strong>How did you do?</strong> 7–9 right: you're ready for the next module. Fewer: read the Quick revision page and the key words again.</p></div>
+  </div>
+</section>
+
+<section class="page grid-paper" data-chapter="Review · Summary">
+  <div class="page-inner">
+    <div id="summary" class="eyebrow">Review · R4</div>
+    <h1 class="h-chapter mt-3">What you <span class="pixel-mark">learnt</span></h1>
+    <p class="lede mt-6">You can now explain how software is tested, the main types of testing, and how to check a website before delivery.</p>
+    <div class="mt-8"><div class="obj"><span class="n">✓</span><p>Software testing, bugs and QA</p></div><div class="obj"><span class="n">✓</span><p>Compatibility, performance and beta testing</p></div><div class="obj"><span class="n">✓</span><p>Security and penetration testing</p></div><div class="obj"><span class="n">✓</span><p>Why testing matters before delivery</p></div><div class="obj"><span class="n">✓</span><p>A pre-delivery website checklist</p></div></div>
+    <div class="spacer"></div>
+    <div class="nhb-card mt-6" style="display:grid; grid-template-columns: 1fr auto; gap:6mm; align-items:center;">
+      <div><div class="eyebrow" style="color:var(--sun)">Up next</div><div class="h-sub mt-2" style="color:var(--ivory)">Understanding NHB and Its Services</div><p class="small mt-2">Every NHB service explained: what it is, who needs it, and what the client receives.</p></div>
+      <span data-sprite="dinoRun" data-scale="1.1" data-colors='{"#":"#f5f3ed","w":"#171717"}'></span>
+    </div>
+  </div>
+</section>
+
+<section class="page bare dark grid-paper" data-chapter="Back cover">
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; padding:20mm;">
+    <img src="logo-light.png" alt="NeedHelpBuilding" style="height:12mm; width:auto; align-self:flex-start;">
+    <p class="mt-8" style="font-family:var(--pixel-font); font-weight:700; font-size:30pt; line-height:1.15; color:var(--ivory); max-width:150mm;">We don't just build technology. We help businesses make <span class="pixel-mark">better decisions</span>.</p>
+    <div class="spacer"></div>
+    <div style="position:relative; height:30mm;">
+      <span data-sprite="sun" data-scale="1.6" style="position:absolute; right:10mm; top:-4mm;"></span>
+      <span data-sprite="cloud" data-scale="1.1" style="position:absolute; left:50mm; top:0;"></span>
+      <span data-sprite="dino" data-scale="1.1" data-colors='{"#":"#f5f3ed","w":"#171717"}' style="position:absolute; left:4mm; bottom:.4mm;"></span>
+      <span data-sprite="cactus" data-scale="1.1" data-colors='{"#":"#f5f3ed"}' style="position:absolute; left:110mm; bottom:.4mm;"></span>
+      <div style="position:absolute; left:0; right:0; bottom:0; height:.5mm; background:var(--ivory);"></div>
+    </div>
+    <div class="cols-3 mt-6" style="color:#d9d6ce; font-size:10.5pt; line-height:1.5;">
+      <div><div class="eyebrow" style="color:var(--sun)">Website</div>needhelpbuilding.com</div>
+      <div><div class="eyebrow" style="color:var(--sun)">Email</div>hello@needhelpbuilding.com</div>
+      <div><div class="eyebrow" style="color:var(--sun)">Phone / WhatsApp</div>+91 92190 61093</div>
+    </div>
+    <p class="mt-6" style="font-family:var(--mono); font-size:8pt; letter-spacing:.08em; text-transform:uppercase; color:#8c887f;">Digital Awareness Handbook Series · Module 08 of 10 · Internal training for NHB Management Interns · Edition 1.0 · 2026</p>
+  </div>
+</section>
