@@ -1,6 +1,6 @@
-// Build the NHB clinics & hospitals proposal.
-// Usage: node brochures/build.cjs [--previews]
-// Joins src/b01/*.html into src/_b01.html (shares nhb.css, nhb.js, fonts and logos with the handbooks),
+// Build NHB client documents (proposals, quotations).
+// Usage: node brochures/build.cjs <id> [--previews]   e.g. b01 (3-page proposal), b02 (2-page quotation)
+// Joins src/<id>/*.html into src/_<id>.html (shares nhb.css, nhb.js, fonts and logos with the handbooks),
 // prints an A4 PDF to brochures/, and checks every page for overflow like build.py does.
 const { chromium } = require("playwright");
 const fs = require("fs");
@@ -8,13 +8,19 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "src");
-const ID = "b01";
-const PDF = path.join(__dirname, "NHB-Proposal-Clinics-Hospitals.pdf");
+const DOCS = {
+  b01: { pdf: "NHB-Proposal-Clinics-Hospitals.pdf", title: "NHB Proposal — Clinics &amp; Hospitals", module: "Proposal" },
+  b02: { pdf: "NHB-Quotation-Clinics-SocialGenie-Dashboard.pdf", title: "NHB Proposal &amp; Quotation — SocialGenie and Clinic Dashboard", module: "Quotation" },
+};
+const ID = process.argv.slice(2).find((a) => !a.startsWith("--")) || "b01";
+const DOC = DOCS[ID];
+if (!DOC) throw new Error(`Unknown document id ${ID}`);
+const PDF = path.join(__dirname, DOC.pdf);
 
 const TEMPLATE = (body) => `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>NHB Proposal — Clinics &amp; Hospitals</title>
+<html lang="en"><head><meta charset="utf-8"><title>${DOC.title}</title>
 <link rel="stylesheet" href="nhb.css"></head>
-<body data-series="Clinics &amp; Hospitals" data-module="Proposal">
+<body data-series="Clinics &amp; Hospitals" data-module="${DOC.module}">
 ${body}
 <script src="nhb.js"></script>
 </body></html>`;
