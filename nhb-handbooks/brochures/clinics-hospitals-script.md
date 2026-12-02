@@ -7,6 +7,7 @@ Changes from v1:
 - CMS removed. "Website you can update yourself" removed.
 - No "Phase 1 / Phase 2". The brochure now has **What we propose** (now) and **Recommended later** (Google Business Profile + website revision).
 - 6 pages → 5 pages.
+- v2.1: ₹2 / message shown as SocialGenie AI usage, part of the plan alongside the ₹1,000 fixed monthly fee.
 
 ---
 
@@ -109,17 +110,19 @@ Steps row (4 numbered cards, like Sales Guide p.15):
 
 **Black pricing panel: SOCIALGENIE PLAN** (3 yellow tiles)
 - **₹10,000** one-time onboarding
-- **₹1,000** monthly subscription
-- **₹2** per message sent
+- **₹1,000** fixed, every month
+- **₹2** per message (AI usage)
+
+Small line under tiles: *Both are part of the SocialGenie plan: a fixed ₹1,000 a month, plus AI costs of ₹2 for each message sent.*
 
 **Black pricing panel: CLINIC DASHBOARD + SOCIALGENIE INTEGRATION** (1 wide yellow tile + included list)
 - **₹20,000** one-time
 - Included: dashboard wireframes · proper sitemap · dashboard build · API integration with SocialGenie
 
-Total strip: **To start: ₹30,000 one-time** (₹10,000 onboarding + ₹20,000 dashboard), then ₹1,000 / month + ₹2 / message.
+Total strip: **To start: ₹30,000 one-time** (₹10,000 onboarding + ₹20,000 dashboard), then the SocialGenie plan: ₹1,000 fixed per month + ₹2 per message (AI usage).
 
 Small example line (mono, grey):
-*Example: a clinic sending 500 messages a month pays ₹1,000 subscription + ₹1,000 for messages = ₹2,000 a month.*
+*Example: a clinic sending 500 messages a month pays ₹1,000 fixed + ₹1,000 AI costs (500 × ₹2) = ₹2,000 a month.*
 
 ---
 
@@ -138,8 +141,8 @@ Summary table: **Everything, at a glance**
 | Item | Price | |
 |---|---|---|
 | SocialGenie onboarding | ₹10,000 one-time | Proposed now |
-| SocialGenie subscription | ₹1,000 / month | Proposed now |
-| WhatsApp messages | ₹2 per message | Proposed now |
+| SocialGenie plan: fixed | ₹1,000 / month | Proposed now |
+| SocialGenie plan: AI usage | ₹2 per message | Proposed now |
 | Dashboard, wireframes, sitemap, SocialGenie API integration | ₹20,000 one-time | Proposed now |
 | Google Business Profile + website revision | ₹25,000 combined | Recommended later |
 
