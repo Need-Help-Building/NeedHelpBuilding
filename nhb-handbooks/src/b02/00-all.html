@@ -45,7 +45,7 @@
 
   /* Outcomes */
   .outs { display: grid; grid-template-columns: 1fr 1fr; border: .35mm solid var(--ink); border-top: 0; background: #fff; }
-  .outs > div { padding: 2.8mm 3.6mm 3mm; display: grid; grid-template-columns: 7mm 1fr; column-gap: 2mm; }
+  .outs > div { padding: 2.4mm 3.6mm 2.6mm; display: grid; grid-template-columns: 7mm 1fr; column-gap: 2mm; }
   .outs > div:nth-child(even) { border-left: 1px solid var(--line-strong); }
   .outs > div:nth-child(n+3) { border-top: 1px solid var(--line-strong); }
   .outs .i { width: 6mm; height: 6mm; display: grid; place-items: center; background: var(--sun); box-shadow: 0 0 0 .3mm var(--ink); font-family: var(--mono); font-size: 7.5pt; margin-top: .4mm; }
@@ -55,7 +55,7 @@
   table.qt { width: 100%; border-collapse: collapse; font-size: 9.3pt; line-height: 1.42; background: #fff; border: .35mm solid var(--ink); }
   .tw { width: 100%; flex: none; }
   table.qt th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 7.3pt; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); padding: 1.8mm 2.8mm 1.5mm; border-bottom: .35mm solid var(--ink); background: var(--ivory-2); white-space: nowrap; }
-  table.qt td { padding: 1.7mm 2.8mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.qt td { padding: 1.45mm 2.8mm; border-bottom: 1px solid var(--line); vertical-align: top; }
   table.qt tr:last-child td { border-bottom: 0; }
   table.qt td.n { font-family: var(--mono); color: var(--muted); width: 9mm; }
   table.qt td.p { font-weight: 600; }
@@ -72,18 +72,40 @@
 
   .sec.hi { background: var(--sun); color: var(--ink); }
   .sec.hi .t .n, .sec.hi .s { color: var(--ink); }
-  .recx { border: .35mm solid var(--ink); border-top: 0; background: var(--sun-soft); box-shadow: 1.4mm 1.4mm 0 var(--ink); }
+  .recx { border: .35mm solid var(--ink); border-top: 0; background: #fff; }
   .recx .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; }
-  .recx .cols > div { padding: 2.8mm 3.2mm 3mm; }
-  .recx .cols > div + div { border-left: 1px solid #d9c46a; }
+  .recx .cols > div { padding: 2.4mm 3.2mm 2.6mm; }
+  .recx .cols > div + div { border-left: 1px solid var(--line-strong); }
   .recx .ch { font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: #fff; display: inline-block; padding: .7mm 1.6mm .5mm; box-shadow: 0 0 0 .3mm var(--ink); margin-bottom: 2mm; }
   .recx dt { font-weight: 600; font-size: 9.2pt; line-height: 1.3; margin-top: 1.6mm; display: flex; align-items: center; gap: 1.6mm; }
   .recx dt::before { content: ""; width: 1.8mm; height: 1.8mm; background: var(--ink); flex: none; }
   .recx dl > dt:first-child { margin-top: 0; }
-  .recx dd { font-size: 8.4pt; line-height: 1.38; color: var(--ink-3); padding-left: 3.4mm; margin-top: .3mm; }
+  .recx dd { font-size: 8.2pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.38; color: var(--ink-3); padding-left: 3.4mm; margin-top: .3mm; }
   .recx .foot-row { display: grid; grid-template-columns: 1fr auto; gap: 5mm; align-items: center; border-top: .35mm solid var(--ink); background: #fff; padding: 2.6mm 3.4mm; font-size: 9.2pt; line-height: 1.45; }
   .recx .price { font-weight: 700; font-size: 17pt; letter-spacing: -.02em; text-align: right; line-height: 1.05; }
   .recx .price small { display: block; font-family: var(--mono); font-weight: 400; font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .8mm; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: stretch; }
+  .opt { border: .35mm solid var(--ink); background: #fff; display: flex; flex-direction: column; }
+  .opt.b { border-width: .6mm; box-shadow: 1.4mm 1.4mm 0 var(--ink); }
+  .opt .oh { display: flex; justify-content: space-between; align-items: center; padding: 2.2mm 3.4mm 2mm; border-bottom: .35mm solid var(--ink); background: var(--ivory-2); }
+  .opt.b .oh { background: var(--ink); color: var(--ivory); }
+  .opt .ok { font-weight: 600; font-size: 9.5pt; letter-spacing: .06em; text-transform: uppercase; }
+  .opt .od { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .opt .tag { font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; background: var(--sun); color: var(--ink); padding: .7mm 1.6mm .5mm; }
+  table.ol { width: 100%; border-collapse: collapse; font-size: 9pt; line-height: 1.4; margin: 1.4mm 0 0; }
+  table.ol td { padding: 1.4mm 3.4mm; vertical-align: top; }
+  table.ol td.a { text-align: right; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  ul.ob { list-style: none; padding: 2mm 3.4mm 0; font-size: 9pt; line-height: 1.4; }
+  ul.ob li { position: relative; padding-left: 4.4mm; }
+  ul.ob li + li { margin-top: .7mm; }
+  ul.ob li::before { content: ""; position: absolute; left: 0; top: .45em; width: 1.8mm; height: 1.8mm; background: var(--sun); box-shadow: 0 0 0 .25mm var(--ink); }
+  .opt .otot { margin: auto 3.4mm 0; padding-top: 2.2mm; border-top: 1px solid var(--line-strong); display: flex; justify-content: space-between; align-items: baseline; font-size: 9pt; color: var(--muted); }
+  .opt .otot b { font-size: 17pt; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  .opt.b .otot { margin-top: auto; }
+  .opt .omon { margin: .6mm 3.4mm 0; font-size: 9pt; font-weight: 600; text-align: right; }
+  .opt .onote { margin: 1.6mm 0 0; padding: 1.6mm 3.4mm; font-size: 8.3pt; line-height: 1.35; color: var(--ink-3); background: var(--ivory); border-top: 1px solid var(--line); }
+  .opt.b .onote { background: var(--sun-soft); }
+  .quiet { font-size: 9pt; line-height: 1.45; color: var(--ink-3); }
   ul.sq { list-style: none; }
   ul.sq li { position: relative; padding-left: 5mm; font-size: 9.3pt; line-height: 1.45; }
   ul.sq li + li { margin-top: .8mm; }
@@ -119,10 +141,10 @@
     <div class="letter mt-4">
       <p class="subject">Subject: Patient follow-up and clinic dashboard</p>
       <p>Dear Sir/Madam,</p>
-      <p>We propose a WhatsApp system for patient enquiries and follow-ups, and a dashboard for your clinic. For WhatsApp, we will integrate <b>SocialGenie</b>, our own curated tool, tested in 3+ cities.</p>
+      <p>We propose a WhatsApp system for patient enquiries and follow-ups, and a clinic dashboard. For WhatsApp, we will integrate <b>SocialGenie</b>, our own curated tool, tested in 3+ cities. Two pricing options follow on page 2.</p>
     </div>
 
-    <div class="sec mt-5"><span class="t"><span class="n">01</span>Current scope · Outcomes</span><span class="s">What you get</span></div>
+    <div class="sec mt-4"><span class="t"><span class="n">01</span>Outcomes</span><span class="s">What you get</span></div>
     <div class="outs">
       <div><span class="i">1</span><div><h3>Reach patients who find you online</h3><p>Patients visiting your website or online presence can message you on WhatsApp directly.</p></div></div>
       <div><span class="i">2</span><div><h3>See everyone who contacts you</h3><p>Every patient who reaches out on WhatsApp, in one inbox your staff can reply from.</p></div></div>
@@ -130,7 +152,7 @@
       <div><span class="i">4</span><div><h3>Know your numbers</h3><p>A dashboard showing appointments, follow-ups sent and patients who returned.</p></div></div>
     </div>
 
-    <div class="sec mt-5"><span class="t"><span class="n">02</span>Current scope · Deliverables</span><span class="s">Included</span></div>
+    <div class="sec mt-4"><span class="t"><span class="n">02</span>Core deliverables</span><span class="s">Included in both options</span></div>
     <div class="tw"><table class="qt">
       <tr><th>S. No.</th><th style="width:52mm">Deliverable</th><th>Details</th></tr>
       <tr><td class="n">1</td><td class="p">WhatsApp setup</td><td>SocialGenie connected to your WhatsApp Business number; patient list import; staff access</td></tr>
@@ -158,62 +180,78 @@
   </div>
 
   <div class="page-inner" style="top:30mm; bottom:22mm;">
-    <div class="sec"><span class="t"><span class="n">03</span>Quotation · Current scope</span><span class="s">Amounts in ₹ · exclusive of GST</span></div>
-    <div class="tw"><table class="qt">
-      <tr><th>S. No.</th><th>Particulars</th><th style="width:34mm">Type</th><th class="amt" style="width:44mm">Amount (₹)</th></tr>
-      <tr><td class="n">1</td><td class="p">WhatsApp setup and onboarding (SocialGenie)</td><td class="ty">One-time</td><td class="amt">10,000</td></tr>
-      <tr><td class="n">2</td><td class="p">Clinic dashboard: wireframes, sitemap, build and API integration</td><td class="ty">One-time</td><td class="amt">20,000</td></tr>
-      <tr class="tot"><td></td><td>Total one-time</td><td></td><td class="amt">30,000</td></tr>
-      <tr><td class="n">3</td><td class="p">WhatsApp plan: fixed fee</td><td class="ty">Monthly</td><td class="amt">1,000</td></tr>
-      <tr><td class="n">4</td><td class="p">WhatsApp plan: AI usage</td><td class="ty">Per message sent</td><td class="amt">2</td></tr>
-      <tr class="sub"><td></td><td>Monthly total <span style="font-weight:400; color:var(--muted)">(e.g. 500 messages = ₹2,000)</span></td><td></td><td class="amt">1,000 + 2 per message</td></tr>
-    </table></div>
+    <div class="sec"><span class="t"><span class="n">03</span>Pricing · Two options</span><span class="s">Amounts in ₹ · exclusive of GST</span></div>
+    <div class="opts mt-3">
+      <div class="opt">
+        <div class="oh"><span class="ok">Option A · Standard</span></div>
+        <table class="ol">
+          <tr><td>WhatsApp setup and onboarding (SocialGenie)</td><td class="a">10,000</td></tr>
+          <tr><td>Clinic dashboard: wireframes, sitemap, build and API integration</td><td class="a">20,000</td></tr>
+        </table>
+        <div class="otot"><span>One-time</span><b>₹30,000</b></div>
+        <div class="omon">Monthly: ₹1,000 + ₹2 per message</div>
+        <div class="onote">The scope we discussed. Changes after wireframe approval are quoted separately.</div>
+      </div>
+      <div class="opt b">
+        <div class="oh"><span class="ok">Option B · Complete</span><span class="tag">Recommended</span></div>
+        <ul class="ob">
+          <li>Everything in Option A</li>
+          <li>Website revision, consistent with your dashboard</li>
+          <li>Google Business Profile optimisation</li>
+          <li>SEO, GEO, AEO and Search Console (see 04)</li>
+          <li>Consistent branding across all platforms</li>
+          <li><b>Unlimited revisions for the first year</b></li>
+        </ul>
+        <div class="otot"><span>One-time</span><b>₹55,000</b></div>
+        <div class="omon">Monthly: ₹1,000 + ₹2 per message</div>
+        <div class="onote">₹25,000 over Option A, for the full setup end to end.</div>
+      </div>
+    </div>
+    <p class="quiet mt-3">Both options share the same monthly plan (e.g. 500 messages = ₹2,000 a month). Option B simply finishes the rest of your online setup in one go.</p>
 
-    <div class="sec hi mt-5"><span class="t"><span class="n">04</span>Recommended scope · Website &amp; Google</span><span class="s">Next phase · not in this quotation</span></div>
+    <div class="sec light mt-5"><span class="t"><span class="n">04</span>What Option B adds</span><span class="s">Website · Google · Brand</span></div>
     <div class="recx">
       <div class="cols">
         <div>
           <div class="ch">A · Search visibility</div>
           <dl>
-            <dt>SEO</dt><dd>Rank on Google for "clinic near me" and your specialities.</dd>
-            <dt>GEO</dt><dd>Get cited in AI answers like ChatGPT and Gemini.</dd>
-            <dt>AEO</dt><dd>Patients' questions answered directly in search.</dd>
-            <dt>Robots &amp; crawlers</dt><dd>robots.txt and sitemap open to Google and AI crawlers.</dd>
+            <dt>SEO</dt><dd>Rank for "clinic near me" searches.</dd>
+            <dt>GEO</dt><dd>Cited in ChatGPT and Gemini answers.</dd>
+            <dt>AEO</dt><dd>Answers shown directly in search.</dd>
+            <dt>Robots &amp; crawlers</dt><dd>Open to Google and AI crawlers.</dd>
           </dl>
         </div>
         <div>
           <div class="ch">B · Google presence</div>
           <dl>
-            <dt>Google Business Profile</dt><dd>Categories, services, timings and photos optimised.</dd>
-            <dt>Search Console</dt><dd>Setup, indexing, errors and search performance.</dd>
-            <dt>Structured data</dt><dd>Doctors and services marked up for search.</dd>
-            <dt>Consistent details</dt><dd>Same name, address and phone everywhere.</dd>
+            <dt>Google Business Profile</dt><dd>Services, timings, photos optimised.</dd>
+            <dt>Search Console</dt><dd>Indexing and search performance.</dd>
+            <dt>Structured data</dt><dd>Doctors and services marked up.</dd>
+            <dt>Consistent details</dt><dd>Same name, address, phone.</dd>
           </dl>
         </div>
         <div>
-          <div class="ch">C · Dashboard funnel</div>
+          <div class="ch">C · Brand &amp; funnel</div>
           <dl>
-            <dt>WhatsApp buttons</dt><dd>On your website and Google profile.</dd>
-            <dt>Enquiry tracking</dt><dd>Online enquiries recorded on the dashboard.</dd>
-            <dt>One journey</dt><dd>Search → enquiry → visit → follow-up.</dd>
+            <dt>Consistent branding</dt><dd>One theme on every platform.</dd>
+            <dt>Funnel to dashboard</dt><dd>Web and Google enquiries tracked.</dd>
+            <dt>Unlimited revisions</dt><dd>First year, on everything delivered.</dd>
           </dl>
         </div>
       </div>
-      <div class="foot-row">
-        <div><b>Outcome:</b> more patients find you on Google and AI search, and every online enquiry lands on your WhatsApp and dashboard.</div>
-        <div class="price">₹25,000<small>website + Google, combined</small></div>
-      </div>
     </div>
 
-    <div class="sec light mt-6"><span class="t"><span class="n">05</span>Scope notes &amp; terms</span></div>
+    <div class="sec light mt-5"><span class="t"><span class="n">05</span>Scope notes &amp; terms</span></div>
     <ol class="terms mt-3">
       <li>All amounts are in Indian rupees and <b>exclusive of GST</b>.</li>
       <li>The monthly plan is <b>₹1,000 fixed</b> (charged every month, whatever the usage) <b>+ ₹2 per message sent</b>.</li>
       <li>The clinic provides its WhatsApp Business number, Meta business verification documents, patient list and message content.</li>
       <li>WhatsApp account and message-template approval depend on Meta's review and timelines.</li>
       <li>Patient consent to receive WhatsApp messages is the clinic's responsibility.</li>
-      <li>The dashboard covers the screens in the approved wireframes and sitemap. Changes after approval are quoted separately.</li>
-      <li>Not included: the recommended scope in 04 (quoted separately when you proceed), social media management and advertising.</li>
+      <li>The dashboard covers the screens in the approved wireframes and sitemap. In Option A, changes after approval are quoted separately.</li>
+      <li>Unlimited revisions (Option B) cover changes to the delivered dashboard, website and Google profile for 12 months from go-live. New features or new pages are quoted separately.</li>
+      <li>Search rankings and AI citations depend on Google and AI platforms and are not guaranteed.</li>
+      <li>Not included: social media management and advertising. Option A does not include the website and Google work in 04.</li>
       <li>Third-party charges not listed in this quotation, if any, are payable at actuals.</li>
       <li>Patient data remains the property of the clinic.</li>
       <li>Work begins once this scope is confirmed in writing.</li>
