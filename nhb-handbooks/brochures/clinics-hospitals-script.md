@@ -1,7 +1,12 @@
-# Brochure script: Clinics & Hospitals (DRAFT v1, for review)
+# Brochure script: Clinics & Hospitals (DRAFT v2, for review)
 
-Format: A4 portrait, 6 pages. Same system as the NHB Sales Guide and needhelpbuilding.com.
+Format: A4 portrait, 5 pages. Same system as the NHB Sales Guide and needhelpbuilding.com.
 Audience: clinic owners and hospital administrators (client-facing, not internal).
+
+Changes from v1:
+- CMS removed. "Website you can update yourself" removed.
+- No "Phase 1 / Phase 2". The brochure now has **What we propose** (now) and **Recommended later** (Google Business Profile + website revision).
+- 6 pages → 5 pages.
 
 ---
 
@@ -27,7 +32,7 @@ Audience: clinic owners and hospital administrators (client-facing, not internal
 
 - Tag: `[BROCHURE]` CLINICS & HOSPITALS
 - Headline (pixel font): **Fewer missed patients. Clearer [numbers].** ("numbers" in the yellow pixel-mark)
-- Sub: Patient follow-ups on WhatsApp, a dashboard for your daily numbers, and a website you can update yourself. Built by NHB for clinics and hospitals.
+- Sub: Patient follow-ups on WhatsApp and a dashboard for your daily numbers, built by NHB for clinics and hospitals.
 - Pixel scene: dino with hard hat, sun, clouds.
 - Meta strip (3 columns):
   - **FOR** Clinics, hospitals and diagnostic centres
@@ -67,23 +72,25 @@ Mini table: **What this costs you**
 
 ---
 
-## PAGE 3: What NHB does for clinics and hospitals
+## PAGE 3: What we propose
 
-- Eyebrow: OUR SERVICES
-- Headline: **Four things, [built together].**
+- Eyebrow: WHAT WE PROPOSE
+- Headline: **Follow-ups and a dashboard, [working together].**
 
-4 cards (2x2):
+2 large cards side by side:
 
-1. **Patient follow-ups** (yellow card)
-   WhatsApp messages to your patients through SocialGenie: review-visit reminders, test reminders, health-camp and doctor-visit announcements. One shared inbox for replies.
-2. **Dashboards** (blue-mist card)
-   One screen for appointments, follow-ups sent, patients who came back and messages delivered. Planned with you, using wireframes and a sitemap before anything is built.
-3. **CMS (content management)**
-   Update doctor timings, services, packages and notices yourself, without calling a developer.
-4. **Websites**
-   A clinic or hospital website with doctor profiles, departments, timings and an appointment request form, consistent with your dashboard and Google profile.
+1. **Patient follow-ups with SocialGenie** (yellow card)
+   WhatsApp messages to your patients: review-visit reminders, test reminders, health-camp and doctor-visit announcements. One shared inbox for replies.
+2. **Your clinic dashboard** (blue-mist card)
+   One screen for appointments, follow-ups sent, patients who came back and messages delivered. Planned with you, with wireframes and a proper sitemap before anything is built, and connected to SocialGenie through its API.
 
 Note strip: **Built around how you already work.** We look at your current registers, reception flow and WhatsApp use first, then fit the system to it.
+
+Steps row (4 numbered cards, like Sales Guide p.15):
+01 **Visit** We see how your clinic works today
+02 **Plan** Wireframes and sitemap for your dashboard
+03 **Build** Dashboard + SocialGenie connected
+04 **Launch** Staff trained, first follow-ups go out
 
 ---
 
@@ -109,54 +116,32 @@ Note strip: **Built around how you already work.** We look at your current regis
 - **₹20,000** one-time
 - Included: dashboard wireframes · proper sitemap · dashboard build · API integration with SocialGenie
 
+Total strip: **To start: ₹30,000 one-time** (₹10,000 onboarding + ₹20,000 dashboard), then ₹1,000 / month + ₹2 / message.
+
 Small example line (mono, grey):
 *Example: a clinic sending 500 messages a month pays ₹1,000 subscription + ₹1,000 for messages = ₹2,000 a month.*
 
 ---
 
-## PAGE 5: How we roll it out
+## PAGE 5: Recommended later, price summary and contact
 
-- Eyebrow: THE PLAN
-- Headline: **Dashboard [first]. Everything else after.**
+**Card (paper, dashed border, "RECOMMENDED LATER" tag)**
+- Headline: **Get more from your [dashboard].**
+- Once your dashboard and follow-ups are running, we recommend bringing your online presence in line with them:
+  - Revised Google Business Profile: correct details, timings, photos and services
+  - Revised website, consistent with your dashboard
+  - One consistent digital identity across Google, your website and WhatsApp
+- **₹25,000** combined · not part of the current proposal
 
-Two phase cards side by side:
+Summary table: **Everything, at a glance**
 
-**PHASE 1 · NOW** (yellow, solid shadow)
-- SocialGenie onboarding and setup
-- Dashboard wireframes and sitemap, agreed with you
-- Dashboard build and SocialGenie API integration
-- Staff walkthrough
-- One-time: **₹30,000** (₹10,000 onboarding + ₹20,000 dashboard)
-- Then: ₹1,000 / month + ₹2 / message
-
-**PHASE 2 · LATER (RECOMMENDED)** (paper card, dashed border, "later" tag)
-- Revised Google Business Profile: correct details, timings, photos, services
-- Revised website, consistent with your dashboard
-- A stronger, consistent digital identity across Google, website and WhatsApp
-- **₹25,000** combined
-- Starts only after Phase 1 is running well.
-
-Steps row (4 numbered cards, like Sales Guide p.15):
-01 **Visit** We see how your clinic works today
-02 **Plan** Wireframes and sitemap for your dashboard
-03 **Build** Dashboard + SocialGenie connected
-04 **Launch** Staff trained, first follow-ups go out
-
----
-
-## PAGE 6: Price summary and contact
-
-- Headline: **Everything, [at a glance].**
-
-Summary table:
-
-| Item | Price | When |
+| Item | Price | |
 |---|---|---|
-| SocialGenie onboarding | ₹10,000 one-time | Phase 1 |
-| SocialGenie subscription | ₹1,000 / month | Phase 1 onwards |
-| WhatsApp messages | ₹2 per message | Phase 1 onwards |
-| Dashboard, wireframes, sitemap, SocialGenie API integration | ₹20,000 one-time | Phase 1 |
-| Google Business Profile + website revision | ₹25,000 combined | Phase 2 (later) |
+| SocialGenie onboarding | ₹10,000 one-time | Proposed now |
+| SocialGenie subscription | ₹1,000 / month | Proposed now |
+| WhatsApp messages | ₹2 per message | Proposed now |
+| Dashboard, wireframes, sitemap, SocialGenie API integration | ₹20,000 one-time | Proposed now |
+| Google Business Profile + website revision | ₹25,000 combined | Recommended later |
 
 Note strip: **For hospitals:** the same services, scoped to your departments, doctors and reception flow. Pricing after a short walkthrough of your current setup.
 
