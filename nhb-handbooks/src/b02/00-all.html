@@ -5,12 +5,12 @@
 
   /* Letterhead: grid band, logo, document block, ink rule with a yellow segment */
   .lh { position: absolute; left: 0; right: 0; top: 0; height: 30mm; }
-  .lh .band { position: absolute; inset: 0; }
+  .lh .band { position: absolute; inset: 0; background: var(--ink); }
   .lh .in { position: absolute; left: 18mm; right: 18mm; top: 11mm; display: flex; justify-content: space-between; align-items: flex-start; }
   .lh img { height: 8.5mm; display: block; }
-  .lh .name { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); margin-top: 2mm; }
-  .lh .doc { text-align: right; font-family: var(--mono); font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); line-height: 1.6; }
-  .lh .doc b { color: var(--ink); font-weight: 600; }
+  .lh .name { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--ivory); margin-top: 2mm; }
+  .lh .doc { text-align: right; font-family: var(--mono); font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: #a9a59c; line-height: 1.6; }
+  .lh .doc b { color: var(--sun); font-weight: 600; }
   .lh .rule { position: absolute; left: 18mm; right: 18mm; bottom: 0; height: .6mm; background: var(--ink); }
   .lh .rule::after { content: ""; position: absolute; left: 0; top: .6mm; width: 38mm; height: 1.1mm; background: var(--sun); }
   .lh.slim { height: 22mm; }
@@ -70,28 +70,38 @@
   .rec .price small { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 1mm; }
   .rec .lab { font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
+  .sec.hi { background: var(--sun); color: var(--ink); }
+  .sec.hi .t .n, .sec.hi .s { color: var(--ink); }
+  .recx { border: .35mm solid var(--ink); border-top: 0; background: var(--sun-soft); box-shadow: 1.4mm 1.4mm 0 var(--ink); }
+  .recx .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .recx .cols > div { padding: 2.8mm 3.2mm 3mm; }
+  .recx .cols > div + div { border-left: 1px solid #d9c46a; }
+  .recx .ch { font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: #fff; display: inline-block; padding: .7mm 1.6mm .5mm; box-shadow: 0 0 0 .3mm var(--ink); margin-bottom: 2mm; }
+  .recx dt { font-weight: 600; font-size: 9.2pt; line-height: 1.3; margin-top: 1.6mm; display: flex; align-items: center; gap: 1.6mm; }
+  .recx dt::before { content: ""; width: 1.8mm; height: 1.8mm; background: var(--ink); flex: none; }
+  .recx dl > dt:first-child { margin-top: 0; }
+  .recx dd { font-size: 8.4pt; line-height: 1.38; color: var(--ink-3); padding-left: 3.4mm; margin-top: .3mm; }
+  .recx .foot-row { display: grid; grid-template-columns: 1fr auto; gap: 5mm; align-items: center; border-top: .35mm solid var(--ink); background: #fff; padding: 2.6mm 3.4mm; font-size: 9.2pt; line-height: 1.45; }
+  .recx .price { font-weight: 700; font-size: 17pt; letter-spacing: -.02em; text-align: right; line-height: 1.05; }
+  .recx .price small { display: block; font-family: var(--mono); font-weight: 400; font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .8mm; }
   ul.sq { list-style: none; }
   ul.sq li { position: relative; padding-left: 5mm; font-size: 9.3pt; line-height: 1.45; }
   ul.sq li + li { margin-top: .8mm; }
   ul.sq li::before { content: ""; position: absolute; left: .3mm; top: .5em; width: 1.9mm; height: 1.9mm; background: var(--sun-deep); }
 
-  ol.terms { padding-left: 5mm; font-size: 8.8pt; line-height: 1.45; color: var(--ink-2); columns: 2; column-gap: 7mm; }
-  ol.terms li { break-inside: avoid; margin-bottom: 1.1mm; }
+  ol.terms { padding-left: 5mm; font-size: 8.5pt; line-height: 1.4; color: var(--ink-2); columns: 2; column-gap: 7mm; }
+  ol.terms li { break-inside: avoid; margin-bottom: .8mm; }
   ol.terms li::marker { font-family: var(--mono); font-size: 7.5pt; color: var(--muted); }
   ol.terms b { font-weight: 600; color: var(--ink); }
 
-  .sign { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6mm; font-size: 10pt; line-height: 1.5; }
-  .sign .line { width: 58mm; border-bottom: .35mm solid var(--ink); height: 11mm; margin-bottom: 1.4mm; }
-  .sign .who { font-weight: 600; }
-  .sign .role { color: var(--muted); font-size: 9pt; }
 </style>
 
 <!-- ============================================================ PAGE 1 -->
 <section class="page bare q-page" data-chapter="Proposal">
   <div class="lh">
-    <div class="band grid-paper"></div>
+    <div class="band"></div>
     <div class="in">
-      <div><img src="logo-ink.png" alt="NeedHelpBuilding"><div class="name">NeedHelpBuilding</div></div>
+      <div><img src="logo-light.png" alt="NeedHelpBuilding"><div class="name">NeedHelpBuilding</div></div>
       <div class="doc"><b>Proposal &amp; Quotation</b><br>Date: 2 December 2026</div>
     </div>
     <div class="rule"></div>
@@ -139,9 +149,9 @@
 <!-- ============================================================ PAGE 2 -->
 <section class="page bare q-page" data-chapter="Quotation">
   <div class="lh slim">
-    <div class="band grid-paper"></div>
+    <div class="band"></div>
     <div class="in">
-      <img src="logo-ink.png" alt="NeedHelpBuilding">
+      <img src="logo-light.png" alt="NeedHelpBuilding">
       <div class="doc"><b>Proposal &amp; Quotation</b> · Patient Follow-up &amp; Clinic Dashboard</div>
     </div>
     <div class="rule"></div>
@@ -159,20 +169,43 @@
       <tr class="sub"><td></td><td>Monthly total <span style="font-weight:400; color:var(--muted)">(e.g. 500 messages = ₹2,000)</span></td><td></td><td class="amt">1,000 + 2 per message</td></tr>
     </table></div>
 
-    <div class="sec light mt-5"><span class="t"><span class="n">04</span>Recommended scope · Later</span><span class="s">Not included in this quotation</span></div>
-    <div class="rec">
-      <div>
-        <span class="lab">Google Business Profile + website revision · Outcomes</span>
-        <ul class="sq mt-2">
-          <li>Patients find correct timings, doctors and services on Google</li>
-          <li>A website consistent with your dashboard and WhatsApp</li>
-          <li>More online visitors turned into WhatsApp enquiries</li>
-        </ul>
+    <div class="sec hi mt-5"><span class="t"><span class="n">04</span>Recommended scope · Website &amp; Google</span><span class="s">Next phase · not in this quotation</span></div>
+    <div class="recx">
+      <div class="cols">
+        <div>
+          <div class="ch">A · Search visibility</div>
+          <dl>
+            <dt>SEO</dt><dd>Rank on Google for "clinic near me" and your specialities.</dd>
+            <dt>GEO</dt><dd>Get cited in AI answers like ChatGPT and Gemini.</dd>
+            <dt>AEO</dt><dd>Patients' questions answered directly in search.</dd>
+            <dt>Robots &amp; crawlers</dt><dd>robots.txt and sitemap open to Google and AI crawlers.</dd>
+          </dl>
+        </div>
+        <div>
+          <div class="ch">B · Google presence</div>
+          <dl>
+            <dt>Google Business Profile</dt><dd>Categories, services, timings and photos optimised.</dd>
+            <dt>Search Console</dt><dd>Setup, indexing, errors and search performance.</dd>
+            <dt>Structured data</dt><dd>Doctors and services marked up for search.</dd>
+            <dt>Consistent details</dt><dd>Same name, address and phone everywhere.</dd>
+          </dl>
+        </div>
+        <div>
+          <div class="ch">C · Dashboard funnel</div>
+          <dl>
+            <dt>WhatsApp buttons</dt><dd>On your website and Google profile.</dd>
+            <dt>Enquiry tracking</dt><dd>Online enquiries recorded on the dashboard.</dd>
+            <dt>One journey</dt><dd>Search → enquiry → visit → follow-up.</dd>
+          </dl>
+        </div>
       </div>
-      <div class="price">₹25,000<small>combined, one-time</small></div>
+      <div class="foot-row">
+        <div><b>Outcome:</b> more patients find you on Google and AI search, and every online enquiry lands on your WhatsApp and dashboard.</div>
+        <div class="price">₹25,000<small>website + Google, combined</small></div>
+      </div>
     </div>
 
-    <div class="sec light mt-5"><span class="t"><span class="n">05</span>Scope notes &amp; terms</span></div>
+    <div class="sec light mt-6"><span class="t"><span class="n">05</span>Scope notes &amp; terms</span></div>
     <ol class="terms mt-3">
       <li>All amounts are in Indian rupees and <b>exclusive of GST</b>.</li>
       <li>The monthly plan is <b>₹1,000 fixed</b> (charged every month, whatever the usage) <b>+ ₹2 per message sent</b>.</li>
@@ -180,23 +213,13 @@
       <li>WhatsApp account and message-template approval depend on Meta's review and timelines.</li>
       <li>Patient consent to receive WhatsApp messages is the clinic's responsibility.</li>
       <li>The dashboard covers the screens in the approved wireframes and sitemap. Changes after approval are quoted separately.</li>
-      <li>Not included: website and Google Business Profile work (see 04), social media management and advertising.</li>
+      <li>Not included: the recommended scope in 04 (quoted separately when you proceed), social media management and advertising.</li>
       <li>Third-party charges not listed in this quotation, if any, are payable at actuals.</li>
       <li>Patient data remains the property of the clinic.</li>
       <li>Work begins once this scope is confirmed in writing.</li>
       <li>For hospitals, scope and pricing are confirmed after a walkthrough of departments and reception flow.</li>
     </ol>
 
-    <div class="spacer"></div>
-    <p class="letter">We look forward to working with you.</p>
-    <div class="sign mt-3">
-      <div>
-        <div class="line"></div>
-        <div class="who">For NeedHelpBuilding</div>
-        <div class="role">Authorised Signatory</div>
-      </div>
-      <span data-sprite="dino" data-scale=".7"></span>
-    </div>
   </div>
 
   <div class="foot"><span><b>NeedHelpBuilding</b> · needhelpbuilding.com · hello@needhelpbuilding.com · +91 92190 61093</span><span class="pg">02 / 02</span></div>
