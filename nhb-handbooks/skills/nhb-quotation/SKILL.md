@@ -1,109 +1,54 @@
 ---
 name: nhb-quotation
-description: Create NeedHelpBuilding (NHB) client proposals and quotations as formal two-page A4 PDFs in the NHB brand (black letterhead, NHB logo, yellow accents, Geist and Geist Mono). Use whenever the user asks for an NHB brochure, proposal, quotation, quote, pricing sheet or scope document for a client (clinics, hospitals, diagnostic centres or any business), or wants to change one. Contains everything needed on a new computer: setup commands, the full HTML/CSS template with the logo built in, the build script, writing rules, the pricing catalogue and a library of scope terms.
+description: Create NeedHelpBuilding (NHB) client proposals and quotations as formal two-page A4 PDFs in the NHB brand (black letterhead, NHB logo, yellow accents, Geist and Geist Mono). Use whenever the user asks for an NHB brochure, proposal, quotation, quote, pricing sheet or scope document for a client (clinics, hospitals, diagnostic centres or any business), or wants to change one. Self-contained: setup commands, the full HTML/CSS template with the logo built in, the build script, writing rules, the pricing catalogue and a library of scope terms.
 ---
 
 # NHB proposal & quotation PDFs
 
-This skill produces a **formal, two-page A4 PDF** in the NeedHelpBuilding style. Page 1 is a letter with outcomes and deliverables; page 2 is pricing, supporting detail and scope terms. Everything needed is in this file: nothing has to be downloaded from the NHB website or found later.
+Produces a **formal, two-page A4 PDF** in the NeedHelpBuilding style. Page 1 is a letter with outcomes and deliverables; page 2 is pricing, supporting detail and scope terms. Everything needed is in this file.
 
-The output looks like this:
+**Reference**
+- Brand and style: https://www.needhelpbuilding.com
+- Official logo: https://www.needhelpbuilding.com/logo.png (ivory N and B, yellow H, on a dark background). The template carries the same logo as inline SVG, so it works offline.
 
-- **Page 1:** black letterhead band (NHB logo, "NeedHelpBuilding", "Proposal & Quotation", date) with a yellow rule segment under it → uppercase title and "Prepared for …" line → To/From box → Subject, "Dear Sir/Madam," and a 2–3 sentence letter → **01 Outcomes** (2 × 2 numbered grid) → **02 Deliverables** (numbered table) → footer.
-- **Page 2:** slim black letterhead (logo, "Proposal & Quotation · Client") → **03 Quotation** (single price table) or **03 Pricing · Two options** (two cards, the recommended one emphasised) → **04** supporting detail (e.g. SEO/AEO/GEO table or "What Option B adds") → **05 Scope notes & terms** (two-column numbered list) → footer with page number.
-
----
-
-## 0. Installing this skill
-
-- **Claude Code (any computer):** save this file as `~/.claude/skills/nhb-quotation/SKILL.md` (all projects) or `<project>/.claude/skills/nhb-quotation/SKILL.md` (one project). Start a new session; ask for "an NHB quotation for <client>".
-- **Claude apps (claude.ai / desktop):** put this file in a folder named `nhb-quotation`, zip the folder, and upload it under Settings → Capabilities → Skills. Building PDFs needs a session that can run Node.js (Claude Code, or an app session with code execution).
+**Layout**
+- **Page 1:** black letterhead (logo, "NeedHelpBuilding", "Proposal & Quotation", date) with a yellow rule segment → uppercase title and "Prepared for …" → To/From box → Subject, "Dear Sir/Madam," and a 2–3 sentence letter → **01 Outcomes** (2 × 2 grid) → **02 Deliverables** (numbered table) → footer.
+- **Page 2:** slim letterhead → **03 Quotation** (single price) or **03 Pricing · Two options** (recommended option emphasised) → **04** supporting detail → **05 Scope notes & terms** → footer.
 
 ---
 
-## 1. One-time setup on a new computer
+## 1. Setup (once per computer)
 
-Do this once per computer. All commands are for a terminal (macOS Terminal, Linux shell, or Windows PowerShell).
-
-### 1.1 Install Node.js 20 or newer
-
-Check first:
+Needs Node.js 20 or newer (https://nodejs.org). In an empty folder:
 
 ```bash
-node -v
-```
-
-If it prints `v20` or higher, skip ahead. Otherwise install the LTS version:
-
-- **macOS:** `brew install node` (Homebrew), or the LTS installer from https://nodejs.org
-- **Windows:** `winget install OpenJS.NodeJS.LTS`, then open a new PowerShell window
-- **Ubuntu/Debian:** `curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt-get install -y nodejs`
-
-### 1.2 Create the workspace
-
-The workspace lives at `~/nhb-quotes` (on Windows `%USERPROFILE%\nhb-quotes`). If it already exists with `build.mjs`, `templates/quotation.html` and `node_modules/`, skip to section 2.
-
-```bash
-mkdir -p ~/nhb-quotes/templates ~/nhb-quotes/docs ~/nhb-quotes/out ~/nhb-quotes/previews
-cd ~/nhb-quotes
+mkdir templates docs
 npm init -y
 npm install playwright@1.65.2 geist@1.9.2
 npx playwright install chromium
 ```
 
-On Windows PowerShell use `mkdir $HOME\nhb-quotes\templates, $HOME\nhb-quotes\docs, $HOME\nhb-quotes\out, $HOME\nhb-quotes\previews` and `cd $HOME\nhb-quotes` for the first two lines; the npm lines are the same.
-
-On Linux, if Chromium fails to start with a missing-library error, run `npx playwright install --with-deps chromium` (needs sudo).
-
-What these give you:
-
-- `playwright` drives Chromium to print the HTML to PDF and take preview images.
-- `geist` contains the brand fonts. The template loads them from `node_modules/geist/dist/fonts/…`, so the fonts work offline and are always the exact files used.
-- If a Chrome or Chromium is already installed and you do not want Playwright's copy, set `CHROMIUM_PATH` to its executable when building (e.g. `CHROMIUM_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node build.mjs …`).
-
-### 1.3 Write the two project files
-
-Create both files exactly as given below (sections 6 and 7):
-
-- `~/nhb-quotes/build.mjs` (section 6)
-- `~/nhb-quotes/templates/quotation.html` (section 7)
-
-Then check the setup by building the template itself:
+Then create `build.mjs` (section 6) and `templates/quotation.html` (section 7) from this file, and test:
 
 ```bash
-cd ~/nhb-quotes
 node build.mjs templates/quotation.html --previews
 ```
 
-Expected output ends with `Checks passed: fonts loaded, no overflow, nothing crosses the page edge.` and creates `out/quotation.pdf` (2 pages) plus `previews/quotation/p01.png` and `p02.png`.
-
-Final layout:
-
-```
-nhb-quotes/
-  build.mjs                  build + checks
-  templates/quotation.html   master template (a complete worked example)
-  docs/<client-slug>.html    one file per client document
-  out/<client-slug>.pdf      finished PDFs
-  previews/<client-slug>/    p01.png, p02.png for review
-  node_modules/              playwright, geist (fonts)
-```
-
-`docs/` and `templates/` must stay exactly one folder below the project root, because the font paths in the HTML are `../node_modules/…`.
+It should end with `Checks passed` and create `out/quotation.pdf` (2 pages) and preview PNGs in `previews/quotation/`. Keep HTML files in `docs/` or `templates/`, one level below the folder root, so the fonts load.
 
 ---
 
 ## 2. Workflow for every new document
 
-1. **Collect the facts.** Client name, who it is addressed to, what is being sold, every price (one-time, monthly, per unit), what is extra, and any options. If a price or scope item is unclear, ask once, in one message, before building. Never invent prices; use only the user's figures or the catalogue in section 4 (and say which catalogue prices you reused).
-2. **Copy the template:** `cp templates/quotation.html docs/<client-slug>.html` (slug: lowercase, hyphens, e.g. `santosh-diagnostics`).
-3. **Edit the copy:** change the `<title>`, the date (today, written like `4 December 2026`), the title and "Prepared for" line, To box, Subject, letter, 01 Outcomes, 02 Deliverables, page-2 letterhead client name, 03 pricing, 04 detail section and 05 terms. Use only the components in section 8. Follow the writing rules in section 3.
-4. **Build with previews:** `node build.mjs docs/<client-slug>.html --previews`
-5. **Fix every reported problem** and rebuild until the checks pass (section 9 lists fixes for overflow).
-6. **Look at both preview PNGs** (`previews/<client-slug>/p01.png`, `p02.png`). Check: totals line up, nothing is clipped, no orphan word on its own line in a heading, the recommended option stands out, the page-2 bottom is not more than about a quarter empty (if it is, add a useful term or a detail row).
-7. **Deliver** `out/<client-slug>.pdf` to the user with a short summary: what is in it, and a numbered list of the assumptions they should confirm (anything you inferred rather than were told, e.g. revision period, what is extra, page count, payment terms).
+1. **Collect the facts:** client, addressee, what is sold, every price (one-time, monthly, per unit), what is extra, any options. If a price or scope item is unclear, ask once, in one message. Never invent prices; use only the user's figures or the catalogue in section 4, and say which catalogue prices you reused.
+2. **Copy the template** to `docs/<client-slug>.html` (lowercase, hyphens).
+3. **Edit the copy:** `<title>`, date (today, e.g. `4 December 2026`), title and "Prepared for" line, To box, Subject, letter, 01, 02, page-2 letterhead label, 03, 04 and 05. Use only the components in section 8 and the rules in section 3.
+4. **Build:** `node build.mjs docs/<client-slug>.html --previews`
+5. **Fix every reported problem** and rebuild until the checks pass (section 9).
+6. **Look at both previews:** totals aligned, nothing clipped, no one-word heading lines, the recommended option stands out, page 2 not more than about a quarter empty.
+7. **Deliver** `out/<client-slug>.pdf` with a short summary and a numbered list of assumptions to confirm (anything inferred: revision period, extras, page count, payment terms).
 
-When the user asks for a change to an existing document, edit `docs/<client-slug>.html`, rebuild with `--previews`, re-check, and send the PDF again.
+For changes to an existing document, edit its `docs/` file, rebuild, re-check and send the PDF again.
 
 ---
 
@@ -146,12 +91,12 @@ These come from the owner's feedback on earlier documents. Follow all of them.
 
 **Company details (use exactly)**
 - Name: NeedHelpBuilding (short form NHB; write "NeedHelpBuilding (NHB)" in the From box)
-- Website: needhelpbuilding.com
+- Website: needhelpbuilding.com (https://www.needhelpbuilding.com)
 - Email: hello@needhelpbuilding.com
 - Phone: +91 92190 61093
 - Footer line on every page: `NeedHelpBuilding · needhelpbuilding.com · hello@needhelpbuilding.com · +91 92190 61093`, page number on the right as `01 / 02`.
 
-**Logo:** the NHB wordmark (N and B in ivory, H in yellow). It is built into the template as inline SVG (`<svg class="logo" …>`); the ivory parts use `currentColor` and the H is `#ffd000`. Never replace it with text, never recolour the H, and only place it on the black letterhead.
+**Logo:** official file https://www.needhelpbuilding.com/logo.png. The template uses the same wordmark as inline SVG (`<svg class="logo">`): ivory parts use `currentColor`, the H is `#ffd000`. Never replace it with text, never recolour the H, and only place it on the black letterhead.
 
 **Colours**
 
@@ -280,7 +225,7 @@ await browser.close();
 
 console.log(`PDF: out/${name}.pdf (${nPages} page${nPages === 1 ? "" : "s"})`);
 let failed = false;
-if (!fonts.geist || !fonts.mono) { failed = true; console.log(`FONT PROBLEM: Geist loaded=${fonts.geist}, Geist Mono loaded=${fonts.mono}. Run "npm install" and keep docs/ one level below the project root.`); }
+if (!fonts.geist || !fonts.mono) { failed = true; console.log(`FONT PROBLEM: Geist loaded=${fonts.geist}, Geist Mono loaded=${fonts.mono}. Run "npm install" and keep the HTML in docs/ or templates/.`); }
 if (problems.length) { failed = true; console.log("LAYOUT PROBLEMS:"); problems.forEach((p) => console.log("  - " + p)); }
 if (!failed) console.log("Checks passed: fonts loaded, no overflow, nothing crosses the page edge.");
 process.exitCode = failed ? 1 : 0;
@@ -689,7 +634,7 @@ The struck total = sum of the standalone prices of everything in the bundle.
 
 ### 8.9 Letterheads and footer
 
-Page 1 uses the full letterhead (`<div class="lh">`, logo + "NeedHelpBuilding" + "Proposal & Quotation / Date: …") and `page-inner first`. Page 2 uses `<div class="lh slim">` (logo + "Proposal & Quotation · <Client or document title>") and `page-inner next`. Both pages end with the `.foot` line; update `01 / 02`, `02 / 02`. Copy these blocks from the template unchanged except the date and the page-2 label.
+Page 1 uses the full letterhead (`<div class="lh">`, logo + "NeedHelpBuilding" + "Proposal & Quotation / Date: …") and `page-inner first`. Page 2 uses `<div class="lh slim">` (logo + "Proposal & Quotation · <Client or document title>") and `page-inner next`. Both pages end with the `.foot` line; update `01 / 02`, `02 / 02`. Copy them from the template, changing only the date and the page-2 label.
 
 ---
 
@@ -705,8 +650,8 @@ Usable height: page 1 ≈ 237 mm, page 2 ≈ 245 mm. Rough heights: section bar 
 
 **"crosses the page edge" / "too wide"**: a long unbreakable string or `white-space: nowrap` cell; shorten it or allow wrapping.
 
-**"FONT PROBLEM"**: run `npm install` in the project root; make sure the HTML file is in `docs/` or `templates/` (one level down) so `../node_modules/geist/...` resolves.
+**"FONT PROBLEM"**: run `npm install`; keep the HTML file in `docs/` or `templates/`.
 
-**`Executable doesn't exist` / browser not found**: run `npx playwright install chromium`, or set `CHROMIUM_PATH` to an installed Chrome/Chromium.
+**Browser not found**: run `npx playwright install chromium`, or set `CHROMIUM_PATH` to an installed Chrome.
 
 **Visual issues the checker cannot see** (check the PNGs): option totals not aligned (equalise line counts in the two cards); a heading breaking into a single orphan word (reword); large empty area at the bottom of page 2 (add a relevant term or detail row); yellow on yellow (never put yellow bullets inside a yellow element).
