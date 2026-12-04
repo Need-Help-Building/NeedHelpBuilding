@@ -1,0 +1,237 @@
+<style>
+  /* Formal quotation layout on the NHB palette: Geist + Geist Mono only, no pixel display type. */
+  .q-page { background: var(--paper); }
+  .q-page .page-inner { inset: 0 18mm; display: flex; flex-direction: column; }
+
+  /* Letterhead: grid band, logo, document block, ink rule with a yellow segment */
+  .lh { position: absolute; left: 0; right: 0; top: 0; height: 30mm; }
+  .lh .band { position: absolute; inset: 0; background: var(--ink); }
+  .lh .in { position: absolute; left: 18mm; right: 18mm; top: 11mm; display: flex; justify-content: space-between; align-items: flex-start; }
+  .lh img { height: 8.5mm; display: block; }
+  .lh .name { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--ivory); margin-top: 2mm; }
+  .lh .doc { text-align: right; font-family: var(--mono); font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: #a9a59c; line-height: 1.6; }
+  .lh .doc b { color: var(--sun); font-weight: 600; }
+  .lh .rule { position: absolute; left: 18mm; right: 18mm; bottom: 0; height: .6mm; background: var(--ink); }
+  .lh .rule::after { content: ""; position: absolute; left: 0; top: .6mm; width: 38mm; height: 1.1mm; background: var(--sun); }
+  .lh.slim { height: 22mm; }
+  .lh.slim .in { top: 8mm; }
+  .lh.slim img { height: 6mm; }
+
+  .foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; border-top: 1px solid var(--line-strong); padding-top: 2.4mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--muted); }
+  .foot b { color: var(--ink); font-weight: 600; }
+  .foot .pg { font-family: var(--mono); letter-spacing: .08em; display: flex; align-items: center; gap: 2mm; color: var(--ink); }
+  .foot .pg::before { content: ""; width: 2mm; height: 2mm; background: var(--sun); box-shadow: 0 0 0 .3mm var(--ink); }
+
+  .title { font-weight: 700; font-size: 21pt; line-height: 1.12; letter-spacing: -.025em; color: var(--ink); text-transform: uppercase; }
+  .title-sub { font-weight: 600; font-size: 10.5pt; letter-spacing: .03em; text-transform: uppercase; margin-top: 2mm; }
+
+  .meta { display: grid; grid-template-columns: 1.4fr 1fr; border: .35mm solid var(--ink); background: #fff; font-size: 9.5pt; line-height: 1.4; }
+  .meta > div { padding: 2.2mm 3.4mm; }
+  .meta > div + div { border-left: .35mm solid var(--ink); }
+  .meta .k { font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: .6mm; }
+  .meta .fill { display: block; border-bottom: 1px dashed var(--line-strong); height: 5mm; }
+
+  .letter { font-size: 10pt; line-height: 1.55; color: var(--ink-2); }
+  .letter p + p { margin-top: 2mm; }
+  .subject { font-weight: 600; color: var(--ink); }
+
+  /* Section bars */
+  .sec { display: flex; justify-content: space-between; align-items: center; background: var(--ink); color: var(--ivory); padding: 2mm 3.4mm 1.8mm; }
+  .sec .t { font-weight: 600; font-size: 9.5pt; letter-spacing: .08em; text-transform: uppercase; display: flex; gap: 2.6mm; align-items: center; }
+  .sec .t .n { font-family: var(--mono); font-weight: 500; color: var(--sun); }
+  .sec .s { font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--sun); }
+  .sec.light { background: var(--ivory-2); color: var(--ink); border-bottom: .4mm solid var(--sun-deep); }
+  .sec.light .t .n, .sec.light .s { color: #9a7b00; }
+
+  /* Outcomes */
+  .outs { display: grid; grid-template-columns: 1fr 1fr; border: .35mm solid var(--ink); border-top: 0; background: #fff; }
+  .outs > div { padding: 2.4mm 3.6mm 2.6mm; display: grid; grid-template-columns: 7mm 1fr; column-gap: 2mm; }
+  .outs > div:nth-child(even) { border-left: 1px solid var(--line-strong); }
+  .outs > div:nth-child(n+3) { border-top: 1px solid var(--line-strong); }
+  .outs .i { width: 6mm; height: 6mm; display: grid; place-items: center; background: var(--sun); box-shadow: 0 0 0 .3mm var(--ink); font-family: var(--mono); font-size: 7.5pt; margin-top: .4mm; }
+  .outs h3 { font-size: 10.8pt; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+  .outs p { font-size: 9.2pt; line-height: 1.45; color: var(--ink-3); margin-top: .6mm; }
+
+  table.qt { width: 100%; border-collapse: collapse; font-size: 9.3pt; line-height: 1.42; background: #fff; border: .35mm solid var(--ink); }
+  .tw { width: 100%; flex: none; }
+  table.qt th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 7.3pt; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); padding: 1.8mm 2.8mm 1.5mm; border-bottom: .35mm solid var(--ink); background: var(--ivory-2); white-space: nowrap; }
+  table.qt td { padding: 1.45mm 2.8mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.qt tr:last-child td { border-bottom: 0; }
+  table.qt td.n { font-family: var(--mono); color: var(--muted); width: 9mm; }
+  table.qt td.p { font-weight: 600; }
+  table.qt td.amt, table.qt th.amt { text-align: right; white-space: nowrap; }
+  table.qt td.amt { font-weight: 600; font-variant-numeric: tabular-nums; }
+  table.qt td.ty { white-space: nowrap; color: var(--ink-3); }
+  table.qt tr.tot td { background: var(--sun); font-weight: 700; border-bottom: .35mm solid var(--ink); border-top: .35mm solid var(--ink); }
+  table.qt tr.sub td { background: var(--ivory); font-weight: 600; }
+
+  .rec { border: .4mm dashed var(--ink); border-top: 0; background: #fff; padding: 3mm 3.6mm; display: grid; grid-template-columns: 1fr 40mm; gap: 5mm; align-items: center; }
+  .rec .price { font-weight: 700; font-size: 17pt; letter-spacing: -.02em; text-align: right; line-height: 1.1; }
+  .rec .price small { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 1mm; }
+  .rec .lab { font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+  .sec.hi { background: var(--sun); color: var(--ink); }
+  .sec.hi .t .n, .sec.hi .s { color: var(--ink); }
+  .recx { border: .35mm solid var(--ink); border-top: 0; background: #fff; }
+  .recx .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .recx .cols > div { padding: 2.4mm 3.2mm 2.6mm; }
+  .recx .cols > div + div { border-left: 1px solid var(--line-strong); }
+  .recx .ch { font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: #fff; display: inline-block; padding: .7mm 1.6mm .5mm; box-shadow: 0 0 0 .3mm var(--ink); margin-bottom: 2mm; }
+  .recx dt { font-weight: 600; font-size: 9.2pt; line-height: 1.3; margin-top: 1.6mm; display: flex; align-items: center; gap: 1.6mm; }
+  .recx dt::before { content: ""; width: 1.8mm; height: 1.8mm; background: var(--ink); flex: none; }
+  .recx dl > dt:first-child { margin-top: 0; }
+  .recx dd { font-size: 8.2pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.38; color: var(--ink-3); padding-left: 3.4mm; margin-top: .3mm; }
+  .recx .foot-row { display: grid; grid-template-columns: 1fr auto; gap: 5mm; align-items: center; border-top: .35mm solid var(--ink); background: #fff; padding: 2.6mm 3.4mm; font-size: 9.2pt; line-height: 1.45; }
+  .recx .price { font-weight: 700; font-size: 17pt; letter-spacing: -.02em; text-align: right; line-height: 1.05; }
+  .recx .price small { display: block; font-family: var(--mono); font-weight: 400; font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .8mm; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: stretch; }
+  .opt { border: .35mm solid var(--ink); background: #fff; display: flex; flex-direction: column; }
+  .opt.b { border-width: .6mm; box-shadow: 1.4mm 1.4mm 0 var(--ink); }
+  .opt .oh { display: flex; justify-content: space-between; align-items: center; padding: 2.2mm 3.4mm 2mm; border-bottom: .35mm solid var(--ink); background: var(--ivory-2); }
+  .opt.b .oh { background: var(--ink); color: var(--ivory); }
+  .opt .ok { font-weight: 600; font-size: 9.5pt; letter-spacing: .06em; text-transform: uppercase; }
+  .opt .od { font-family: var(--mono); font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .opt .tag { font-family: var(--mono); font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; background: var(--sun); color: var(--ink); padding: .7mm 1.6mm .5mm; }
+  table.ol { width: 100%; border-collapse: collapse; font-size: 9pt; line-height: 1.4; margin: 1.4mm 0 0; }
+  table.ol td { padding: 1.4mm 3.4mm; vertical-align: top; }
+  table.ol td.a { text-align: right; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  s.was { font-weight: 400; color: var(--muted); text-decoration-thickness: .3mm; margin-right: 1.6mm; }
+  .opt .otot s.was { font-size: 11pt; margin-right: 2.4mm; }
+  .opt .otot .pr { display: flex; align-items: baseline; }
+  .std { display: block; font-size: 7.8pt; color: var(--muted); margin-top: .2mm; }
+  ul.ob { list-style: none; padding: .6mm 3.4mm 0; font-size: 9pt; line-height: 1.4; }
+  ul.ob li { position: relative; padding-left: 4.4mm; }
+  ul.ob li + li { margin-top: .7mm; }
+  ul.ob li::before { content: ""; position: absolute; left: 0; top: .45em; width: 1.8mm; height: 1.8mm; background: var(--sun); box-shadow: 0 0 0 .25mm var(--ink); }
+  .opt .otot { margin: auto 3.4mm 0; padding-top: 2.2mm; border-top: 1px solid var(--line-strong); display: flex; justify-content: space-between; align-items: baseline; font-size: 9pt; color: var(--muted); }
+  .opt .otot b { font-size: 17pt; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  .opt.b .otot { margin-top: auto; }
+  .opt .omon { margin: .6mm 3.4mm 0; font-size: 9pt; font-weight: 600; text-align: right; }
+  .opt .onote { margin: 1.6mm 0 0; padding: 1.6mm 3.4mm; font-size: 8.3pt; line-height: 1.35; color: var(--ink-3); background: var(--ivory); border-top: 1px solid var(--line); }
+  .opt.b .onote { background: var(--sun-soft); }
+  .quiet { font-size: 9pt; line-height: 1.45; color: var(--ink-3); }
+  ul.sq { list-style: none; }
+  ul.sq li { position: relative; padding-left: 5mm; font-size: 9.3pt; line-height: 1.45; }
+  ul.sq li + li { margin-top: .8mm; }
+  ul.sq li::before { content: ""; position: absolute; left: .3mm; top: .5em; width: 1.9mm; height: 1.9mm; background: var(--sun-deep); }
+
+  ol.terms { padding-left: 5mm; font-size: 8.3pt; line-height: 1.36; color: var(--ink-2); columns: 2; column-gap: 7mm; }
+  ol.terms li { break-inside: avoid; margin-bottom: .8mm; }
+  ol.terms li::marker { font-family: var(--mono); font-size: 7.5pt; color: var(--muted); }
+  ol.terms b { font-weight: 600; color: var(--ink); }
+
+  table.qt td.inc { text-align: right; white-space: nowrap; font-family: var(--mono); font-size: 7.6pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  table.qt tr.tot td.amt { font-size: 12pt; }
+  table.qt tr.ex td { background: var(--ivory); }
+  table.qt th.k3 { width: 30mm; }
+  .steps5 { display: grid; grid-template-columns: repeat(5, 1fr); border: .35mm solid var(--ink); border-top: 0; background: #fff; }
+  .steps5 > div { padding: 2.2mm 3mm 2.4mm; font-size: 8.6pt; line-height: 1.38; color: var(--ink-3); }
+  .steps5 > div + div { border-left: 1px solid var(--line-strong); }
+  .steps5 b { display: block; font-size: 9.4pt; font-weight: 600; color: var(--ink); margin-top: 1mm; }
+  .steps5 .sn { font-family: var(--mono); font-size: 7pt; background: var(--sun); box-shadow: 0 0 0 .3mm var(--ink); padding: .5mm 1.2mm .3mm; }
+</style>
+
+<!-- ============================================================ PAGE 1 -->
+<section class="page bare q-page" data-chapter="Proposal">
+  <div class="lh">
+    <div class="band"></div>
+    <div class="in">
+      <div><img src="logo-light.png" alt="NeedHelpBuilding"><div class="name">NeedHelpBuilding</div></div>
+      <div class="doc"><b>Proposal &amp; Quotation</b><br>Date: 4 December 2026</div>
+    </div>
+    <div class="rule"></div>
+  </div>
+
+  <div class="page-inner" style="top:38mm; bottom:22mm;">
+    <div class="title">Website &amp; WhatsApp Booking</div>
+    <div class="title-sub">Prepared for Santosh Diagnostics</div>
+
+    <div class="meta mt-4">
+      <div><span class="k">To</span>The Owner / Administrator<br>Santosh Diagnostics</div>
+      <div><span class="k">From</span>NeedHelpBuilding (NHB)<br>hello@needhelpbuilding.com</div>
+    </div>
+
+    <div class="letter mt-4">
+      <p class="subject">Subject: Website and WhatsApp booking system</p>
+      <p>Dear Sir/Madam,</p>
+      <p>We propose a new website for Santosh Diagnostics with a WhatsApp booking system, so patients can find your tests online and book a test or home collection on WhatsApp. SEO, AEO and GEO are set up and tested before handover. The quotation follows on page 2.</p>
+    </div>
+
+    <div class="sec mt-4"><span class="t"><span class="n">01</span>Outcomes</span><span class="s">What you get</span></div>
+    <div class="outs">
+      <div><span class="i">1</span><div><h3>Found when patients search</h3><p>Your centre and tests appear in Google searches and AI answers for diagnostics nearby.</p></div></div>
+      <div><span class="i">2</span><div><h3>Bookings on WhatsApp</h3><p>Patients choose a test, date and home collection or visit; the request arrives on your WhatsApp.</p></div></div>
+      <div><span class="i">3</span><div><h3>Tests and packages, clearly listed</h3><p>Patients see tests, packages and preparation online, with fewer repeat phone calls.</p></div></div>
+      <div><span class="i">4</span><div><h3>A credible first impression</h3><p>Timings, location and contact details, consistent and easy to find on any phone.</p></div></div>
+    </div>
+
+    <div class="sec mt-4"><span class="t"><span class="n">02</span>Deliverables</span><span class="s">Included in ₹25,000</span></div>
+    <div class="tw"><table class="qt">
+      <tr><th>S. No.</th><th style="width:48mm">Deliverable</th><th>Details</th></tr>
+      <tr><td class="n">1</td><td class="p">Sitemap &amp; design</td><td>Page structure and design, approved by you before the build starts</td></tr>
+      <tr><td class="n">2</td><td class="p">Website pages</td><td>Home, About, Tests &amp; packages, Home collection, Contact &amp; location</td></tr>
+      <tr><td class="n">3</td><td class="p">WhatsApp booking</td><td>Booking form (name, test, preferred date and time, home collection or visit) that sends a ready-filled request to your WhatsApp number</td></tr>
+      <tr><td class="n">4</td><td class="p">WhatsApp buttons</td><td>Book and chat buttons on every page</td></tr>
+      <tr><td class="n">5</td><td class="p">SEO</td><td>Titles, descriptions and headings; sitemap.xml; Google Search Console setup</td></tr>
+      <tr><td class="n">6</td><td class="p">AEO &amp; GEO</td><td>FAQs, structured data and AI-crawler access, so search answers and AI assistants can read your centre's details</td></tr>
+      <tr><td class="n">7</td><td class="p">Testing</td><td>SEO, AEO and GEO tested before handover; test report shared (see 04)</td></tr>
+      <tr><td class="n">8</td><td class="p">Launch &amp; handover</td><td>Go-live on your domain, staff walkthrough and access handed over</td></tr>
+    </table></div>
+  </div>
+
+  <div class="foot"><span><b>NeedHelpBuilding</b> · needhelpbuilding.com · hello@needhelpbuilding.com · +91 92190 61093</span><span class="pg">01 / 02</span></div>
+</section>
+
+<!-- ============================================================ PAGE 2 -->
+<section class="page bare q-page" data-chapter="Quotation">
+  <div class="lh slim">
+    <div class="band"></div>
+    <div class="in">
+      <img src="logo-light.png" alt="NeedHelpBuilding">
+      <div class="doc"><b>Proposal &amp; Quotation</b> · Santosh Diagnostics</div>
+    </div>
+    <div class="rule"></div>
+  </div>
+
+  <div class="page-inner" style="top:30mm; bottom:22mm;">
+    <div class="sec"><span class="t"><span class="n">03</span>Quotation</span><span class="s">Amounts in ₹ · exclusive of GST</span></div>
+    <div class="tw"><table class="qt">
+      <tr><th>S. No.</th><th>Item</th><th class="amt">Amount</th></tr>
+      <tr><td class="n">1</td><td><b>Website</b>: sitemap, design and five pages, mobile-first</td><td class="inc">Included</td></tr>
+      <tr><td class="n">2</td><td><b>WhatsApp booking system</b>: booking form and WhatsApp buttons</td><td class="inc">Included</td></tr>
+      <tr><td class="n">3</td><td><b>SEO, AEO and GEO</b>: set up and tested before handover</td><td class="inc">Included</td></tr>
+      <tr class="tot"><td></td><td>Total, one-time</td><td class="amt">₹25,000</td></tr>
+      <tr class="ex"><td class="n">4</td><td><b>Domain</b>: registered in Santosh Diagnostics' name, renewed yearly</td><td class="inc">Extra · at actuals</td></tr>
+      <tr class="ex"><td class="n">5</td><td><b>Hosting</b>: billed yearly by the hosting provider</td><td class="inc">Extra · at actuals</td></tr>
+    </table></div>
+    <p class="quiet mt-2">Domain and hosting costs are shared with you for approval before purchase.</p>
+
+    <div class="sec light mt-4"><span class="t"><span class="n">04</span>SEO, AEO &amp; GEO · Done and tested</span><span class="s">Report shared at handover</span></div>
+    <div class="tw"><table class="qt" style="border-top:0">
+      <tr><th class="k3">Area</th><th>What we do</th><th>How it is tested</th></tr>
+      <tr><td class="p">SEO</td><td>Titles, descriptions and headings for each test and area; sitemap.xml</td><td>All pages indexed in Google Search Console</td></tr>
+      <tr><td class="p">AEO</td><td>FAQs on fasting, report times and home collection, with FAQ markup</td><td>Passes Google's Rich Results Test</td></tr>
+      <tr><td class="p">GEO</td><td>Clear facts on tests, timings and location; structured data; AI crawlers allowed in robots.txt</td><td>Sample questions checked in ChatGPT, Gemini and Perplexity</td></tr>
+      <tr><td class="p">Local details</td><td>Same name, address and phone across the site; map and directions</td><td>Matched against your Google listing</td></tr>
+      <tr><td class="p">Speed &amp; mobile</td><td>Mobile-first layout, fast loading, HTTPS</td><td>Google PageSpeed Insights</td></tr>
+    </table></div>
+
+
+    <div class="sec light mt-4"><span class="t"><span class="n">05</span>Scope notes &amp; terms</span></div>
+    <ol class="terms mt-3">
+      <li>All amounts are in Indian rupees and <b>exclusive of GST</b>.</li>
+      <li><b>Domain and hosting are not included</b> in ₹25,000. They are bought in Santosh Diagnostics' name and billed at actuals, with yearly renewals.</li>
+      <li>The website covers the five pages listed in 02. Additional pages or features are quoted separately.</li>
+      <li>Changes after design approval are quoted separately.</li>
+      <li>Santosh Diagnostics provides the test list and prices, logo, photos, timings, address and WhatsApp number, and is responsible for the accuracy of test, price and report-time details.</li>
+      <li>Bookings arrive as WhatsApp messages and are confirmed by your staff. Automated replies, reminders and online payments are not included.</li>
+      <li>Search rankings and AI citations depend on Google and AI platforms and are not guaranteed. Testing confirms the setup is correct.</li>
+      <li>Not included: Google Business Profile management, social media management and advertising.</li>
+      <li>Patient details shared through bookings remain with Santosh Diagnostics.</li>
+      <li>The website and its access are handed over on full payment.</li>
+      <li>Work begins once this scope is confirmed in writing.</li>
+    </ol>
+  </div>
+
+  <div class="foot"><span><b>NeedHelpBuilding</b> · needhelpbuilding.com · hello@needhelpbuilding.com · +91 92190 61093</span><span class="pg">02 / 02</span></div>
+</section>

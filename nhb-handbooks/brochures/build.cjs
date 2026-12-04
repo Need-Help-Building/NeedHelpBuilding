@@ -11,6 +11,7 @@ const SRC = path.join(ROOT, "src");
 const DOCS = {
   b01: { pdf: "NHB-Proposal-Clinics-Hospitals.pdf", title: "NHB Proposal — Clinics &amp; Hospitals", module: "Proposal" },
   b02: { pdf: "NHB-Quotation-Patient-Followup-Dashboard.pdf", title: "NHB Proposal &amp; Quotation — Patient Follow-up and Clinic Dashboard", module: "Quotation" },
+  b03: { pdf: "NHB-Quotation-Santosh-Diagnostics.pdf", title: "NHB Proposal &amp; Quotation — Santosh Diagnostics", module: "Quotation" },
 };
 const ID = process.argv.slice(2).find((a) => !a.startsWith("--")) || "b01";
 const DOC = DOCS[ID];
