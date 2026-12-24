@@ -1,5 +1,5 @@
-import { SERVICES_DATA } from "@/app/services/services-data";
-import { toTitle } from "@/app/services/title";
+import { SERVICES_DATA } from "@/app/(site)/services/services-data";
+import { toTitle } from "@/app/(site)/services/title";
 import { articles } from "@/content/articles";
 import { openRoles } from "@/content/careers";
 import { programs } from "@/content/ecosystem";
