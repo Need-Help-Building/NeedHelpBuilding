@@ -3,11 +3,13 @@ import Link from "next/link";
 import SmartLink from "@/components/ui/SmartLink";
 import { footer, logo } from "@/content/home";
 import { site } from "@/content/site";
+import ClosingPanel from "./ClosingPanel";
 import { Container } from "./ui";
 
 export default function LandingFooter() {
   return (
-    <footer className="pt-16 pb-10 md:pt-20">
+    <footer className="pt-24 pb-10 md:pt-32">
+      <ClosingPanel />
       <Container>
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>

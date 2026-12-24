@@ -23,7 +23,8 @@ Licence: <https://wordpress.org/photos/license/>
 
 ## Website screenshots
 
-`work/*.webp` were captured from the live storefronts on 24 December 2026. The brands and pictures in them belong to
+`work/*.webp` and `products/yourstorehere.webp` were captured from the live sites on 24 December 2026.
+`products/caller-os.webp` is a crop of `public/caller_work.png`. The brands and pictures in them belong to
 their owners. The list of storefronts comes from <https://www.teamy.in>.
 
 ## Font

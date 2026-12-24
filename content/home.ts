@@ -1,7 +1,9 @@
+import { openRoles, urgentRoles } from "./careers";
+import { homeFaq } from "./faq";
 import { insights, type Insight } from "./insights";
 import { processStages } from "./process";
 import { ctas, site } from "./site";
-import { testimonials } from "./work";
+import { getProject, testimonials } from "./work";
 
 /**
  * All copy for the landing page (app/(home)). Facts shared with the rest of the site (contact details, quotes,
@@ -33,8 +35,9 @@ export const nav = {
     { label: "Services", href: "/#services" },
     { label: "Work", href: "/#work" },
     { label: "Process", href: "/#process" },
+    { label: "Careers", href: "/careers", badge: urgentRoles.length > 0 ? "Hiring" : undefined },
     { label: "Contact", href: "/#contact" },
-  ] satisfies LinkItem[],
+  ] as (LinkItem & { badge?: string })[],
   cta: { label: "Start a project", href: ctas.startProject.href },
 };
 
@@ -50,19 +53,53 @@ export const hero = {
   cta: { label: "Start a project", href: ctas.startProject.href },
 };
 
-export const sky = {
-  title: "Technology decisions, made simpler",
-  subject: {
-    src: "/images/founders.webp",
-    alt: "NHB co-founders Divy Shukla and Suyash Shukla, arms crossed, rising out of the clouds.",
-    width: 1434,
-    height: 971,
-  } satisfies Img,
-  services: [
-    { label: "AI & agents", href: "/services/ai-agents" },
-    { label: "Automation", href: "/services/ai-development" },
-    { label: "Product engineering", href: "/services/software-development" },
-  ] satisfies LinkItem[],
+/** Roles marked `urgent` in content/careers.ts. The ribbon and nav badge disappear when there are none. */
+export const hiring = {
+  label: "We're hiring",
+  roles: urgentRoles.map((r) => ({ label: r.title, href: `/careers/${r.slug}` })),
+  cta: { label: "Apply now", href: urgentRoles.length === 1 ? `/careers/${urgentRoles[0].slug}` : "/careers#roles" } satisfies LinkItem,
+};
+
+export type ServiceIconName = "agents" | "automation" | "engineering" | "consulting";
+
+export interface Service extends LinkItem {
+  icon: ServiceIconName;
+  title: string;
+  body: string;
+}
+
+export const services = {
+  title: "What we can build for you",
+  items: [
+    {
+      icon: "agents",
+      label: "AI & agents",
+      title: "AI that does the work",
+      body: "Agents, retrieval systems and generative AI engineered for production, not demos.",
+      href: "/services/ai-agents",
+    },
+    {
+      icon: "automation",
+      label: "Automation",
+      title: "No more manual handoffs",
+      body: "Workflows that move data, documents and decisions between your tools.",
+      href: "/services/ai-development",
+    },
+    {
+      icon: "engineering",
+      label: "Product engineering",
+      title: "Products built to last",
+      body: "Custom platforms, SaaS products and internal systems with clean architecture.",
+      href: "/services/software-development",
+    },
+    {
+      icon: "consulting",
+      label: "Tech consulting",
+      title: "Decisions before budget",
+      body: "Architecture, stack and AI-readiness decisions made before the money is spent.",
+      href: "/services/tech-consultancy",
+    },
+  ] satisfies Service[],
 };
 
 export const measure = {
@@ -127,40 +164,102 @@ export const storefronts: Storefront[] = [
 
 export const work = {
   title: "Our work",
-  intro: "Live shops you can open, browse and buy from today.",
+  intro: "Products we've designed, engineered and launched, from voice agents to online stores.",
+  storefrontsTitle: `${storefronts.length} live shops you can buy from today`,
   credit: { label: "Storefronts from Teamy's portfolio", href: "https://www.teamy.in" } satisfies LinkItem,
 };
 
-export const highlights = {
-  title: "What we build and how",
-  storefronts: {
-    figure: String(storefronts.length),
-    label: "Live storefronts",
-    image: { src: "/images/work/marbleous.webp", alt: "The Marbleous storefront homepage.", width: 1200, height: 750 } satisfies Img,
-    href: "/#work",
+export interface FeaturedProject {
+  name: string;
+  category: string;
+  headline: string;
+  summary: string;
+  built: string[];
+  image: Img;
+  tone: "night" | "sun" | "accent";
+  links: LinkItem[];
+}
+
+function project(slug: string) {
+  const found = getProject(slug);
+  if (!found) throw new Error(`Unknown project "${slug}" in content/home.ts`);
+  return found;
+}
+
+/** Names, summaries and build lists come from content/work.ts. */
+const callerOs = project("caller-os");
+const yourStoreHere = project("yourstorehere");
+const ganges = project("ganges");
+
+export const featured: FeaturedProject[] = [
+  {
+    name: callerOs.name,
+    category: callerOs.category,
+    headline: "Voice agents that pick up",
+    summary: callerOs.summary,
+    built: [callerOs.built[1], callerOs.built[3], callerOs.built[5]],
+    image: { src: "/images/products/caller-os.webp", alt: "Caller OS website with a live transcription panel.", width: 1280, height: 650 },
+    tone: "night",
+    /**
+     * On 24 Dec 2026 https://caller.work showed a GoDaddy page offering the domain for auction, so only the case
+     * study is linked. Add the domain back once it is live again.
+     */
+    links: [{ label: "Read the case study", href: "/work/caller-os" }],
   },
-  products: [
-    {
-      title: "Voice agents that pick up",
-      body: "Caller OS answers and places phone calls in natural speech, including Hinglish, using the business's own data.",
-      /**
-       * On 24 Dec 2026 https://caller.work showed a GoDaddy page offering the domain for auction, so this goes to
-       * the case study. Change it back once the domain is live again.
-       */
-      link: { label: "See Caller OS", href: "/work/caller-os" } satisfies LinkItem,
-    },
-    {
-      title: "A store in minutes",
-      body: "YourStoreHere takes independent sellers from product photos to a working online shop, with checkout and an order dashboard.",
-      link: { label: "Open YourStoreHere", href: "https://yourstorehere.vercel.app" } satisfies LinkItem,
-    },
-  ],
-  process: {
-    figure: String(processStages.length),
-    label: "Stages, from discovery to launch and beyond",
-    stages: processStages.map((s) => s.name),
-    image: { src: "/images/process-staircase.webp", alt: "A curved staircase seen from above.", width: 800, height: 620 } satisfies Img,
+  {
+    name: yourStoreHere.name,
+    category: yourStoreHere.category,
+    headline: "A store in minutes",
+    summary: yourStoreHere.summary,
+    built: [yourStoreHere.built[1], yourStoreHere.built[2], yourStoreHere.built[4]],
+    image: { src: "/images/products/yourstorehere.webp", alt: "YourStoreHere demo grocery shop with search, categories and a cart.", width: 1400, height: 669 },
+    tone: "sun",
+    links: [
+      { label: "Open the live site", href: "https://yourstorehere.vercel.app" },
+      { label: "Case study", href: "/work/yourstorehere" },
+    ],
   },
+  {
+    name: ganges.name,
+    category: ganges.category,
+    headline: "From concept to launch",
+    summary: ganges.summary,
+    built: ganges.built,
+    image: { src: "/images/work/ganges.webp", alt: "Ganges homepage with the headline Shop like you are in India.", width: 1200, height: 750 },
+    tone: "accent",
+    links: [
+      { label: "Open the live site", href: "https://ganges.world/" },
+      { label: "Case study", href: "/work/ganges" },
+    ],
+  },
+];
+
+/** Screens rising out of the hero clouds, back to front. */
+export const sky = {
+  title: "Technology decisions, made simpler",
+  screens: [featured[2].image, featured[0].image, featured[1].image],
+};
+
+export const process = {
+  title: "How a project runs",
+  intro: "Seven stages, one team. You always know what happens next and what you'll get.",
+  stages: processStages.map(({ index, name, summary }) => ({ index, name, summary })),
+  image: { src: "/images/process-staircase.webp", alt: "A curved staircase seen from above.", width: 800, height: 620 } satisfies Img,
+};
+
+export const faq = {
+  title: "Common questions",
+  intro: "Can't find yours?",
+  link: { label: "Ask us directly", href: `mailto:${site.email}` } satisfies LinkItem,
+  items: homeFaq,
+};
+
+export const careers = {
+  tag: "Careers",
+  title: "Build with us",
+  body: "Work directly with the founders on products that real businesses use.",
+  roles: openRoles.map((r) => ({ title: r.title, meta: `${r.type} · ${r.workMode}`, href: `/careers/${r.slug}` })),
+  all: { label: "See careers at NHB", href: "/careers" } satisfies LinkItem,
 };
 
 export const quotes = {
@@ -185,6 +284,13 @@ export const blog = {
 
 export const closing = {
   title: "The right conversation can change your business.",
+  note: "You'll talk to the founders, Divy and Suyash Shukla.",
+  subject: {
+    src: "/images/founders.webp",
+    alt: "NHB co-founders Divy Shukla and Suyash Shukla, arms crossed, rising out of the clouds.",
+    width: 1434,
+    height: 971,
+  } satisfies Img,
   primary: { label: "Book a consultation", href: `mailto:${site.email}` } satisfies LinkItem,
   secondary: { label: "WhatsApp us", href: site.whatsapp } satisfies LinkItem,
 };

@@ -1,5 +1,7 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import SmartLink from "@/components/ui/SmartLink";
+import type { Img } from "@/content/home";
 import { cn } from "@/lib/cn";
 
 /** Building blocks shared by every page that uses the landing design. */
@@ -13,6 +15,8 @@ const buttonStyles = {
   sun: "bg-sun text-ink hover:bg-white",
   /** Outlined white, for use on sky panels. The tint keeps the label readable over clouds. */
   glass: "border border-white bg-accent-deep/90 text-white hover:bg-accent-deep",
+  ink: "bg-ink text-white hover:bg-accent-deep",
+  white: "bg-white text-ink hover:bg-accent-wash",
   outline: "border border-accent-strong text-accent-strong hover:bg-accent-wash",
 };
 
@@ -55,9 +59,31 @@ export function PillLink({
 
 export function Tag({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <p className={cn("inline-flex min-h-8 items-center rounded-full border border-accent px-5 py-1 text-sm text-accent-strong", className)}>
+    <p className={cn("inline-flex min-h-8 items-center rounded-full bg-accent-strong px-5 py-1 text-sm font-medium text-white", className)}>
       {children}
     </p>
+  );
+}
+
+/** A product screenshot in a plain browser window. */
+export function BrowserFrame({ image, sizes, eager, className }: { image: Img; sizes: string; eager?: boolean; className?: string }) {
+  return (
+    <div className={cn("overflow-hidden rounded-inner bg-white shadow-float", className)}>
+      <div aria-hidden className="flex h-6 items-center gap-1.5 px-3.5">
+        <span className="size-2 rounded-full bg-accent-soft" />
+        <span className="size-2 rounded-full bg-accent-soft" />
+        <span className="size-2 rounded-full bg-accent-soft" />
+      </div>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        sizes={sizes}
+        loading={eager ? "eager" : "lazy"}
+        className="aspect-[2/1] w-full object-cover object-top"
+      />
+    </div>
   );
 }
 

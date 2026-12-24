@@ -20,6 +20,9 @@
   /* NHB yellow, for small highlights only. Always with ink text. */
   --color-sun: #ffd900;
 
+  /* Dark project panel */
+  --color-night: #0e1a35;
+
   --radius-panel: 36px;
   --radius-card: 28px;
   --radius-inner: 18px;

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import "./landing.css";
+import HiringBar from "@/components/landing/HiringBar";
 import LandingFooter from "@/components/landing/LandingFooter";
 import LandingNav from "@/components/landing/LandingNav";
 import { JsonLd, siteJsonLd } from "@/lib/structured-data";
@@ -62,6 +63,7 @@ export default function LandingLayout({ children }: Readonly<{ children: React.R
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[900px] bg-linear-to-b from-accent-wash/70 to-white"
         />
+        <HiringBar />
         <LandingNav />
         {children}
         <LandingFooter />

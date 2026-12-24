@@ -43,11 +43,12 @@ export default function LandingNav() {
           </Link>
 
           <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-7 text-sm">
+            <ul className="flex items-center gap-5 text-sm lg:gap-7">
               {nav.links.map((l) => (
                 <li key={l.label}>
-                  <SmartLink href={l.href} className="rounded-md py-2 transition-colors hover:text-accent-strong">
+                  <SmartLink href={l.href} className="rounded-md py-2 whitespace-nowrap transition-colors hover:text-accent-strong">
                     {l.label}
+                    {l.badge && <span className="ml-2 rounded-full bg-sun px-2.5 py-0.5 text-xs font-medium text-ink">{l.badge}</span>}
                   </SmartLink>
                 </li>
               ))}
@@ -82,6 +83,7 @@ export default function LandingNav() {
                 <li key={l.label}>
                   <SmartLink href={l.href} onClick={close} className="block rounded-xl px-3 py-3 text-lg hover:bg-accent-wash">
                     {l.label}
+                    {l.badge && <span className="ml-2 rounded-full bg-sun px-2.5 py-0.5 text-xs font-medium text-ink">{l.badge}</span>}
                   </SmartLink>
                 </li>
               ))}

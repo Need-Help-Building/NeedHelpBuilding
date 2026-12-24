@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import BlogTeaser from "@/components/landing/BlogTeaser";
-import ClosingPanel from "@/components/landing/ClosingPanel";
-import Highlights from "@/components/landing/Highlights";
+import CareersPanel from "@/components/landing/CareersPanel";
+import Faq from "@/components/landing/Faq";
 import LandingHero from "@/components/landing/LandingHero";
 import MeasureSection from "@/components/landing/MeasureSection";
+import ProcessSteps from "@/components/landing/ProcessSteps";
 import Quotes from "@/components/landing/Quotes";
+import ServiceCards from "@/components/landing/ServiceCards";
 import SkySection from "@/components/landing/SkySection";
 import WorkGrid from "@/components/landing/WorkGrid";
 import { JsonLd } from "@/lib/structured-data";
@@ -33,12 +35,14 @@ export default function HomePage() {
       <JsonLd data={webPageJsonLd} />
       <LandingHero />
       <SkySection />
-      <MeasureSection />
-      <Highlights />
       <WorkGrid />
+      <ServiceCards />
+      <MeasureSection />
+      <ProcessSteps />
       <Quotes />
+      <Faq />
       <BlogTeaser />
-      <ClosingPanel />
+      <CareersPanel />
     </main>
   );
 }

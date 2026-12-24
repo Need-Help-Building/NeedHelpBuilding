@@ -3,12 +3,11 @@ import { measure, why } from "@/content/home";
 import ManualWorkCalculator from "./ManualWorkCalculator";
 import { Container, PillLink, SectionTitle } from "./ui";
 
-/** The left column is pulled up so its heading sits in the notch of the sky panel above. */
 export default function MeasureSection() {
   return (
-    <section aria-labelledby="measure-title" className="pt-14 md:pt-4">
+    <section aria-labelledby="measure-title" className="pt-24 md:pt-32">
       <Container className="grid gap-14 lg:grid-cols-[minmax(0,540fr)_minmax(0,584fr)] lg:gap-11">
-        <div className="md:-mt-9">
+        <div>
           <SectionTitle id="measure-title">
             {measure.title.ink} <span className="block text-accent">{measure.title.accent}</span>
           </SectionTitle>

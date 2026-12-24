@@ -3,7 +3,7 @@ import { Container, PillLink, Tag } from "./ui";
 
 export default function LandingHero() {
   return (
-    <section aria-labelledby="hero-title" className="pt-14 pb-12 md:pt-[88px] md:pb-[72px]">
+    <section aria-labelledby="hero-title" className="pt-14 pb-12 md:pt-[72px] md:pb-[72px]">
       <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,344px)] lg:gap-8">
         <div className="motion-safe:animate-enter">
           <Tag>{hero.tag}</Tag>
@@ -20,10 +20,9 @@ export default function LandingHero() {
             <strong className="font-normal">{hero.intro.strong}</strong>
             {hero.intro.after}
           </p>
-          <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[15px] lg:text-sm">
+          <ul className="mt-6 flex flex-wrap gap-2 text-sm">
             {hero.facts.map((f) => (
-              <li key={f}>
-                <span aria-hidden>→ </span>
+              <li key={f} className="rounded-full bg-accent-wash px-4 py-2 font-medium text-accent-deep">
                 {f}
               </li>
             ))}
