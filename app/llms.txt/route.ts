@@ -5,8 +5,8 @@ import { insights } from "@/content/insights";
 import { referral } from "@/content/company";
 import { programs } from "@/content/ecosystem";
 import { productStatusLabel, products } from "@/content/products";
-import { SERVICES_DATA } from "../services/services-data";
-import { toTitle } from "../services/title";
+import { SERVICES_DATA } from "@/app/(site)/services/services-data";
+import { toTitle } from "@/app/(site)/services/title";
 
 export const dynamic = "force-static";
 

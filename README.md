@@ -20,6 +20,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Environment variables
+
+Both are optional and server-only. Never commit them; set them in the host's secret store, or in `.env.local` on your machine.
+
+| Name | What it does | Without it |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | Claude writes the chat assistant's answers from the site's content (`app/api/chat/route.ts`). Usage is billed to that Anthropic account. | The assistant answers by searching the same content (`lib/assistant.ts`). |
+| `APPLICATIONS_WEBHOOK_URL` | Where `/api/applications` sends partner and product applications. | Those forms fall back to email. |
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Landing design tokens. This is the only place colours, radii and shadows are set.
+   To change the accent, edit the --color-accent-* group.
+   ========================================================================== */
+@theme {
+  --color-ink: #1a1718;
+  --color-body: #4b4549;
+
+  /* Accent */
+  --color-accent: #3a75d6; /* panels, large headlines */
+  --color-accent-strong: #2563c9; /* buttons, small text */
+  --color-accent-deep: #1b4a9c; /* button hover */
+  --color-accent-light: #7fadf0; /* headline gradient, top */
+  --color-accent-soft: #a9c6f0; /* soft fills */
+  --color-accent-mist: #bcd6f7; /* illustration panels */
+  --color-accent-wash: #f0f5fd; /* cards, page wash */
+
+  /* NHB yellow, for small highlights only. Always with ink text. */
+  --color-sun: #ffd900;
+
+  /* Hero, footer panel and other dark surfaces */
+  --color-night: #0a2156;
+
+  --radius-panel: 36px;
+  --radius-card: 28px;
+  --radius-inner: 18px;
+
+  --shadow-float: 0 24px 48px rgb(15 35 75 / 0.12);
+  --shadow-bar: 0 10px 30px rgb(15 35 75 / 0.06);
+
+  --container-page: 73rem; /* 1168px */
+
+  --animate-enter: enter 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 6.5rem;
+  }
+  body {
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 3px;
+  }
+  .on-accent :focus-visible {
+    outline-color: #fff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Vertical headline gradient. Used on the second line of the H1 and on "Our work" only. */
+@utility text-accent-gradient {
+  background-image: linear-gradient(to bottom, var(--color-accent-light) 15%, var(--color-accent) 85%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--color-accent);
+  /* Keeps descenders inside the painted box at tight line heights. */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/*
+ * Notched bottom-left corner.
+ * The left part of the panel ends --notch-h higher and joins the right part with an S-curve. The corner pieces
+ * are fixed-size SVG/radial tiles and only the plain rectangles between them stretch, so the curves keep their
+ * shape at any panel width. Pieces overlap by 1px to avoid seams.
+ *
+ * The step sits at 40%. In mask-position a percentage is taken of (panel - tile), so the 56px curve tile ends at
+ * 40% + 5.6px; the right-hand rectangle is therefore 60% - 5.6px wide, plus the 1px overlap.
+ */
+@utility sky-notch {
+  @media (min-width: 48rem) {
+    --notch-h: 56px;
+    --r: var(--radius-panel);
+    --s-curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M0 0A28 28 0 0 1 28 28A28 28 0 0 0 56 56V0Z'/%3E%3C/svg%3E");
+    mask-repeat: no-repeat;
+    mask-image:
+      linear-gradient(#000 0 0), linear-gradient(#000 0 0), linear-gradient(#000 0 0),
+      radial-gradient(circle at top right, #000 calc(var(--r) - 0.5px), transparent calc(var(--r) + 0.5px)), var(--s-curve);
+    mask-size:
+      100% calc(100% - var(--notch-h) - var(--r) + 1px),
+      calc(100% - var(--r) + 1px) calc(var(--r) + 1px),
+      calc(60% - 4.6px) calc(var(--notch-h) + 1px),
+      var(--r) var(--r),
+      56px 56px;
+    mask-position:
+      left top,
+      right 0 bottom var(--notch-h),
+      right bottom,
+      left 0 bottom var(--notch-h),
+      left calc(40% - 28px) bottom 0;
+  }
+}
+
+/* Dotted blue panel behind the service illustrations. */
+@utility dot-field {
+  background-color: var(--color-accent-mist);
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.75) 1.3px, transparent 1.6px),
+    linear-gradient(135deg, var(--color-accent-wash), var(--color-accent-soft));
+  background-size:
+    18px 18px,
+    100% 100%;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

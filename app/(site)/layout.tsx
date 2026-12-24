@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Pixelify_Sans, Silkscreen } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import MotionProvider from "@/components/site/MotionProvider";
 import HiringRibbon from "@/components/careers/HiringRibbon";
 import SiteHeader from "@/components/site/SiteHeader";

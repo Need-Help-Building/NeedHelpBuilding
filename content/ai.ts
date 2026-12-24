@@ -11,7 +11,7 @@ export const aiCapabilities: AiCapability[] = [
   { title: "Autonomous workflows", detail: "Long-running processes that trigger, act and recover on their own, with approvals where it matters." },
   { title: "Generative AI applications", detail: "Products where generation is the feature: drafting, summarising, transforming, creating." },
   { title: "Enterprise RAG systems", detail: "Answers grounded in your documents and data, with citations and retrieval you can evaluate." },
-  { title: "AI voice agents", detail: "Real-time phone agents that listen, reason and speak, like the Caller OS pipeline we built." },
+  { title: "AI voice agents", detail: "Real-time phone agents that listen, reason and speak." },
   { title: "Conversational AI", detail: "Chat and WhatsApp assistants connected to the systems that hold the real answers." },
   { title: "Intelligent document processing", detail: "Invoices, forms, contracts and records turned into structured, validated data." },
   { title: "AI-powered internal systems", detail: "Copilots inside the tools your team already uses: CRMs, dashboards, back offices." },
