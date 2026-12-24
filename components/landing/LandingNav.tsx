@@ -35,15 +35,15 @@ export default function LandingNav() {
   const close = () => setOpen(false);
 
   return (
-    <header className="relative z-40 pt-4 md:pt-6">
+    <header className="sticky top-0 z-40 pt-3">
       <Container>
-        <div ref={barRef} className="relative flex h-16 items-center justify-between rounded-[22px] bg-white pr-3 pl-5 shadow-bar md:pr-5">
+        <div ref={barRef} className="relative flex h-16 items-center justify-between rounded-[22px] bg-white pr-3 pl-5 shadow-bar lg:pr-3">
           <Link href="/" aria-label={`${site.name} home`} className="rounded-md">
             <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} loading="eager" sizes="80px" className="h-8 w-auto" />
           </Link>
 
-          <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-5 text-sm lg:gap-7">
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-6 text-sm xl:gap-7">
               {nav.links.map((l) => (
                 <li key={l.label}>
                   <SmartLink href={l.href} className="rounded-md py-2 whitespace-nowrap transition-colors hover:text-accent-strong">
@@ -53,7 +53,7 @@ export default function LandingNav() {
                 </li>
               ))}
               <li>
-                <PillLink href={nav.cta.href} size="sm">
+                <PillLink href={nav.cta.href} variant="ink" size="sm">
                   {nav.cta.label}
                 </PillLink>
               </li>
@@ -67,7 +67,7 @@ export default function LandingNav() {
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-11 place-items-center rounded-full text-accent-strong hover:bg-accent-wash md:hidden"
+            className="grid size-11 place-items-center rounded-full text-accent-strong hover:bg-accent-wash lg:hidden"
           >
             {open ? <X aria-hidden className="size-6" /> : <Menu aria-hidden className="size-6" />}
           </button>
@@ -76,7 +76,7 @@ export default function LandingNav() {
             id="mobile-menu"
             aria-label="Mobile"
             hidden={!open}
-            className="absolute inset-x-0 top-[calc(100%+8px)] rounded-card bg-white p-5 shadow-float md:hidden"
+            className="absolute inset-x-0 top-[calc(100%+8px)] rounded-card bg-white p-5 shadow-float lg:hidden"
           >
             <ul>
               {nav.links.map((l) => (

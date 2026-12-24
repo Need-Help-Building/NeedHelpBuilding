@@ -14,14 +14,14 @@
   --color-accent-deep: #1b4a9c; /* button hover */
   --color-accent-light: #7fadf0; /* headline gradient, top */
   --color-accent-soft: #a9c6f0; /* soft fills */
-  --color-accent-mist: #bcd6f7; /* foot of the sky */
+  --color-accent-mist: #bcd6f7; /* illustration panels */
   --color-accent-wash: #f0f5fd; /* cards, page wash */
 
   /* NHB yellow, for small highlights only. Always with ink text. */
   --color-sun: #ffd900;
 
-  /* Dark project panel */
-  --color-night: #0e1a35;
+  /* Hero, footer panel and other dark surfaces */
+  --color-night: #0a2156;
 
   --radius-panel: 36px;
   --radius-card: 28px;
@@ -50,7 +50,7 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-padding-top: 2rem;
+    scroll-padding-top: 6.5rem;
   }
   body {
     overflow-x: clip;
@@ -100,16 +100,6 @@
   margin-bottom: -0.12em;
 }
 
-@utility sky {
-  background-image: linear-gradient(
-    to bottom,
-    var(--color-accent-strong) 0%,
-    color-mix(in oklab, var(--color-accent-strong) 60%, var(--color-accent)) 42%,
-    var(--color-accent) 58%,
-    var(--color-accent-mist) 100%
-  );
-}
-
 /*
  * Notched bottom-left corner.
  * The left part of the panel ends --notch-h higher and joins the right part with an S-curve. The corner pieces
@@ -143,48 +133,20 @@
   }
 }
 
-/* Range input: accent track fill driven by --fill (0-100%). */
-@utility slider {
-  appearance: none;
-  height: 28px;
-  width: 100%;
-  background: transparent;
-  cursor: pointer;
-  border-radius: 999px;
+/* Dotted blue panel behind the service illustrations. */
+@utility dot-field {
+  background-color: var(--color-accent-mist);
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.75) 1.3px, transparent 1.6px),
+    linear-gradient(135deg, var(--color-accent-wash), var(--color-accent-soft));
+  background-size:
+    18px 18px,
+    100% 100%;
+}
 
-  &::-webkit-slider-runnable-track {
-    height: 5px;
-    border-radius: 999px;
-    background: linear-gradient(to right, var(--color-accent-soft) var(--fill), #dfe7f2 var(--fill));
-  }
-  &::-moz-range-track {
-    height: 5px;
-    border-radius: 999px;
-    background: #dfe7f2;
-  }
-  &::-moz-range-progress {
-    height: 5px;
-    border-radius: 999px;
-    background: var(--color-accent-soft);
-  }
-  &::-webkit-slider-thumb {
-    appearance: none;
-    margin-top: -7.5px;
-    box-sizing: border-box;
-    width: 20px;
-    height: 20px;
-    border: 4px solid #fff;
-    border-radius: 999px;
-    background: var(--color-accent-strong);
-    box-shadow: 0 2px 8px rgb(15 35 75 / 0.35);
-  }
-  &::-moz-range-thumb {
-    box-sizing: border-box;
-    width: 20px;
-    height: 20px;
-    border: 4px solid #fff;
-    border-radius: 999px;
-    background: var(--color-accent-strong);
-    box-shadow: 0 2px 8px rgb(15 35 75 / 0.35);
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }

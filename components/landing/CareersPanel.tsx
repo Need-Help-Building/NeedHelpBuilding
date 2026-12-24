@@ -8,10 +8,9 @@ export default function CareersPanel() {
   return (
     <section id="careers" aria-labelledby="careers-title" className="pt-24 md:pt-32">
       <Container>
-        <div className="grid items-center gap-10 rounded-panel bg-sun p-6 md:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
+        <div className="grid items-center gap-10 rounded-panel bg-accent-wash p-6 md:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
           <div>
-            <p className="text-[15px] font-medium">{careers.tag}</p>
-            <SectionTitle id="careers-title" className="mt-3">
+            <SectionTitle id="careers-title" >
               {careers.title}
             </SectionTitle>
             <p className="mt-4 max-w-md text-base leading-relaxed">{careers.body}</p>

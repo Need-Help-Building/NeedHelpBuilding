@@ -41,6 +41,37 @@ export const statusLabel: Record<ProjectStatus, string> = {
 
 export const projects: Project[] = [
   {
+    slug: "maya-hospital",
+    name: "Maya Hospital",
+    status: "live",
+    category: "Hospital website",
+    industry: "Healthcare",
+    summary:
+      "A bilingual website for a multispeciality hospital in Lakhimpur Kheri, where patients find the right department and book a visit in Hindi or English.",
+    problem:
+      "People looking for a hospital need quick answers: which department treats this, when the doctor is in, and which number to call at night. On a phone, and often in Hindi.",
+    solution:
+      "The site opens with a language choice, then asks what the visitor needs help with. Each department shows its timings and a booking button. On phones, calling, WhatsApp and booking stay one tap away on every screen.",
+    built: [
+      "Hindi and English versions, chosen on the first visit",
+      "Department pages with doctor timings and a booking request",
+      "Call, WhatsApp and Book bar fixed to the bottom of the phone screen",
+      "Emergency numbers and ambulance information up front",
+      "Doctor profiles, patient guide and answers to common questions",
+      "Wellness blog and links to the hospital's Google reviews",
+    ],
+    stack: null,
+    liveUrl: "https://mayahospital.care",
+    liveLabel: "mayahospital.care",
+    image: {
+      src: "/images/work/maya-hospital.webp",
+      alt: "Maya Hospital website asking what the visitor needs help with, above cards for each department with timings and a Book a visit button.",
+      width: 1400,
+      height: 802,
+    },
+    metrics: [],
+  },
+  {
     slug: "caller-os",
     name: "Caller OS",
     status: "live",

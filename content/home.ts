@@ -1,8 +1,14 @@
+import { aiCapabilities, architectureLayers } from "./ai";
 import { openRoles, urgentRoles } from "./careers";
+import { differentiators, referral, team } from "./company";
+import { coFounderProgramme, consultingTopics } from "./consulting";
 import { homeFaq } from "./faq";
+import { industries as industryList, type IndustryGlyph } from "./industries";
 import { insights, type Insight } from "./insights";
+import { countries } from "./locations";
 import { processStages } from "./process";
-import { ctas, site } from "./site";
+import { site } from "./site";
+import { techCategories } from "./stack";
 import { getProject, testimonials } from "./work";
 
 /**
@@ -30,27 +36,28 @@ export const seo = {
 
 export const logo: Img = { src: "/images/nhb-logo.png", alt: "NHB", width: 395, height: 160 };
 
+/** Where every "talk to us" button goes: the enquiry form at the foot of the page. */
+const contactHref = "/#contact";
+
 export const nav = {
   links: [
-    { label: "Services", href: "/#services" },
     { label: "Work", href: "/#work" },
+    { label: "Services", href: "/#services" },
+    { label: "Industries", href: "/#industries" },
     { label: "Process", href: "/#process" },
+    { label: "Blog", href: "/blog" },
     { label: "Careers", href: "/careers", badge: urgentRoles.length > 0 ? "Hiring" : undefined },
-    { label: "Contact", href: "/#contact" },
   ] as (LinkItem & { badge?: string })[],
-  cta: { label: "Start a project", href: ctas.startProject.href },
+  cta: { label: "Let's talk", href: contactHref },
 };
 
 export const hero = {
-  tag: "AI, software and technology consulting",
-  title: { ink: "Engineering for businesses", accent: "that can't afford to guess" },
-  intro: {
-    before: "We partner with ambitious businesses to engineer ",
-    strong: "digital products, intelligent systems, and technology-driven experiences",
-    after: " that solve real problems.",
-  },
-  facts: ["Idea to production", "One team throughout"],
-  cta: { label: "Start a project", href: ctas.startProject.href },
+  title: { plain: "Engineering for businesses", accent: "that can't afford to guess" },
+  intro: "We partner with ambitious businesses to engineer digital products, intelligent systems, and technology-driven experiences that solve real problems.",
+  cta: { label: "Start a project", href: contactHref } satisfies LinkItem,
+  secondary: { label: "See our work", href: "/#work" } satisfies LinkItem,
+  /** Curved cards carrying real project screens. Rendered artwork, see CREDITS.md. */
+  image: { desktop: "/images/hero-desktop.webp", mobile: "/images/hero-mobile.webp" },
 };
 
 /** Roles marked `urgent` in content/careers.ts. The ribbon and nav badge disappear when there are none. */
@@ -60,73 +67,57 @@ export const hiring = {
   cta: { label: "Apply now", href: urgentRoles.length === 1 ? `/careers/${urgentRoles[0].slug}` : "/careers#roles" } satisfies LinkItem,
 };
 
-export type ServiceIconName = "agents" | "automation" | "engineering" | "consulting";
+export type ServiceArt = "agents" | "automation" | "engineering" | "consulting";
 
-export interface Service extends LinkItem {
-  icon: ServiceIconName;
+export interface Service {
+  art: ServiceArt;
   title: string;
   body: string;
+  /** Small heading above the chips. */
+  chipsLabel: string;
+  chips: string[];
+  href: string;
 }
 
 export const services = {
   title: "What we can build for you",
+  intro: "Four ways we work. Pick one, or bring the problem and we'll help you choose.",
+  quote: "Get a quote",
+  view: "View service",
   items: [
     {
-      icon: "agents",
-      label: "AI & agents",
-      title: "AI that does the work",
-      body: "Agents, retrieval systems and generative AI engineered for production, not demos.",
+      art: "agents",
+      title: "AI & agents",
+      body: "Agents, retrieval systems and generative AI engineered for production, not demos. They call tools, check their work and know when to ask a human.",
+      chipsLabel: "Tech stack",
+      chips: ["OpenAI", "Anthropic", "Gemini", "Vector databases"],
       href: "/services/ai-agents",
     },
     {
-      icon: "automation",
-      label: "Automation",
-      title: "No more manual handoffs",
-      body: "Workflows that move data, documents and decisions between your tools.",
+      art: "automation",
+      title: "Business automation",
+      body: "Workflows that move data, documents and decisions between your tools without manual handoffs, from CRM updates to WhatsApp replies.",
+      chipsLabel: "Tech stack",
+      chips: ["n8n", "Make", "Zapier", "Custom integrations"],
       href: "/services/ai-development",
     },
     {
-      icon: "engineering",
-      label: "Product engineering",
-      title: "Products built to last",
-      body: "Custom platforms, SaaS products and internal systems with clean architecture.",
+      art: "engineering",
+      title: "Product engineering",
+      body: "Websites, web apps, SaaS products and internal systems with clean architecture, built to stay fast and maintainable as you grow.",
+      chipsLabel: "Tech stack",
+      chips: ["Next.js", "React", "Node.js", "PostgreSQL"],
       href: "/services/software-development",
     },
     {
-      icon: "consulting",
-      label: "Tech consulting",
-      title: "Decisions before budget",
-      body: "Architecture, stack and AI-readiness decisions made before the money is spent.",
+      art: "consulting",
+      title: "Technology consulting",
+      body: "Architecture, stack and AI-readiness decisions made before the money is spent, by the people who will be accountable for the build.",
+      chipsLabel: "What you get",
+      chips: ["Architecture review", "Stack choice", "MVP scope", "Fractional CTO"],
       href: "/services/tech-consultancy",
     },
   ] satisfies Service[],
-};
-
-export const measure = {
-  title: { ink: "A difference", accent: "you can measure" },
-  intro: "Put your own numbers in and see how much time a repetitive task takes from your team each year.",
-};
-
-export interface SliderField {
-  id: "tasks" | "minutes" | "rate";
-  label: string;
-  min: number;
-  max: number;
-  step: number;
-  value: number;
-  /** Prefix shown before the number, e.g. a currency sign. */
-  prefix?: string;
-}
-
-export const calculator = {
-  title: "What is manual work costing you?",
-  fields: [
-    { id: "tasks", label: "Repetitive tasks per week", min: 5, max: 500, step: 5, value: 40 },
-    { id: "minutes", label: "Minutes per task", min: 1, max: 120, step: 1, value: 15 },
-    { id: "rate", label: "Cost per hour", min: 100, max: 5000, step: 50, value: 500, prefix: "₹" },
-  ] satisfies SliderField[],
-  results: { month: "Hours per month", year: "Hours per year", cost: "Cost per year" },
-  note: "An estimate from the numbers you enter, over 52 weeks. It shows what the work costs today, not what you would save.",
 };
 
 export const why = {
@@ -136,108 +127,126 @@ export const why = {
     width: 1200,
     height: 1040,
   } satisfies Img,
-  caption: "Still at the desk, finishing work a system could do?",
-  pill: { label: "Talk it through", href: "/#contact" } satisfies LinkItem,
   title: "Why choose NHB",
   body: "Most businesses don't need more developers. They need someone who understands the problem, recommends an architecture that fits it, and then builds it properly.",
+  statement: team.statement,
+  points: differentiators,
 };
 
-/** Published storefronts, names, links and descriptions as listed on teamy.in. */
+/**
+ * Published storefronts. Names, links, categories and Shark Tank seasons are as listed on teamy.in.
+ * The first two are shown largest.
+ */
 export interface Storefront {
   name: string;
   url: string;
+  category: string;
   description: string;
   image: string;
+  /** Season of Shark Tank India the brand appeared on. */
+  sharkTank?: string;
 }
 
 export const storefronts: Storefront[] = [
-  { name: "Zoff", url: "https://zofffoods.com/", description: "Spices, masalas and dry fruits, sold direct to kitchens across India.", image: "/images/work/zoff.webp" },
-  { name: "Bummer", url: "https://bummer.in/", description: "Innerwear and comfort wear in soft, breathable micromodal.", image: "/images/work/bummer.webp" },
-  { name: "Marbleous", url: "https://www.themarbleous.com/", description: "Handcrafted marble home décor and serveware from Jaipur.", image: "/images/work/marbleous.webp" },
-  { name: "True Diamond", url: "https://truediamond.in/", description: "Lab-grown diamond rings, earrings and everyday fine jewellery.", image: "/images/work/true-diamond.webp" },
-  { name: "Beyoung", url: "https://www.beyoung.in/", description: "Everyday fashion for men and women, shipped across India.", image: "/images/work/beyoung.webp" },
-  { name: "Kimti", url: "https://kimti.in/", description: "Anti-tarnish, 18K gold-plated jewellery for every day.", image: "/images/work/kimti.webp" },
-  { name: "Gems for Luck", url: "https://www.gemsforluck.com/", description: "Certified gemstones, rudraksha and spiritual products.", image: "/images/work/gems-for-luck.webp" },
-  { name: "Ganges", url: "https://ganges.world/", description: "Shoppers worldwide buy from Indian stores and artisans, with international shipping.", image: "/images/work/ganges.webp" },
-  { name: "haat", url: "https://haatglobal.com/", description: "A premium marketplace for products made in India, with verified sellers.", image: "/images/work/haat.webp" },
+  { name: "Ganges", url: "https://ganges.world/", category: "Cross-border e-commerce", description: "Shoppers worldwide buy from Indian stores and artisans, with international shipping.", image: "/images/work/ganges.webp" },
+  { name: "Zoff", url: "https://zofffoods.com/", category: "Food & spices", sharkTank: "Season 2", description: "Spices, masalas and dry fruits, sold direct to kitchens across India.", image: "/images/work/zoff.webp" },
+  { name: "Marbleous", url: "https://www.themarbleous.com/", category: "Home décor", sharkTank: "Season 5", description: "Handcrafted marble home décor and serveware from Jaipur.", image: "/images/work/marbleous.webp" },
+  { name: "Bummer", url: "https://bummer.in/", category: "Comfort wear", sharkTank: "Season 1", description: "Innerwear and comfort wear in soft, breathable micromodal.", image: "/images/work/bummer.webp" },
+  { name: "True Diamond", url: "https://truediamond.in/", category: "Fine jewellery", description: "Lab-grown diamond rings, earrings and everyday fine jewellery.", image: "/images/work/true-diamond.webp" },
+  { name: "Beyoung", url: "https://www.beyoung.in/", category: "Fashion", description: "Everyday fashion for men and women, shipped across India.", image: "/images/work/beyoung.webp" },
+  { name: "Kimti", url: "https://kimti.in/", category: "Jewellery", description: "Anti-tarnish, 18K gold-plated jewellery for every day.", image: "/images/work/kimti.webp" },
+  { name: "Gems for Luck", url: "https://www.gemsforluck.com/", category: "Spiritual & wellness", description: "Certified gemstones, rudraksha and spiritual products.", image: "/images/work/gems-for-luck.webp" },
+  { name: "haat", url: "https://haatglobal.com/", category: "Global marketplace", description: "A premium marketplace for products made in India, with verified sellers.", image: "/images/work/haat.webp" },
 ];
+
+const mayaHospital = getProject("maya-hospital");
+if (!mayaHospital?.image) throw new Error('"maya-hospital" is missing from content/work.ts');
 
 export const work = {
   title: "Our work",
-  intro: "Products we've designed, engineered and launched, from voice agents to online stores.",
-  storefrontsTitle: `${storefronts.length} live shops you can buy from today`,
-  credit: { label: "Storefronts from Teamy's portfolio", href: "https://www.teamy.in" } satisfies LinkItem,
+  intro: "Websites and online stores that people use every day. Open any of them.",
+  lead: {
+    name: mayaHospital.name,
+    category: mayaHospital.category,
+    headline: "Finding the right doctor, in your own language",
+    summary: mayaHospital.summary,
+    built: mayaHospital.built.slice(0, 3),
+    image: mayaHospital.image as Img,
+    phone: { src: "/images/work/maya-hospital-mobile.webp", alt: "The same page on a phone, with Call, WhatsApp and Book buttons fixed at the bottom.", width: 600, height: 1191 } satisfies Img,
+    links: [
+      { label: "Read the case study", href: "/work/maya-hospital" },
+      { label: "Open the live site", href: "https://mayahospital.care" },
+    ] satisfies LinkItem[],
+  },
+  /** Every fact and figure here is Teamy's own, as published on teamy.in, and is labelled as such on the page. */
+  teamy: {
+    name: "Teamy",
+    category: "Web & AI studio for D2C brands",
+    headline: "Online stores, built to sell",
+    summary: "Custom-coded online stores and WhatsApp AI agents that confirm COD orders, answer customers and bring back abandoned carts.",
+    facts: [
+      { value: "450+", label: "projects" },
+      { value: "5+", label: "years with D2C brands" },
+      { value: "4.9/5", label: "from clients" },
+    ],
+    source: "Teamy's figures, from teamy.in",
+    image: { src: "/images/work/teamy.webp", alt: "Teamy homepage with the headline Your store, built to sell. Your WhatsApp, answering 24/7.", width: 1400, height: 875 } satisfies Img,
+    link: { label: "Visit teamy.in", href: "https://www.teamy.in" } satisfies LinkItem,
+  },
+  storefrontsTitle: `${storefronts.length} live stores from Teamy's portfolio`,
+note: "Shark Tank is a trademark of Sony Pictures Networks India. NHB is not affiliated with the show.",
 };
 
-export interface FeaturedProject {
-  name: string;
-  category: string;
-  headline: string;
-  summary: string;
-  built: string[];
-  image: Img;
-  tone: "night" | "sun" | "accent";
-  links: LinkItem[];
-}
+export const ai = {
+  title: "AI built like software",
+  intro: "Every system we ship runs through the same seven layers, so it can be tested, traced and trusted.",
+  layers: architectureLayers.map(({ id, index, name, role }) => ({ id, index, name, role })),
+  capabilities: aiCapabilities,
+  link: { label: "More about AI development", href: "/services/ai-development" } satisfies LinkItem,
+};
 
-function project(slug: string) {
-  const found = getProject(slug);
-  if (!found) throw new Error(`Unknown project "${slug}" in content/home.ts`);
-  return found;
-}
+const industryPhotos: Record<IndustryGlyph, string> = {
+  healthcare: "Department cards on Maya Hospital's website.",
+  education: "An empty lecture hall with rows of desks facing a screen.",
+  retail: "A market stall stacked with brass lamps and metalware.",
+  hospitality: "A bright café with blue and yellow cushions along the wall.",
+  finance: "Close-up of the keys on a financial calculator.",
+  manufacturing: "Two tall towers of a cement plant behind trees.",
+  startups: "A shared workspace with white tables and yellow chairs.",
+  services: "A meeting room with yellow chairs around a long table.",
+};
 
-/** Names, summaries and build lists come from content/work.ts. */
-const callerOs = project("caller-os");
-const yourStoreHere = project("yourstorehere");
-const ganges = project("ganges");
+export const industries = {
+  title: "Industries we work with",
+  intro: "The same engineering, shaped around how each business actually runs.",
+  all: { label: "See all industries", href: "/industries" } satisfies LinkItem,
+  items: industryList.map((i) => ({
+    slug: i.slug,
+    name: i.name,
+    summary: i.summary,
+    solutions: i.solutions.slice(0, 3),
+    evidence: i.slug === "healthcare" ? i.evidence : undefined,
+    image: {
+      src: `/images/industries/${i.slug}.webp`,
+      alt: industryPhotos[i.slug],
+      width: 960,
+      height: 720,
+    } satisfies Img,
+  })),
+};
 
-export const featured: FeaturedProject[] = [
-  {
-    name: callerOs.name,
-    category: callerOs.category,
-    headline: "Voice agents that pick up",
-    summary: callerOs.summary,
-    built: [callerOs.built[1], callerOs.built[3], callerOs.built[5]],
-    image: { src: "/images/products/caller-os.webp", alt: "Caller OS website with a live transcription panel.", width: 1280, height: 650 },
-    tone: "night",
-    /**
-     * On 24 Dec 2026 https://caller.work showed a GoDaddy page offering the domain for auction, so only the case
-     * study is linked. Add the domain back once it is live again.
-     */
-    links: [{ label: "Read the case study", href: "/work/caller-os" }],
-  },
-  {
-    name: yourStoreHere.name,
-    category: yourStoreHere.category,
-    headline: "A store in minutes",
-    summary: yourStoreHere.summary,
-    built: [yourStoreHere.built[1], yourStoreHere.built[2], yourStoreHere.built[4]],
-    image: { src: "/images/products/yourstorehere.webp", alt: "YourStoreHere demo grocery shop with search, categories and a cart.", width: 1400, height: 669 },
-    tone: "sun",
-    links: [
-      { label: "Open the live site", href: "https://yourstorehere.vercel.app" },
-      { label: "Case study", href: "/work/yourstorehere" },
-    ],
-  },
-  {
-    name: ganges.name,
-    category: ganges.category,
-    headline: "From concept to launch",
-    summary: ganges.summary,
-    built: ganges.built,
-    image: { src: "/images/work/ganges.webp", alt: "Ganges homepage with the headline Shop like you are in India.", width: 1200, height: 750 },
-    tone: "accent",
-    links: [
-      { label: "Open the live site", href: "https://ganges.world/" },
-      { label: "Case study", href: "/work/ganges" },
-    ],
-  },
-];
+export const stack = {
+  title: "Tools we work with",
+  intro: "Chosen for the job, not the hype cycle.",
+  categories: techCategories.map((c) => ({ id: c.id, label: c.label, intent: c.intent, items: c.items.map((t) => t.name) })),
+};
 
-/** Screens rising out of the hero clouds, back to front. */
-export const sky = {
-  title: "Technology decisions, made simpler",
-  screens: [featured[2].image, featured[0].image, featured[1].image],
+export const consulting = {
+  title: "Questions we help you answer",
+  intro: "Pick the one that sounds like you. Each ends in something you can use, whoever builds it.",
+  topics: consultingTopics,
+  cta: { label: "Ask us yours", href: contactHref } satisfies LinkItem,
+  coFounder: coFounderProgramme,
 };
 
 export const process = {
@@ -255,7 +264,6 @@ export const faq = {
 };
 
 export const careers = {
-  tag: "Careers",
   title: "Build with us",
   body: "Work directly with the founders on products that real businesses use.",
   roles: openRoles.map((r) => ({ title: r.title, meta: `${r.type} · ${r.workMode}`, href: `/careers/${r.slug}` })),
@@ -265,6 +273,7 @@ export const careers = {
 export const quotes = {
   title: "From founders we've built with",
   items: testimonials,
+  referral,
 };
 
 const covers: Record<string, string> = {
@@ -285,14 +294,35 @@ export const blog = {
 export const closing = {
   title: "The right conversation can change your business.",
   note: "You'll talk to the founders, Divy and Suyash Shukla.",
+  image: "/images/closing-cards.webp",
   subject: {
     src: "/images/founders.webp",
-    alt: "NHB co-founders Divy Shukla and Suyash Shukla, arms crossed, rising out of the clouds.",
+    alt: "NHB co-founders Divy Shukla and Suyash Shukla, arms crossed.",
     width: 1434,
     height: 971,
   } satisfies Img,
-  primary: { label: "Book a consultation", href: `mailto:${site.email}` } satisfies LinkItem,
-  secondary: { label: "WhatsApp us", href: site.whatsapp } satisfies LinkItem,
+};
+
+/** The enquiry form opens WhatsApp or the visitor's email app with the details filled in. Nothing is stored. */
+export const enquiry = {
+  title: "Tell us what you need",
+  needs: ["AI or an AI agent", "Automation", "A website or web app", "An online store", "Technology advice", "Something else"],
+  labels: { name: "Your name", business: "Business name", optional: "optional", need: "What do you need?", details: "What are you trying to solve?" },
+  errors: { name: "Please add your name.", details: "Please add a line about the project." },
+  whatsapp: "Send on WhatsApp",
+  email: "Send by email",
+  hint: "Opens WhatsApp or your email app with everything filled in. You press send.",
+  call: { label: `Call ${site.phone.display}`, href: `tel:${site.phone.e164}` } satisfies LinkItem,
+};
+
+export const chat = {
+  name: "NHB assistant",
+  greeting: "Hi, I'm NHB's assistant. Ask me about our services, work, process or careers. I can also pass your question to the founders.",
+  teaser: "Need a website, an app or an AI agent? Ask me anything.",
+  suggestions: ["What can you build for me?", "Show me your work", "How does a project start?", "Are you hiring?"],
+  placeholder: "Type your question",
+  disclaimer: "Automated answers. For anything important, talk to us.",
+  failed: "I couldn't answer just now. You can message the founders directly.",
 };
 
 export const footer = {
@@ -307,6 +337,7 @@ export const footer = {
         { label: "Technology consulting", href: "/services/tech-consultancy" },
       ],
     },
+    { title: "Where we work", links: [...countries.map((c) => ({ label: c.name, href: `/locations/${c.slug}` })), { label: "All locations", href: "/locations" }] },
     {
       title: "Company",
       links: [

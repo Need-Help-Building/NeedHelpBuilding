@@ -1,5 +1,5 @@
 import { quotes } from "@/content/home";
-import { Container, SectionTitle } from "./ui";
+import { Container, PillLink, SectionTitle } from "./ui";
 
 export default function Quotes() {
   return (
@@ -20,6 +20,15 @@ export default function Quotes() {
               </figcaption>
             </figure>
           ))}
+        </div>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 gap-y-5 rounded-panel border border-accent-soft p-7 md:px-11">
+          <div className="max-w-2xl">
+            <h3 className="text-xl">{quotes.referral.title}</h3>
+            <p className="mt-1.5 text-[15px] leading-relaxed font-light text-body">{quotes.referral.summary}</p>
+          </div>
+          <PillLink href={quotes.referral.cta.href} variant="outline">
+            {quotes.referral.cta.label}
+          </PillLink>
         </div>
       </Container>
     </section>

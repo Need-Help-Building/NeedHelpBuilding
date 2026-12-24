@@ -13,8 +13,8 @@ export function Container({ className, children }: { className?: string; childre
 const buttonStyles = {
   accent: "bg-accent-strong text-white hover:bg-accent-deep",
   sun: "bg-sun text-ink hover:bg-white",
-  /** Outlined white, for use on sky panels. The tint keeps the label readable over clouds. */
-  glass: "border border-white bg-accent-deep/90 text-white hover:bg-accent-deep",
+  /** Outlined white, for use on the dark panels. The tint keeps the label readable over the artwork. */
+  glass: "border border-white/70 bg-night/70 text-white hover:bg-night",
   ink: "bg-ink text-white hover:bg-accent-deep",
   white: "bg-white text-ink hover:bg-accent-wash",
   outline: "border border-accent-strong text-accent-strong hover:bg-accent-wash",
@@ -57,14 +57,6 @@ export function PillLink({
   );
 }
 
-export function Tag({ className, children }: { className?: string; children: ReactNode }) {
-  return (
-    <p className={cn("inline-flex min-h-8 items-center rounded-full bg-accent-strong px-5 py-1 text-sm font-medium text-white", className)}>
-      {children}
-    </p>
-  );
-}
-
 /** A product screenshot in a plain browser window. */
 export function BrowserFrame({ image, sizes, eager, className }: { image: Img; sizes: string; eager?: boolean; className?: string }) {
   return (
@@ -81,7 +73,7 @@ export function BrowserFrame({ image, sizes, eager, className }: { image: Img; s
         height={image.height}
         sizes={sizes}
         loading={eager ? "eager" : "lazy"}
-        className="aspect-[2/1] w-full object-cover object-top"
+        className="w-full"
       />
     </div>
   );

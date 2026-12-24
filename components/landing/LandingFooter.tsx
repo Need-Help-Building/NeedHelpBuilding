@@ -11,7 +11,7 @@ export default function LandingFooter() {
     <footer className="pt-24 pb-10 md:pt-32">
       <ClosingPanel />
       <Container>
-        <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
           <div>
             <Link href="/" aria-label={`${site.name} home`} className="inline-block rounded-md">
               <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} sizes="100px" className="h-10 w-auto" />

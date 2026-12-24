@@ -4,6 +4,7 @@ import { articles } from "@/content/articles";
 import { openRoles } from "@/content/careers";
 import { programs } from "@/content/ecosystem";
 import { insights } from "@/content/insights";
+import { countries } from "@/content/locations";
 import { site } from "@/content/site";
 import { projects } from "@/content/work";
 
@@ -22,13 +23,13 @@ export interface SitemapEntry {
 }
 
 export interface SitemapSection {
-  id: "pages" | "services" | "work" | "blog" | "careers";
+  id: "pages" | "services" | "locations" | "work" | "blog" | "careers";
   title: string;
   entries: SitemapEntry[];
 }
 
 /** Bump when page copy changes. */
-const SITE_UPDATED = "2026-11-14";
+const SITE_UPDATED = "2026-12-24";
 
 export function sitemapSections(): SitemapSection[] {
   return [
@@ -60,6 +61,14 @@ export function sitemapSections(): SitemapSection[] {
         changeFrequency: "monthly" as const,
         priority: 0.8,
       })),
+    },
+    {
+      id: "locations",
+      title: "Locations",
+      entries: [
+        { path: "/locations", title: "Where we work", lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.6 },
+        ...countries.map((c) => ({ path: `/locations/${c.slug}`, title: c.headline, lastModified: SITE_UPDATED, changeFrequency: "monthly" as const, priority: 0.7 })),
+      ],
     },
     {
       id: "work",

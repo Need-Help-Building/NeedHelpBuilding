@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import "./landing.css";
+import ChatWidget from "@/components/landing/ChatWidget";
 import HiringBar from "@/components/landing/HiringBar";
 import LandingFooter from "@/components/landing/LandingFooter";
 import LandingNav from "@/components/landing/LandingNav";
+import { cn } from "@/lib/cn";
 import { JsonLd, siteJsonLd } from "@/lib/structured-data";
-import { seo } from "@/content/home";
+import { hiring, seo } from "@/content/home";
 import { site } from "@/content/site";
 
 const poppins = Poppins({
@@ -44,13 +46,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#0a2156", colorScheme: "light" };
 
 /** Root layout for the accent landing design. Pages added to this group get its nav, footer, font and tokens. */
 export default function LandingLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={poppins.variable}>
-      <body className="bg-white font-sans text-ink">
+      {/* Every page opens with a dark hero that runs up behind the ribbon and nav; --ribbon-h is the ribbon's height. */}
+      <body className={cn("bg-white font-sans text-ink", hiring.roles.length > 0 ? "[--nav-h:76px] [--ribbon-h:56px]" : "[--nav-h:76px] [--ribbon-h:0px]")}>
         <JsonLd data={siteJsonLd()} />
         <a
           href="#main"
@@ -58,15 +61,11 @@ export default function LandingLayout({ children }: Readonly<{ children: React.R
         >
           Skip to content
         </a>
-        {/* Faint blue wash behind the nav and hero */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[900px] bg-linear-to-b from-accent-wash/70 to-white"
-        />
         <HiringBar />
         <LandingNav />
         {children}
         <LandingFooter />
+        <ChatWidget />
       </body>
     </html>
   );
