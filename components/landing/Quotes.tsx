@@ -8,7 +8,7 @@ export default function Quotes() {
         <SectionTitle id="quotes-title">{quotes.title}</SectionTitle>
         <div className="mt-10 grid gap-5 md:mt-12 lg:grid-cols-2 lg:gap-6">
           {quotes.items.map((q) => (
-            <figure key={q.name} className="flex flex-col rounded-panel bg-violet-wash p-7 md:p-11">
+            <figure key={q.name} className="flex flex-col rounded-panel bg-accent-wash p-7 md:p-11">
               <blockquote className="text-lg leading-[1.6] font-light md:text-xl">
                 <p>“{q.quote}”</p>
               </blockquote>

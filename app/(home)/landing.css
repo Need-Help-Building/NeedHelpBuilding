@@ -2,27 +2,30 @@
 
 /* ==========================================================================
    Landing design tokens. This is the only place colours, radii and shadows are set.
-   To change the accent, edit the --color-violet-* group.
+   To change the accent, edit the --color-accent-* group.
    ========================================================================== */
 @theme {
   --color-ink: #1a1718;
   --color-body: #4b4549;
 
   /* Accent */
-  --color-violet: #9768c7; /* panels, large headlines */
-  --color-violet-strong: #8450bc; /* buttons, small text */
-  --color-violet-deep: #6c3da3; /* button hover */
-  --color-violet-light: #b795dc; /* headline gradient, top */
-  --color-violet-soft: #b9a3d6; /* soft fills */
-  --color-violet-mist: #cdb8ea; /* foot of the sky */
-  --color-violet-wash: #f5f1fb; /* cards, page wash */
+  --color-accent: #3a75d6; /* panels, large headlines */
+  --color-accent-strong: #2563c9; /* buttons, small text */
+  --color-accent-deep: #1b4a9c; /* button hover */
+  --color-accent-light: #7fadf0; /* headline gradient, top */
+  --color-accent-soft: #a9c6f0; /* soft fills */
+  --color-accent-mist: #bcd6f7; /* foot of the sky */
+  --color-accent-wash: #f0f5fd; /* cards, page wash */
+
+  /* NHB yellow, for small highlights only. Always with ink text. */
+  --color-sun: #ffd900;
 
   --radius-panel: 36px;
   --radius-card: 28px;
   --radius-inner: 18px;
 
-  --shadow-float: 0 24px 48px rgb(40 20 70 / 0.12);
-  --shadow-bar: 0 10px 30px rgb(40 20 70 / 0.06);
+  --shadow-float: 0 24px 48px rgb(15 35 75 / 0.12);
+  --shadow-bar: 0 10px 30px rgb(15 35 75 / 0.06);
 
   --container-page: 73rem; /* 1168px */
 
@@ -58,14 +61,14 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-violet-soft);
+    background: var(--color-accent-soft);
     color: var(--color-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--color-violet-strong);
+    outline: 2px solid var(--color-accent-strong);
     outline-offset: 3px;
   }
-  .on-violet :focus-visible {
+  .on-accent :focus-visible {
     outline-color: #fff;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -84,11 +87,11 @@
 }
 
 /* Vertical headline gradient. Used on the second line of the H1 and on "Our work" only. */
-@utility text-violet-gradient {
-  background-image: linear-gradient(to bottom, var(--color-violet-light) 15%, var(--color-violet) 85%);
+@utility text-accent-gradient {
+  background-image: linear-gradient(to bottom, var(--color-accent-light) 15%, var(--color-accent) 85%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: var(--color-violet);
+  color: var(--color-accent);
   /* Keeps descenders inside the painted box at tight line heights. */
   padding-bottom: 0.12em;
   margin-bottom: -0.12em;
@@ -97,10 +100,10 @@
 @utility sky {
   background-image: linear-gradient(
     to bottom,
-    var(--color-violet-strong) 0%,
-    color-mix(in oklab, var(--color-violet-strong) 60%, var(--color-violet)) 42%,
-    var(--color-violet) 58%,
-    var(--color-violet-mist) 100%
+    var(--color-accent-strong) 0%,
+    color-mix(in oklab, var(--color-accent-strong) 60%, var(--color-accent)) 42%,
+    var(--color-accent) 58%,
+    var(--color-accent-mist) 100%
   );
 }
 
@@ -137,7 +140,7 @@
   }
 }
 
-/* Range input: violet track fill driven by --fill (0-100%). */
+/* Range input: accent track fill driven by --fill (0-100%). */
 @utility slider {
   appearance: none;
   height: 28px;
@@ -149,17 +152,17 @@
   &::-webkit-slider-runnable-track {
     height: 5px;
     border-radius: 999px;
-    background: linear-gradient(to right, var(--color-violet-soft) var(--fill), #e6e1ec var(--fill));
+    background: linear-gradient(to right, var(--color-accent-soft) var(--fill), #dfe7f2 var(--fill));
   }
   &::-moz-range-track {
     height: 5px;
     border-radius: 999px;
-    background: #e6e1ec;
+    background: #dfe7f2;
   }
   &::-moz-range-progress {
     height: 5px;
     border-radius: 999px;
-    background: var(--color-violet-soft);
+    background: var(--color-accent-soft);
   }
   &::-webkit-slider-thumb {
     appearance: none;
@@ -169,8 +172,8 @@
     height: 20px;
     border: 4px solid #fff;
     border-radius: 999px;
-    background: var(--color-violet-strong);
-    box-shadow: 0 2px 8px rgb(40 20 70 / 0.35);
+    background: var(--color-accent-strong);
+    box-shadow: 0 2px 8px rgb(15 35 75 / 0.35);
   }
   &::-moz-range-thumb {
     box-sizing: border-box;
@@ -178,7 +181,7 @@
     height: 20px;
     border: 4px solid #fff;
     border-radius: 999px;
-    background: var(--color-violet-strong);
-    box-shadow: 0 2px 8px rgb(40 20 70 / 0.35);
+    background: var(--color-accent-strong);
+    box-shadow: 0 2px 8px rgb(15 35 75 / 0.35);
   }
 }

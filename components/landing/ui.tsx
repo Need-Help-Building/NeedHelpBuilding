@@ -9,11 +9,11 @@ export function Container({ className, children }: { className?: string; childre
 }
 
 const buttonStyles = {
-  violet: "bg-violet-strong text-white hover:bg-violet-deep",
-  white: "bg-white text-violet-deep hover:bg-violet-wash",
+  accent: "bg-accent-strong text-white hover:bg-accent-deep",
+  sun: "bg-sun text-ink hover:bg-white",
   /** Outlined white, for use on sky panels. The tint keeps the label readable over clouds. */
-  glass: "border border-white bg-violet-deep/90 text-white hover:bg-violet-deep",
-  outline: "border border-violet-strong text-violet-strong hover:bg-violet-wash",
+  glass: "border border-white bg-accent-deep/90 text-white hover:bg-accent-deep",
+  outline: "border border-accent-strong text-accent-strong hover:bg-accent-wash",
 };
 
 const buttonSizes = {
@@ -24,7 +24,7 @@ const buttonSizes = {
 
 export function PillLink({
   href,
-  variant = "violet",
+  variant = "accent",
   size = "md",
   className,
   children,
@@ -55,7 +55,7 @@ export function PillLink({
 
 export function Tag({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <p className={cn("inline-flex min-h-8 items-center rounded-full border border-violet px-5 py-1 text-sm text-violet-strong", className)}>
+    <p className={cn("inline-flex min-h-8 items-center rounded-full border border-accent px-5 py-1 text-sm text-accent-strong", className)}>
       {children}
     </p>
   );

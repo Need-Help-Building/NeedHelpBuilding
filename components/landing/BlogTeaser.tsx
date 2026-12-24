@@ -27,7 +27,7 @@ function PostCard({ post, large }: { post: Post; large?: boolean }) {
           <span className="hidden sm:inline"> · {post.category}</span>
         </p>
         <h3 className={cn("mt-2 leading-snug tracking-[-0.01em]", large ? "text-2xl md:text-[28px]" : "text-[17px] md:text-xl")}>
-          <SmartLink href={post.href} className="rounded-md transition-colors group-hover:text-violet-strong after:absolute after:inset-0 after:rounded-card">
+          <SmartLink href={post.href} className="rounded-md transition-colors group-hover:text-accent-strong after:absolute after:inset-0 after:rounded-card">
             {post.title}
           </SmartLink>
         </h3>

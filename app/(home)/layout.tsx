@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
-/** Root layout for the violet landing design. Pages added to this group get its nav, footer, font and tokens. */
+/** Root layout for the accent landing design. Pages added to this group get its nav, footer, font and tokens. */
 export default function LandingLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={poppins.variable}>
@@ -57,10 +57,10 @@ export default function LandingLayout({ children }: Readonly<{ children: React.R
         >
           Skip to content
         </a>
-        {/* Faint lavender wash behind the nav and hero */}
+        {/* Faint blue wash behind the nav and hero */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[900px] bg-linear-to-b from-violet-wash/70 to-white"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[900px] bg-linear-to-b from-accent-wash/70 to-white"
         />
         <LandingNav />
         {children}

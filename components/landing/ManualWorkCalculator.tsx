@@ -23,7 +23,7 @@ export default function ManualWorkCalculator() {
 
   return (
     <div className="rounded-panel bg-white p-6 shadow-float sm:p-10 lg:px-14 lg:py-12">
-      <h3 className="rounded-full bg-violet-soft px-5 py-3 text-center text-base font-medium sm:text-lg">{calculator.title}</h3>
+      <h3 className="rounded-full bg-sun px-5 py-3 text-center text-base font-medium sm:text-lg">{calculator.title}</h3>
 
       <div className="mt-9 space-y-6">
         {calculator.fields.map((f) => {
@@ -33,7 +33,7 @@ export default function ManualWorkCalculator() {
             <div key={f.id} className="flex items-center gap-4">
               <output
                 htmlFor={`${id}-${f.id}`}
-                className="grid h-11 w-[74px] shrink-0 place-items-center rounded-full bg-violet-wash text-[15px] font-medium text-violet-strong tabular-nums"
+                className="grid h-11 w-[74px] shrink-0 place-items-center rounded-full bg-accent-wash text-[15px] font-medium text-accent-strong tabular-nums"
               >
                 {text}
               </output>
@@ -63,7 +63,7 @@ export default function ManualWorkCalculator() {
         {results.map((r) => (
           <div key={r.label} className="flex items-baseline justify-between gap-4">
             <dt className="text-[15px]">{r.label}</dt>
-            <dd className="text-lg font-medium text-violet-strong tabular-nums">{r.value}</dd>
+            <dd className="text-lg font-medium text-accent-strong tabular-nums">{r.value}</dd>
           </div>
         ))}
       </dl>

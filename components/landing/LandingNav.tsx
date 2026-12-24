@@ -46,7 +46,7 @@ export default function LandingNav() {
             <ul className="flex items-center gap-7 text-sm">
               {nav.links.map((l) => (
                 <li key={l.label}>
-                  <SmartLink href={l.href} className="rounded-md py-2 transition-colors hover:text-violet-strong">
+                  <SmartLink href={l.href} className="rounded-md py-2 transition-colors hover:text-accent-strong">
                     {l.label}
                   </SmartLink>
                 </li>
@@ -66,7 +66,7 @@ export default function LandingNav() {
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-11 place-items-center rounded-full text-violet-strong hover:bg-violet-wash md:hidden"
+            className="grid size-11 place-items-center rounded-full text-accent-strong hover:bg-accent-wash md:hidden"
           >
             {open ? <X aria-hidden className="size-6" /> : <Menu aria-hidden className="size-6" />}
           </button>
@@ -80,7 +80,7 @@ export default function LandingNav() {
             <ul>
               {nav.links.map((l) => (
                 <li key={l.label}>
-                  <SmartLink href={l.href} onClick={close} className="block rounded-xl px-3 py-3 text-lg hover:bg-violet-wash">
+                  <SmartLink href={l.href} onClick={close} className="block rounded-xl px-3 py-3 text-lg hover:bg-accent-wash">
                     {l.label}
                   </SmartLink>
                 </li>

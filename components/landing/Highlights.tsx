@@ -10,7 +10,7 @@ function Card({ raised, id, children }: { raised?: boolean; id?: string; childre
     <li
       id={id}
       className={cn(
-        "flex flex-col rounded-card bg-violet-wash p-6 shadow-float lg:min-h-[336px]",
+        "flex flex-col rounded-card bg-accent-wash p-6 shadow-float lg:min-h-[336px]",
         raised ? "lg:mb-20" : "lg:mt-20",
       )}
     >

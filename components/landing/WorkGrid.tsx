@@ -8,7 +8,7 @@ export default function WorkGrid() {
     <section id="work" aria-labelledby="work-title" className="pt-24 md:pt-32">
       <Container>
         <div className="text-center">
-          <h2 id="work-title" className="text-[40px] leading-[1.15] font-medium tracking-[-0.02em] text-violet-gradient md:text-[52px]">
+          <h2 id="work-title" className="text-[40px] leading-[1.15] font-medium tracking-[-0.02em] text-accent-gradient md:text-[52px]">
             {work.title}
           </h2>
           <p className="mt-5 text-base font-light text-body">{work.intro}</p>
@@ -17,7 +17,7 @@ export default function WorkGrid() {
         <ul className="mt-12 grid gap-x-6 gap-y-11 sm:grid-cols-2 md:mt-16 md:grid-cols-3">
           {storefronts.map((s) => (
             <li key={s.name} className="group relative">
-              <div className="relative overflow-hidden rounded-card bg-violet-wash transition-shadow duration-300 after:absolute after:inset-0 after:rounded-card after:inset-ring after:inset-ring-ink/8 group-hover:shadow-float">
+              <div className="relative overflow-hidden rounded-card bg-accent-wash transition-shadow duration-300 after:absolute after:inset-0 after:rounded-card after:inset-ring after:inset-ring-ink/8 group-hover:shadow-float">
                 <Image
                   src={s.image}
                   alt={`${s.name} website`}
@@ -29,7 +29,7 @@ export default function WorkGrid() {
               </div>
               <h3 className="mt-5 px-1 text-xl tracking-[-0.01em]">
                 {/* The ::after makes the whole card clickable while the link text stays short. */}
-                <SmartLink href={s.url} className="rounded-md transition-colors group-hover:text-violet-strong after:absolute after:inset-0 after:rounded-card">
+                <SmartLink href={s.url} className="rounded-md transition-colors group-hover:text-accent-strong after:absolute after:inset-0 after:rounded-card">
                   {s.name}
                   <span className="sr-only"> (opens in a new tab)</span>
                 </SmartLink>
@@ -40,7 +40,7 @@ export default function WorkGrid() {
         </ul>
 
         <p className="mt-12 text-center text-sm">
-          <SmartLink href={work.credit.href} className="rounded-md text-violet-strong underline decoration-violet-soft underline-offset-4 hover:decoration-violet-strong">
+          <SmartLink href={work.credit.href} className="rounded-md text-accent-strong underline decoration-accent-soft underline-offset-4 hover:decoration-accent-strong">
             {work.credit.label}
           </SmartLink>
         </p>

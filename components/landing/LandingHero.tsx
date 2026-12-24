@@ -11,7 +11,7 @@ export default function LandingHero() {
             id="hero-title"
             className="mt-5 text-[40px] leading-[1.1] tracking-[-0.03em] md:text-[clamp(3rem,6.6vw,4.75rem)] lg:text-[clamp(2.75rem,calc(7.1vw-1.66rem),3.875rem)]"
           >
-            {hero.title.ink} <span className="block font-medium text-violet-gradient">{hero.title.violet}</span>
+            {hero.title.ink} <span className="block font-medium text-accent-gradient">{hero.title.accent}</span>
           </h1>
         </div>
         <div className="motion-safe:animate-enter motion-safe:[animation-delay:120ms]">

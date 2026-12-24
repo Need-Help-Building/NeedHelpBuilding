@@ -10,14 +10,14 @@ export default function MeasureSection() {
       <Container className="grid gap-14 lg:grid-cols-[minmax(0,540fr)_minmax(0,584fr)] lg:gap-11">
         <div className="md:-mt-9">
           <SectionTitle id="measure-title">
-            {measure.title.ink} <span className="block text-violet">{measure.title.violet}</span>
+            {measure.title.ink} <span className="block text-accent">{measure.title.accent}</span>
           </SectionTitle>
           <p className="mt-4 mb-10 max-w-md text-base leading-relaxed font-light text-body">{measure.intro}</p>
           <ManualWorkCalculator />
         </div>
 
         <div>
-          <figure className="on-violet relative overflow-hidden rounded-card">
+          <figure className="on-accent relative overflow-hidden rounded-card">
             <Image
               src={why.image.src}
               alt={why.image.alt}

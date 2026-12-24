@@ -22,7 +22,7 @@ export default function LandingFooter() {
               <ul className="mt-3 text-[15px] font-light text-body">
                 {c.links.map((l) => (
                   <li key={l.label}>
-                    <SmartLink href={l.href} className="inline-block rounded-md py-1.5 transition-colors hover:text-violet-strong">
+                    <SmartLink href={l.href} className="inline-block rounded-md py-1.5 transition-colors hover:text-accent-strong">
                       {l.label}
                     </SmartLink>
                   </li>

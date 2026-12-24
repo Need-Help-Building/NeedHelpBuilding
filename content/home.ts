@@ -40,7 +40,7 @@ export const nav = {
 
 export const hero = {
   tag: "AI, software and technology consulting",
-  title: { ink: "Engineering for businesses", violet: "that can't afford to guess" },
+  title: { ink: "Engineering for businesses", accent: "that can't afford to guess" },
   intro: {
     before: "We partner with ambitious businesses to engineer ",
     strong: "digital products, intelligent systems, and technology-driven experiences",
@@ -66,7 +66,7 @@ export const sky = {
 };
 
 export const measure = {
-  title: { ink: "A difference", violet: "you can measure" },
+  title: { ink: "A difference", accent: "you can measure" },
   intro: "Put your own numbers in and see how much time a repetitive task takes from your team each year.",
 };
 

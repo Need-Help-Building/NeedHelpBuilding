@@ -11,7 +11,7 @@ export default function ClosingPanel() {
             {closing.title}
           </h2>
           <div className="mt-9 flex flex-col gap-3 self-stretch sm:flex-row sm:self-auto">
-            <PillLink href={closing.primary.href} variant="white">
+            <PillLink href={closing.primary.href} variant="sun">
               {closing.primary.label}
             </PillLink>
             <PillLink href={closing.secondary.href} variant="glass">

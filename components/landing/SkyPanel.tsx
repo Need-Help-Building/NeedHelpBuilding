@@ -4,7 +4,7 @@ import type { Img } from "@/content/home";
 import { cn } from "@/lib/cn";
 
 /**
- * Violet sky with photographic clouds. The clouds are transparent cut-outs over a CSS gradient, so the sky follows
+ * Accent sky with photographic clouds. The clouds are transparent cut-outs over a CSS gradient, so the sky follows
  * the accent tokens. `subject` stands between the back and front clouds. `notched` cuts the bottom-left corner so the
  * next section's heading can sit in the gap (from 768px up).
  */
@@ -25,7 +25,7 @@ export default function SkyPanel({
   const loading = eager ? "eager" : "lazy";
   const sizes = "(min-width: 1232px) 1168px, (min-width: 768px) 100vw, 900px";
   return (
-    <div className={cn("on-violet sky relative isolate overflow-hidden rounded-panel text-white", notched && "sky-notch", className)}>
+    <div className={cn("on-accent sky relative isolate overflow-hidden rounded-panel text-white", notched && "sky-notch", className)}>
       <Image src="/images/sky-clouds.webp" alt="" fill loading={loading} sizes={sizes} className={cn("-z-10 object-cover object-left-bottom", !subject && "translate-y-[22%]")} />
       {subject && (
         <>

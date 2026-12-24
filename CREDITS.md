@@ -6,20 +6,20 @@ Everything below is used on the landing page (`app/(home)`).
 
 | File in `public/images` | Source | Photographer | Changes |
 | --- | --- | --- | --- |
-| `sky-clouds.webp`, `sky-clouds-front.webp` | <https://wordpress.org/photos/photo/3756abf70a/> | Fuad Hasan | Clouds cut out and tinted lavender, combined with the photo below |
-| `sky-clouds.webp`, `sky-clouds-front.webp` | <https://wordpress.org/photos/photo/95166f9814/> | ctijerino | Clouds cut out and tinted lavender, combined with the photo above |
+| `sky-clouds.webp`, `sky-clouds-front.webp` | <https://wordpress.org/photos/photo/3756abf70a/> | Fuad Hasan | Clouds cut out and tinted pale blue, combined with the photo below |
+| `sky-clouds.webp`, `sky-clouds-front.webp` | <https://wordpress.org/photos/photo/95166f9814/> | ctijerino | Clouds cut out and tinted pale blue, combined with the photo above |
 | `desk-evening-light.webp` | <https://wordpress.org/photos/photo/17467bbfa4/> | abhilashph | Cropped |
-| `process-staircase.webp` | <https://wordpress.org/photos/photo/6726a27c60/> | Rashed Hossain | Cropped, violet duotone |
-| `blog/agents-need-boundaries.webp` | <https://wordpress.org/photos/photo/64168cbb35/> | Bigul Malayi | Cropped, violet duotone |
-| `blog/build-buy-or-integrate.webp` | <https://wordpress.org/photos/photo/686b216e2b/> | CHiSA | Cropped, violet duotone |
-| `blog/your-rag-prototype-works.webp` | <https://wordpress.org/photos/photo/76768f70bd/> | Shifat Jaman | Cropped, violet duotone |
+| `process-staircase.webp` | <https://wordpress.org/photos/photo/6726a27c60/> | Rashed Hossain | Cropped, blue duotone |
+| `blog/agents-need-boundaries.webp` | <https://wordpress.org/photos/photo/64168cbb35/> | Bigul Malayi | Cropped, blue duotone |
+| `blog/build-buy-or-integrate.webp` | <https://wordpress.org/photos/photo/686b216e2b/> | CHiSA | Cropped, blue duotone |
+| `blog/your-rag-prototype-works.webp` | <https://wordpress.org/photos/photo/76768f70bd/> | Shifat Jaman | Cropped, blue duotone |
 
 Licence: <https://wordpress.org/photos/license/>
 
 ## NHB's own images
 
 - `founders.webp`: cut out from `public/team.png`, yellow background removed. The people are not retouched.
-- `nhb-logo.png`: `public/logo.png` recoloured for white backgrounds (white letters to ink, yellow H to violet).
+- `nhb-logo.png`: `public/logo.png` recoloured for white backgrounds (white letters to ink, yellow H kept).
 
 ## Website screenshots
 
